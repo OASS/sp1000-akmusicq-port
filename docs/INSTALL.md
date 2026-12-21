@@ -1,0 +1,137 @@
+# Installing on SP1000 (build 1730)
+
+> **High risk / research procedure.** This changes `/data/system/packages.xml` and
+> the system MediaProvider database. A malformed `packages.xml` can prevent boot.
+> Back up the files below first. This is not an official installation method.
+> The repository does not provide a root exploit. You need a way to read/write files
+> as system/root on your own device. Do not try this on a device you cannot recover.
+
+Target: SP1000, Android 6.0.1, build 1730 (`MMB29T`), `com.iriver.ak.music`.
+
+## 0. Back up first
+
+At minimum back up (as the system UID or root):
+
+```text
+/data/system/packages.xml
+/data/system/packages.list
+/data/system/users/0/package-restrictions.xml
+/data/data/com.iriver.ak.music/databases
+/data/data/com.iriver.ak.music/shared_prefs
+/data/data/com.iriver.ak.music/files
+/data/data/com.android.providers.media/databases/external.db
+/data/data/com.android.providers.media/databases/external.db-wal
+/data/data/com.android.providers.media/databases/external.db-shm
+```
+
+The full original system partition (`system.img`) was also kept by the author.
+See [RECOVERY.md](RECOVERY.md).
+
+## 1. Put the APK at the data-app path
+
+Push the built APK to `/data/local/tmp/`, then from a root/system-UID shell:
+
+```sh
+mkdir -p /data/app/com.iriver.ak.music-1
+cp /data/local/tmp/AkMusicQ-SP1000-v2.8.apk /data/app/com.iriver.ak.music-1/base.apk
+chown 1000:1000 /data/app/com.iriver.ak.music-1 /data/app/com.iriver.ak.music-1/base.apk
+chmod 755 /data/app/com.iriver.ak.music-1
+chmod 644 /data/app/com.iriver.ak.music-1/base.apk
+```
+
+Doing only this step produced `Application package com.iriver.ak.music already
+installed. Skipping duplicate.` in logcat after reboot on the test device. The
+packages.xml state in the next step is what makes PackageManager load it.
+
+## 2. Make it an “updated system app” in packages.xml
+
+Pull a current copy first (use whatever your root/UID setup allows):
+
+```sh
+adb exec-out ... cat /data/system/packages.xml > packages.xml
+```
+
+Generate a modified copy on the host:
+
+```sh
+python scripts/register_updated_system_app.py packages.xml packages.modified.xml
+```
+
+The script (specific to this package/version) changes the active
+`<package name="com.iriver.ak.music" ...>` entry:
+
+- `codePath="/system/priv-app/AkMusic"` → `/data/app/com.iriver.ak.music-1`
+- `nativeLibraryPath=...` → `/data/app/com.iriver.ak.music-1/lib`
+- `version="1"` → `"2"`
+- adds `0x80` (`FLAG_UPDATED_SYSTEM_APP`) to `publicFlags`
+
+and adds a sibling entry:
+
+```xml
+<updated-package name="com.iriver.ak.music" codePath="/system/priv-app/AkMusic"
+  ft="..." it="..." ut="..." version="1" nativeLibraryPath="/system/priv-app/AkMusic/lib"
+  primaryCpuAbi="arm64-v8a" sharedUserId="1000" />
+```
+
+Copy it back to `/data/system/packages.xml` with the original owner (`system` /
+UID 1000) and mode `0660`, sync, and **reboot**. Do not edit `packages.list`;
+PackageManager regenerates it.
+
+After boot:
+
+```sh
+adb shell pm path com.iriver.ak.music
+# expected:
+# package:/data/app/com.iriver.ak.music-1/base.apk
+```
+
+Do **not** retry `adb install` / `pm install`; the A&K validation hook will reject
+the platform-signed build before it reaches this state.
+
+## 3. Migrate MediaProvider database (needed for the library)
+
+Symptoms before this migration: app runs, but media queries log
+`SQLiteException: no such column: gain_track` / `sort_type` and lists stay empty.
+
+On the test device, MediaProvider is UID 10007 and its database lives at:
+
+```text
+/data/data/com.android.providers.media/databases/external.db
+```
+
+Procedure used:
+
+1. `adb shell am force-stop com.android.providers.media`
+2. With the same UID (10007) capture `external.db`, `external.db-wal`,
+   `external.db-shm` to the host. (The WAL has pending changes; do not omit it.)
+3. Run:
+   ```sh
+   python scripts/media_db_migrate.py external.db external-migrated.db
+   ```
+   This uses Python's sqlite3 backup API and applies `patches/mediaprovider.sql`.
+4. Write `external-migrated.db` back to the provider directory as `external.db`
+   (owner UID 10007, mode 0660). Remove the old `external.db-wal` and
+   `external.db-shm` so SQLite cannot replay stale pages against the new file.
+5. Reboot.
+
+Keep the original database + WAL/SHM archive until you are done.
+
+## 4. First run / what to expect
+
+- The app appears as normal AkMusic. Its main activity has the HOME category.
+- On first launch the tutorial is shown. After working through it, your library
+  (Albums / Songs) should load; cover art is shown from MediaStore.
+- Tap a song to play. The mini player shows the track, and a swipe-up opens
+  Now Playing. A normal run shows bit depth / sample rate / FLAC and a progress bar.
+- The final tested path did not need clearing the app's old data.
+- A system dialog “Firmware update information … 1.74” may appear when online.
+  Tap **CANCEL**. Do not apply an official update: it can remove the modified
+  data-app state and MediaProvider schema.
+
+## 5. Undo
+
+See [RECOVERY.md](RECOVERY.md). The basic undo is: restore the original
+`packages.xml`, restore the pre-migration `external.db*`, remove
+`/data/app/com.iriver.ak.music-1`, and reboot. The original system APK was never
+modified, so it is available to the system as soon as the data-app override is
+removed.

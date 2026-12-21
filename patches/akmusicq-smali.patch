@@ -1,0 +1,608 @@
+diff --git a/smali_classes6/com/iriver/ak/music/MainActivity.smali b/smali_classes6/com/iriver/ak/music/MainActivity.smali
+index 94bf552..7aa054e 100644
+--- a/smali_classes6/com/iriver/ak/music/MainActivity.smali
++++ b/smali_classes6/com/iriver/ak/music/MainActivity.smali
+@@ -551,9 +551,7 @@
+     .locals 6
+ 
+     .line 403
+-    invoke-virtual {p0}, Lcom/iriver/ak/music/MainActivity;->createDeviceProtectedStorageContext()Landroid/content/Context;
+-
+-    move-result-object v0
++    move-object v0, p0
+ 
+     .line 404
+     .local v0, "dbContext":Landroid/content/Context;
+diff --git a/smali_classes6/com/iriver/ak/music/database/AkCursorLoader.smali b/smali_classes6/com/iriver/ak/music/database/AkCursorLoader.smali
+index 07e244a..57ddec7 100644
+--- a/smali_classes6/com/iriver/ak/music/database/AkCursorLoader.smali
++++ b/smali_classes6/com/iriver/ak/music/database/AkCursorLoader.smali
+@@ -304,7 +304,7 @@
+ 
+     move-result-object v4
+ 
+-    invoke-interface {v0, v4, v1}, Landroid/database/Cursor;->setNotificationUris(Landroid/content/ContentResolver;Ljava/util/List;)V
++    nop
+     :try_end_0
+     .catch Ljava/lang/IllegalArgumentException; {:try_start_0 .. :try_end_0} :catch_1
+     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+diff --git a/smali_classes6/com/iriver/ak/music/fragments/AkSideMenuFragment.smali b/smali_classes6/com/iriver/ak/music/fragments/AkSideMenuFragment.smali
+index 0c88807..5cab4a3 100644
+--- a/smali_classes6/com/iriver/ak/music/fragments/AkSideMenuFragment.smali
++++ b/smali_classes6/com/iriver/ak/music/fragments/AkSideMenuFragment.smali
+@@ -1372,6 +1372,8 @@
+     :goto_1
+     invoke-virtual {v1, v15}, Landroid/widget/TextView;->setVisibility(I)V
+ 
++    invoke-virtual {v9, v15}, Landroid/view/View;->setVisibility(I)V
++
+     .line 123
+     const v15, 0x7f0901b0
+ 
+@@ -1536,9 +1538,9 @@
+     .local v1, "isSupportAmp":Z
+     if-eqz v1, :cond_6
+ 
+-    invoke-static {}, Landroid/os/DeviceEnvironment;->supportHighDrivingMode()Z
++    const/16 v22, 0x0
++
+ 
+-    move-result v22
+ 
+     if-eqz v22, :cond_6
+ 
+diff --git a/smali_classes6/com/iriver/ak/music/homegallery/HomeGalleryBgHashMap.smali b/smali_classes6/com/iriver/ak/music/homegallery/HomeGalleryBgHashMap.smali
+index 1149287..b22d70c 100644
+--- a/smali_classes6/com/iriver/ak/music/homegallery/HomeGalleryBgHashMap.smali
++++ b/smali_classes6/com/iriver/ak/music/homegallery/HomeGalleryBgHashMap.smali
+@@ -112,24 +112,23 @@
+     .line 29
+     iget-object v0, p0, Lcom/iriver/ak/music/homegallery/HomeGalleryBgHashMap;->map:Ljava/util/Map;
+ 
+-    const/4 v1, 0x0
++    invoke-interface {v0, p1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+ 
+-    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
++    move-result-object v0
+ 
+-    move-result-object v1
++    check-cast v0, Ljava/lang/Integer;
+ 
+-    invoke-interface {v0, p1, v1}, Ljava/util/Map;->getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
++    if-nez v0, :cond_0
+ 
+-    move-result-object v0
++    const/4 v0, 0x0
+ 
+-    check-cast v0, Ljava/lang/Integer;
++    return v0
+ 
++    :cond_0
+     invoke-virtual {v0}, Ljava/lang/Integer;->intValue()I
+ 
+     move-result v0
+ 
+-    .line 31
+-    .local v0, "value":I
+     return v0
+ .end method
+ 
+diff --git a/smali_classes6/com/iriver/ak/music/homegallery/HomeGalleryFactory.smali b/smali_classes6/com/iriver/ak/music/homegallery/HomeGalleryFactory.smali
+index b218c6d..5005e3d 100644
+--- a/smali_classes6/com/iriver/ak/music/homegallery/HomeGalleryFactory.smali
++++ b/smali_classes6/com/iriver/ak/music/homegallery/HomeGalleryFactory.smali
+@@ -98,9 +98,9 @@
+     .line 37
+     iget-object v0, p0, Lcom/iriver/ak/music/homegallery/HomeGalleryFactory;->mContext:Landroid/content/Context;
+ 
+-    invoke-virtual {v0}, Landroid/content/Context;->createDeviceProtectedStorageContext()Landroid/content/Context;
++    move-object v0, v0
++
+ 
+-    move-result-object v0
+ 
+     .line 38
+     .local v0, "dbContext":Landroid/content/Context;
+@@ -163,9 +163,9 @@
+     .line 55
+     iget-object v0, p0, Lcom/iriver/ak/music/homegallery/HomeGalleryFactory;->mContext:Landroid/content/Context;
+ 
+-    invoke-virtual {v0}, Landroid/content/Context;->createDeviceProtectedStorageContext()Landroid/content/Context;
++    move-object v0, v0
++
+ 
+-    move-result-object v0
+ 
+     .line 57
+     .local v0, "dbContext":Landroid/content/Context;
+diff --git a/smali_classes6/com/iriver/ak/music/main/BootCompleteInfo.smali b/smali_classes6/com/iriver/ak/music/main/BootCompleteInfo.smali
+index ccdaa00..4b770db 100644
+--- a/smali_classes6/com/iriver/ak/music/main/BootCompleteInfo.smali
++++ b/smali_classes6/com/iriver/ak/music/main/BootCompleteInfo.smali
+@@ -112,9 +112,9 @@
+     .line 33
+     iget-object v0, p0, Lcom/iriver/ak/music/main/BootCompleteInfo;->mContext:Landroid/content/Context;
+ 
+-    invoke-virtual {v0}, Landroid/content/Context;->createDeviceProtectedStorageContext()Landroid/content/Context;
++    move-object v0, v0
++
+ 
+-    move-result-object v0
+ 
+     .line 34
+     .local v0, "dbContext":Landroid/content/Context;
+@@ -183,9 +183,9 @@
+ 
+     .line 52
+     :cond_0
+-    invoke-virtual {v0}, Landroid/content/Context;->createDeviceProtectedStorageContext()Landroid/content/Context;
++    move-object v0, v0
++
+ 
+-    move-result-object v0
+ 
+     .line 53
+     .local v0, "dbContext":Landroid/content/Context;
+diff --git a/smali_classes6/com/iriver/ak/music/main/MainFragment.smali b/smali_classes6/com/iriver/ak/music/main/MainFragment.smali
+index beb720c..f41bf58 100644
+--- a/smali_classes6/com/iriver/ak/music/main/MainFragment.smali
++++ b/smali_classes6/com/iriver/ak/music/main/MainFragment.smali
+@@ -1771,9 +1771,7 @@
+ 
+     move-result-object v0
+ 
+-    invoke-virtual {v0}, Landroidx/fragment/app/FragmentActivity;->createDeviceProtectedStorageContext()Landroid/content/Context;
+-
+-    move-result-object v0
++    move-object v0, v0
+ 
+     .line 285
+     .local v0, "dbContext":Landroid/content/Context;
+diff --git a/smali_classes6/com/iriver/ak/music/main/sort/SortOptionFactory.smali b/smali_classes6/com/iriver/ak/music/main/sort/SortOptionFactory.smali
+index 2735ff9..07e291f 100644
+--- a/smali_classes6/com/iriver/ak/music/main/sort/SortOptionFactory.smali
++++ b/smali_classes6/com/iriver/ak/music/main/sort/SortOptionFactory.smali
+@@ -2481,7 +2481,7 @@
+ 
+     move-result-object v3
+ 
+-    invoke-virtual {v1, v2, v3}, Ljava/util/HashMap;->replace(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
++    invoke-virtual {v1, v2, v3}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+ 
+     move-result-object v0
+ 
+@@ -2541,7 +2541,7 @@
+ 
+     move-result-object v3
+ 
+-    invoke-virtual {v1, v2, v3}, Ljava/util/HashMap;->replace(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
++    invoke-virtual {v1, v2, v3}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+ 
+     move-result-object v0
+ 
+@@ -2580,7 +2580,7 @@
+ 
+     move-result-object v3
+ 
+-    invoke-virtual {v1, v2, v3}, Ljava/util/HashMap;->replace(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
++    invoke-virtual {v1, v2, v3}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+ 
+     move-result-object v0
+ 
+@@ -2620,7 +2620,7 @@
+ 
+     move-result-object v3
+ 
+-    invoke-virtual {v1, v2, v3}, Ljava/util/HashMap;->replace(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
++    invoke-virtual {v1, v2, v3}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+ 
+     move-result-object v0
+ 
+@@ -2660,7 +2660,7 @@
+ 
+     move-result-object v3
+ 
+-    invoke-virtual {v1, v2, v3}, Ljava/util/HashMap;->replace(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
++    invoke-virtual {v1, v2, v3}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+ 
+     move-result-object v0
+ 
+@@ -2700,7 +2700,7 @@
+ 
+     move-result-object v3
+ 
+-    invoke-virtual {v1, v2, v3}, Ljava/util/HashMap;->replace(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
++    invoke-virtual {v1, v2, v3}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+ 
+     move-result-object v0
+ 
+@@ -2740,7 +2740,7 @@
+ 
+     move-result-object v3
+ 
+-    invoke-virtual {v1, v2, v3}, Ljava/util/HashMap;->replace(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
++    invoke-virtual {v1, v2, v3}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+ 
+     move-result-object v0
+ 
+@@ -2780,7 +2780,7 @@
+ 
+     move-result-object v3
+ 
+-    invoke-virtual {v1, v2, v3}, Ljava/util/HashMap;->replace(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
++    invoke-virtual {v1, v2, v3}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+ 
+     move-result-object v0
+ 
+diff --git a/smali_classes6/com/iriver/ak/music/model/ConstVariables.smali b/smali_classes6/com/iriver/ak/music/model/ConstVariables.smali
+index 1a0b41c..f02fd34 100644
+--- a/smali_classes6/com/iriver/ak/music/model/ConstVariables.smali
++++ b/smali_classes6/com/iriver/ak/music/model/ConstVariables.smali
+@@ -728,16 +728,16 @@
+     sput-boolean v0, Lcom/iriver/ak/music/model/ConstVariables;->MODE_MQA_FORMAT_DISPLAY:Z
+ 
+     .line 31
+-    invoke-static {}, Landroid/os/DeviceEnvironment;->supportAkTagEditor()Z
++    const/4 v0, 0x0
++
+ 
+-    move-result v0
+ 
+     sput-boolean v0, Lcom/iriver/ak/music/model/ConstVariables;->MODE_SINGLE_EDIT_MENU_ENABLE:Z
+ 
+     .line 32
+-    invoke-static {}, Landroid/os/DeviceEnvironment;->supportAkReplyGain()Z
++    const/4 v0, 0x0
++
+ 
+-    move-result v0
+ 
+     sput-boolean v0, Lcom/iriver/ak/music/model/ConstVariables;->MODE_REPLAY_GAIN_ENABLE:Z
+ 
+@@ -763,9 +763,9 @@
+     sput-boolean v0, Lcom/iriver/ak/music/model/ConstVariables;->DEVICE_COPY_FULL:Z
+ 
+     .line 376
+-    invoke-static {}, Landroid/os/DeviceEnvironment;->supportFirebaseMode()Z
++    const/4 v0, 0x0
++
+ 
+-    move-result v0
+ 
+     sput-boolean v0, Lcom/iriver/ak/music/model/ConstVariables;->MODE_FIREBASE_ENABLE:Z
+ 
+diff --git a/smali_classes6/com/iriver/ak/music/model/PlayerConstVariables.smali b/smali_classes6/com/iriver/ak/music/model/PlayerConstVariables.smali
+index ea91969..0865cd0 100644
+--- a/smali_classes6/com/iriver/ak/music/model/PlayerConstVariables.smali
++++ b/smali_classes6/com/iriver/ak/music/model/PlayerConstVariables.smali
+@@ -343,9 +343,9 @@
+     sput-boolean v0, Lcom/iriver/ak/music/model/PlayerConstVariables;->MEDIAINFO_MQA_SUPPORT:Z
+ 
+     .line 47
+-    invoke-static {}, Landroid/os/DeviceEnvironment;->supportAkBTSink()Z
++    const/4 v0, 0x0
++
+ 
+-    move-result v0
+ 
+     sput-boolean v0, Lcom/iriver/ak/music/model/PlayerConstVariables;->PLAYER_SONG_BITDEPTH:Z
+ 
+diff --git a/smali_classes6/com/iriver/ak/music/player/MediaPlaybackManagerImpl.smali b/smali_classes6/com/iriver/ak/music/player/MediaPlaybackManagerImpl.smali
+index 979921c..aa86e8b 100644
+--- a/smali_classes6/com/iriver/ak/music/player/MediaPlaybackManagerImpl.smali
++++ b/smali_classes6/com/iriver/ak/music/player/MediaPlaybackManagerImpl.smali
+@@ -1261,9 +1261,9 @@
+ 
+     .line 131
+     .local v0, "userManager":Landroid/os/UserManager;
+-    invoke-virtual {v0}, Landroid/os/UserManager;->isUserUnlocked()Z
++    const/4 v1, 0x1
++
+ 
+-    move-result v1
+ 
+     if-nez v1, :cond_0
+ 
+@@ -1275,9 +1275,9 @@
+     invoke-static {v1, v2}, Lcom/iriver/ak/logutil/AkLog;->d(Ljava/lang/String;Ljava/lang/String;)I
+ 
+     .line 133
+-    invoke-virtual {p1}, Landroid/content/Context;->createDeviceProtectedStorageContext()Landroid/content/Context;
++    move-object v1, p1
++
+ 
+-    move-result-object v1
+ 
+     .line 134
+     .local v1, "contextDB":Landroid/content/Context;
+@@ -6607,18 +6607,18 @@
+ 
+     .line 865
+     .local v0, "userManager":Landroid/os/UserManager;
+-    invoke-virtual {v0}, Landroid/os/UserManager;->isUserUnlocked()Z
++    const/4 v2, 0x1
++
+ 
+-    move-result v2
+ 
+     if-nez v2, :cond_1
+ 
+     .line 866
+     sget-object v2, Lcom/iriver/ak/music/player/MediaPlaybackManagerImpl;->mContext:Landroid/content/Context;
+ 
+-    invoke-virtual {v2}, Landroid/content/Context;->createDeviceProtectedStorageContext()Landroid/content/Context;
++    move-object v2, v2
++
+ 
+-    move-result-object v2
+ 
+     .line 867
+     .local v2, "context":Landroid/content/Context;
+diff --git a/smali_classes6/com/iriver/ak/music/player/motion/AkMotionPlayerFragment.smali b/smali_classes6/com/iriver/ak/music/player/motion/AkMotionPlayerFragment.smali
+index bf4d593..bcf164f 100644
+--- a/smali_classes6/com/iriver/ak/music/player/motion/AkMotionPlayerFragment.smali
++++ b/smali_classes6/com/iriver/ak/music/player/motion/AkMotionPlayerFragment.smali
+@@ -2550,9 +2550,9 @@
+ 
+     .line 2830
+     .local v0, "isDarEnable":Z
+-    invoke-static {}, Landroid/os/DeviceEnvironment;->supportAudioDAR()Z
++    const/4 v1, 0x0
++
+ 
+-    move-result v1
+ 
+     if-eqz v1, :cond_4
+ 
+@@ -4264,9 +4264,9 @@
+     invoke-direct {p0, p1}, Lcom/iriver/ak/music/player/motion/AkMotionPlayerFragment;->updatePlayPauseButton(I)V
+ 
+     .line 3843
+-    invoke-static {}, Landroid/os/DeviceEnvironment;->supportFirebaseMode()Z
++    const/4 v0, 0x0
++
+ 
+-    move-result v0
+ 
+     if-eqz v0, :cond_1
+ 
+@@ -7173,9 +7173,9 @@
+ 
+     .line 2964
+     .local v18, "darSampleRate":I
+-    invoke-static {}, Landroid/os/DeviceEnvironment;->supportAudioDAR()Z
++    const/16 v21, 0x0
++
+ 
+-    move-result v21
+ 
+     move-wide/from16 v22, v6
+ 
+@@ -7999,9 +7999,9 @@
+     invoke-static {v7, v3}, Lcom/iriver/ak/logutil/AkLog;->w(Ljava/lang/String;Ljava/lang/String;)I
+ 
+     .line 3113
+-    invoke-static {}, Landroid/os/DeviceEnvironment;->supportHwDAR()Z
++    const/4 v3, 0x0
++
+ 
+-    move-result v3
+ 
+     if-nez v3, :cond_1f
+ 
+@@ -8277,9 +8277,9 @@
+     if-lez v5, :cond_24
+ 
+     .line 3150
+-    invoke-static {}, Landroid/os/DeviceEnvironment;->supportHwDAR()Z
++    const/4 v5, 0x0
++
+ 
+-    move-result v5
+ 
+     if-nez v5, :cond_23
+ 
+@@ -9193,9 +9193,9 @@
+ 
+     if-nez v0, :cond_1
+ 
+-    invoke-static {}, Landroid/os/DeviceEnvironment;->supportAudioDAR()Z
++    const/4 v0, 0x0
++
+ 
+-    move-result v0
+ 
+     if-eqz v0, :cond_1
+ 
+@@ -10897,9 +10897,9 @@
+ 
+     .line 4462
+     .local v11, "darSampleRate":I
+-    invoke-static {}, Landroid/os/DeviceEnvironment;->supportAudioDAR()Z
++    const/4 v12, 0x0
++
+ 
+-    move-result v12
+ 
+     const/4 v13, 0x0
+ 
+diff --git a/smali_classes6/com/iriver/ak/music/player/nowplaying/NowplayingListAdapter.smali b/smali_classes6/com/iriver/ak/music/player/nowplaying/NowplayingListAdapter.smali
+index 15ae9e6..596d722 100644
+--- a/smali_classes6/com/iriver/ak/music/player/nowplaying/NowplayingListAdapter.smali
++++ b/smali_classes6/com/iriver/ak/music/player/nowplaying/NowplayingListAdapter.smali
+@@ -1215,9 +1215,9 @@
+ 
+     if-nez v5, :cond_19
+ 
+-    invoke-static {}, Landroid/os/DeviceEnvironment;->supportAkReplyGain()Z
++    const/4 v5, 0x0
++
+ 
+-    move-result v5
+ 
+     if-eqz v5, :cond_19
+ 
+diff --git a/smali_classes6/com/iriver/ak/music/player/receiver/DirectBootReceiver.smali b/smali_classes6/com/iriver/ak/music/player/receiver/DirectBootReceiver.smali
+index 98a154d..2f4dca6 100644
+--- a/smali_classes6/com/iriver/ak/music/player/receiver/DirectBootReceiver.smali
++++ b/smali_classes6/com/iriver/ak/music/player/receiver/DirectBootReceiver.smali
+@@ -163,9 +163,9 @@
+     invoke-static {v1, v2}, Lcom/iriver/ak/logutil/AkLog;->i(Ljava/lang/String;Ljava/lang/String;)I
+ 
+     .line 28
+-    invoke-virtual {p1}, Landroid/content/Context;->createDeviceProtectedStorageContext()Landroid/content/Context;
++    move-object v1, p1
++
+ 
+-    move-result-object v1
+ 
+     iput-object v1, p0, Lcom/iriver/ak/music/player/receiver/DirectBootReceiver;->mDBContext:Landroid/content/Context;
+ 
+diff --git a/smali_classes6/com/iriver/ak/music/player/receiver/MediaPlaybackButtonReceiver.smali b/smali_classes6/com/iriver/ak/music/player/receiver/MediaPlaybackButtonReceiver.smali
+index 43e8429..14c157b 100644
+--- a/smali_classes6/com/iriver/ak/music/player/receiver/MediaPlaybackButtonReceiver.smali
++++ b/smali_classes6/com/iriver/ak/music/player/receiver/MediaPlaybackButtonReceiver.smali
+@@ -219,9 +219,9 @@
+     invoke-virtual {v2, v3}, Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
+ 
+     .line 89
+-    invoke-static {}, Landroid/os/DeviceEnvironment;->supportXmosWithUsb()Z
++    const/4 v3, 0x0
++
+ 
+-    move-result v3
+ 
+     const-string v4, "pause"
+ 
+diff --git a/smali_classes6/com/iriver/ak/music/player/service/MediaPlaybackService.smali b/smali_classes6/com/iriver/ak/music/player/service/MediaPlaybackService.smali
+index 8309214..657a17d 100644
+--- a/smali_classes6/com/iriver/ak/music/player/service/MediaPlaybackService.smali
++++ b/smali_classes6/com/iriver/ak/music/player/service/MediaPlaybackService.smali
+@@ -5930,9 +5930,9 @@
+     .line 158
+     iget-object v0, p0, Lcom/iriver/ak/music/player/service/MediaPlaybackService;->mUserManager:Landroid/os/UserManager;
+ 
+-    invoke-virtual {v0}, Landroid/os/UserManager;->isUserUnlocked()Z
++    const/4 v0, 0x1
++
+ 
+-    move-result v0
+ 
+     if-nez v0, :cond_0
+ 
+@@ -5941,9 +5941,9 @@
+ 
+     move-result-object v0
+ 
+-    invoke-virtual {v0}, Landroid/content/Context;->createDeviceProtectedStorageContext()Landroid/content/Context;
++    move-object v0, v0
++
+ 
+-    move-result-object v0
+ 
+     iput-object v0, p0, Lcom/iriver/ak/music/player/service/MediaPlaybackService;->mContext:Landroid/content/Context;
+ 
+@@ -6797,9 +6797,9 @@
+     .line 888
+     iget-object v0, p0, Lcom/iriver/ak/music/player/service/MediaPlaybackService;->mUserManager:Landroid/os/UserManager;
+ 
+-    invoke-virtual {v0}, Landroid/os/UserManager;->isUserUnlocked()Z
++    const/4 v0, 0x1
++
+ 
+-    move-result v0
+ 
+     if-nez v0, :cond_0
+ 
+@@ -6808,9 +6808,9 @@
+ 
+     move-result-object v0
+ 
+-    invoke-virtual {v0}, Landroid/content/Context;->createDeviceProtectedStorageContext()Landroid/content/Context;
++    move-object v0, v0
++
+ 
+-    move-result-object v0
+ 
+     iput-object v0, p0, Lcom/iriver/ak/music/player/service/MediaPlaybackService;->mContext:Landroid/content/Context;
+ 
+diff --git a/smali_classes6/com/iriver/ak/music/tutorial/TutorialDialog$TutorialPagerAdapter.smali b/smali_classes6/com/iriver/ak/music/tutorial/TutorialDialog$TutorialPagerAdapter.smali
+index 729fa96..a8b00e5 100644
+--- a/smali_classes6/com/iriver/ak/music/tutorial/TutorialDialog$TutorialPagerAdapter.smali
++++ b/smali_classes6/com/iriver/ak/music/tutorial/TutorialDialog$TutorialPagerAdapter.smali
+@@ -215,9 +215,9 @@
+ 
+     .line 193
+     .local v4, "fourth":Landroid/view/View;
+-    invoke-static {}, Landroid/os/DeviceEnvironment;->supportLevelMeter()Z
++    const/4 v5, 0x0
++
+ 
+-    move-result v5
+ 
+     if-eqz v5, :cond_4
+ 
+diff --git a/smali_classes6/com/iriver/ak/music/tutorial/TutorialDialog.smali b/smali_classes6/com/iriver/ak/music/tutorial/TutorialDialog.smali
+index 3505efc..63e7a39 100644
+--- a/smali_classes6/com/iriver/ak/music/tutorial/TutorialDialog.smali
++++ b/smali_classes6/com/iriver/ak/music/tutorial/TutorialDialog.smali
+@@ -873,9 +873,9 @@
+     .line 94
+     iget-object v0, p0, Lcom/iriver/ak/music/tutorial/TutorialDialog;->mContext:Landroid/content/Context;
+ 
+-    invoke-virtual {v0}, Landroid/content/Context;->createDeviceProtectedStorageContext()Landroid/content/Context;
++    move-object v0, v0
++
+ 
+-    move-result-object v0
+ 
+     .line 96
+     .local v0, "dbContext":Landroid/content/Context;
+diff --git a/smali_classes6/com/iriver/ak/music/utils/Utils.smali b/smali_classes6/com/iriver/ak/music/utils/Utils.smali
+index 01d62ea..86bc3ac 100644
+--- a/smali_classes6/com/iriver/ak/music/utils/Utils.smali
++++ b/smali_classes6/com/iriver/ak/music/utils/Utils.smali
+@@ -4762,15 +4762,7 @@
+ 
+     move-result-object v0
+ 
+-    invoke-virtual {v0}, Landroid/content/res/Configuration;->getLocales()Landroid/os/LocaleList;
+-
+-    move-result-object v0
+-
+-    const/4 v1, 0x0
+-
+-    invoke-virtual {v0, v1}, Landroid/os/LocaleList;->get(I)Ljava/util/Locale;
+-
+-    move-result-object v0
++    iget-object v0, v0, Landroid/content/res/Configuration;->locale:Ljava/util/Locale;
+ 
+     .line 1667
+     .local v0, "locale":Ljava/util/Locale;
+@@ -7021,9 +7013,9 @@
+     .param p1, "eventName"    # Ljava/lang/String;
+ 
+     .line 1368
+-    invoke-static {}, Landroid/os/DeviceEnvironment;->supportFirebaseMode()Z
++    const/4 v0, 0x0
++
+ 
+-    move-result v0
+ 
+     if-eqz v0, :cond_0
+ 
+diff --git a/smali_classes6/com/iriver/ak/repository/nowplaying/AkNowPlayingDao_Impl.smali b/smali_classes6/com/iriver/ak/repository/nowplaying/AkNowPlayingDao_Impl.smali
+index 58311ed..f488ba3 100644
+--- a/smali_classes6/com/iriver/ak/repository/nowplaying/AkNowPlayingDao_Impl.smali
++++ b/smali_classes6/com/iriver/ak/repository/nowplaying/AkNowPlayingDao_Impl.smali
+@@ -2763,7 +2763,9 @@
+ 
+     .line 337
+     :try_start_0
+-    invoke-super {p0, p1}, Lcom/iriver/ak/repository/nowplaying/AkNowPlayingDao;->insertList(Ljava/util/List;)V
++    invoke-virtual {p0}, Lcom/iriver/ak/repository/nowplaying/AkNowPlayingDao_Impl;->deleteAll()V
++
++    invoke-virtual {p0, p1}, Lcom/iriver/ak/repository/nowplaying/AkNowPlayingDao_Impl;->insertAll(Ljava/util/List;)V
+ 
+     .line 338
+     iget-object v0, p0, Lcom/iriver/ak/repository/nowplaying/AkNowPlayingDao_Impl;->__db:Landroidx/room/RoomDatabase;

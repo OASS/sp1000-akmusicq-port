@@ -1,0 +1,13 @@
+# Reference hashes for the v2.8 build (artifacts are not committed).
+# Verify your own original APK / built APK against these values.
+
+23ef7d39ea986982795afa20c8b866a2410c1ebcfeda3e2a72889ec5eda7a92d  AkMusicQ.apk                        SP3000 original, 27351351 bytes
+cb54802fd12a67fa7860d7a61602a52f54121cfe7eca7df9bc65498dcde900bf  AkMusicQ.stage1-unsigned.apk        after manifest/DEX patch, 27207525 bytes
+3e5ff055f479e46a7dd8379b3556e3ed0f9324ed230a37aa5c0e95ea715e5d3d  AkMusicQ.v2.8-unsigned.apk           after classes6.dex replacement, 27221329 bytes
+3aadd9eca141848e5f38829020d6ec9ab07a8ef4ef00eb040886caff3ab0a062  AkMusicQ-SP1000-v2.8.apk            final signed APK, 27351359 bytes
+
+# Build metadata:
+# - versionName 1.0, versionCode 2
+# - minSdkVersion 23, targetSdkVersion 29
+# - signer certificate SHA-256: c8a2e9bccf597c2fb6dc66bee293fc13f2fc47ec77bc6b2b0d52c11f51192ab8
+# - smali patch: patches/akmusicq-smali.patch (20 files)

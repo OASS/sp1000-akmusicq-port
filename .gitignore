@@ -1,0 +1,25 @@
+# Local working material and firmware artifacts (do not commit)
+.tmp/
+work/
+dist/
+release/
+*.apk
+*.idsig
+*.img
+*.hex
+*.zip
+*.odex
+*.oat
+*.dex
+
+# Tools fetched locally (versions are documented in docs/BUILD.md)
+tools/
+frameworks/
+
+# Python / editor
+__pycache__/
+*.py[cod]
+.venv/
+.idea/
+.vscode/
+

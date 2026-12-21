@@ -1,0 +1,84 @@
+# 验证记录
+
+测试设备：SP1000，Android 6.0.1，build 1730 / MMB29T，API 23。
+测试对象：SP3000 AkMusicQ 移植版 v2.8（versionCode 2，minSdk 23）。
+
+> “能播放”的证据来自界面状态、AudioFocus 与进度时间变化；未进行听感或音频测量。
+
+## 通过的项目
+
+| 检查 | 结果 |
+|---|---|
+| 安装后活动包路径 | `pm path com.iriver.ak.music` → `/data/app/com.iriver.ak.music-1/base.apk` |
+| 包信息 | `dumpsys package`：active：versionCode 2、targetSdk 29；另有原 system 1 的记录 |
+| 冷启动 | 多次重启后能进入主界面，无 `FATAL EXCEPTION` |
+| 媒体库 | Home Gallery 显示本机专辑封面；Songs / Album 列表有内容（见下） |
+| 选歌 | 点击 Song 行后开始播放，迷你播放器显示歌名/歌手/封面与暂停按钮 |
+| 播放中 | Now Playing：`24bit / 48kHz / FLAC`，进度从 `0:21` 到 `0:41`（总长 `8:32`） |
+| 音频焦点 | `dumpsys audio` 出现 `pack: com.iriver.ak.music` 的 AudioFocus entry |
+| 暂停 | 点击暂停后顶部状态和底部图标切到 paused；再次播放后恢复 |
+| 重启 | 最终重启（v2.7 之后）能回到主界面，且再点播放后 AudioFocus 重新出现 |
+| 菜单 | v2.8：Services 下方紧接 Roon Ready，空行消失（截图 03） |
+
+截图：
+
+- `images/01-home-gallery.png` — Home Gallery（v2.8，`screen-v28-home3.png`）
+- `images/04-library-album.png` — Album 列表（`screen-v26-cat.png`）
+- `images/02-now-playing.png` — Now Playing，0:41 / 8:32（`screen-v27-nowplaying2.png`）
+- `images/02-now-playing-0-21.png` — 同一播放过程前一帧，0:21 / 8:32
+- `images/03-side-menu-fixed.png` — v2.8 修复后的侧边菜单
+- `images/00-side-menu-before.jpg` — 用户提供的修复前实拍（Services 与 Roon Ready 之间空一行）
+
+典型的 AudioFocus 行（最终重启后播放时）：
+
+```
+Audio Focus stack entries (last is top of stack):
+  source:android.os.BinderProxy@... -- pack: com.iriver.ak.music --
+  client: android.media.AudioManager@...com.iriver.ak.music.player.BasePlayer$3@... --
+  gain: GAIN -- flags:  -- loss: none -- uid: 1000 --
+  attr: AudioAttributes: usage=1 content=2 flags=0x0 tags=
+```
+
+## 未验证 / 已知失败
+
+- **不要**安装系统固件更新（开机曾弹出 1.73→1.74 的 “Firmware update information”，
+  已按 CANCEL）。升级很可能覆盖 system/数据库或去掉 updated-system-app 状态。
+- SP3000 专有的 DeviceEnvironment 功能都已设为 false，未验证其功能：
+  Firebase、LevelMeter、XmosWithUsb、AkReplyGain、AudioDAR、HwDAR、AkTagEditor、
+  AkBTSink、HighDrivingMode。
+- 未逐项验证：EQ、DAC Filter、搜索、Cue Sheet、文件夹浏览、播放列表、
+  AK Connect / DLNA、Roon Ready、蓝牙、定时器、音频硬件格式、歌词、MQA 等。
+- 仅一台 SP1000 build 1730 上验证；其他 build（1.52 等）未测试。
+- 只看到 UI/状态/进度；没有测量真实模拟输出是否无失真，也没有测 DSD/大文件/长时间播放。
+- 在代码中直接把缺失 API 替换为常量/原 Context 是一种“让应用在旧 OS 上跑”的
+  compatibility shim，不等价于 Android 10 上的原始行为。
+
+## 日志摘录（脱敏）
+
+最终 boot launch（v2.8 前、相同 APK 包状态）的 logcat 中没有
+`FATAL EXCEPTION`、`NoSuchMethodError`、`IncompatibleClassChangeError`、
+`SQLiteException`。v2.8 重启进程后同样无 fatal。
+
+调试过程中出现并已修复的错误：
+
+```
+java.lang.NoSuchMethodError: No static method supportAkTagEditor()Z
+  in class Landroid/os/DeviceEnvironment;
+java.lang.NoSuchMethodError: No virtual method isUserUnlocked()Z
+  in class Landroid/os/UserManager;
+java.lang.NoSuchMethodError: No virtual method createDeviceProtectedStorageContext()
+  in class Lcom/iriver/ak/music/MainActivity;
+java.lang.NoSuchMethodError: No virtual method getLocales()Landroid/os/LocaleList;
+  in class Landroid/content/res/Configuration;
+java.lang.NoSuchMethodError: No interface method setNotificationUris(...)
+  in class Landroid/database/Cursor;
+java.lang.NoSuchMethodError: No interface method getOrDefault(...)
+  in class Ljava/util/Map;
+java.lang.IncompatibleClassChangeError: The method ...
+  AkNowPlayingDao.insertList(java.util.List) ...
+android.database.sqlite.SQLiteException: no such column: gain_track (code 1)
+... no such column: sort_type (code 1)
+```
+
+所有原始 logcat 只保存在制作人的本机（未提交到仓库）。
+

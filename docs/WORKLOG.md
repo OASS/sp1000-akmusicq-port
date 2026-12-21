@@ -1,0 +1,121 @@
+# 2026-12-21 / 2026-12-22 工作记录
+
+目标：把 SP3000 update 包里的 **AkMusicQ** 放到 SP1000 上，并尽量让它能实际使用。
+
+设备与素材：
+
+- SP1000：`iriver/full_avl7420/avl7420:6.0.1/MMB29T/1730:user/dev-keys`，API 23，arm。
+- SP3000 update 包：payload 解出的 Android 10 系统，`.../1510:user/release-keys`。
+- SP3000 `/system/priv-app/AkMusicQ/AkMusicQ.apk`：
+  `com.iriver.ak.music`，versionCode 1，minSdk 29，targetSdk 29，
+  `sharedUserId=android.uid.system`，AOSP platform 证书；
+  SHA-256 `23ef7d39ea986982795afa20c8b866a2410c1ebcfeda3e2a72889ec5eda7a92d`。
+
+## 1. 从 SP3000 payload 里找播放器
+
+- update 包只有 `payload.bin`（Android A/B OTA，CrAU v2，block size 4096）。
+- 用 Python 标准库解析 manifest / 数据区（operation 只有 REPLACE、REPLACE_BZ、REPLACE_XZ），
+  提取并验 hash 出 13 个分区；其中 system/product/vendor 是 ext4。
+- 在 system ext4 里定位 `/system/priv-app/AkMusicQ/AkMusicQ.apk` 并取出。
+- 播放器是 6 个 DEX（约 10302 个类/所有 dex），无 native lib、无 assets。
+
+## 2. 走正常安装被拦下
+
+1. 原 APK `adb install -r` → `INSTALL_FAILED_OLDER_SDK`。
+2. 把 manifest 的 minSdk 改成 23，用 AOSP platform key 重签后，安装起来很快变成
+   **`INSTALL_FAILED_INVALID_APK`**，而且是在 `handleStartCopy` 阶段就被拒绝。
+3. 反汇编 SP1000 的 `services.odex`（`PackageManagerService`）后找到原因：
+   - 生产版本 `ro.debuggable=0` 时，`CHECK_APK_VALIDATION` 被设为 true；
+   - 在非白名单包上，它读 APK 的 X.509 Subject，遇到
+     `CN=Android` + `OU=Android` + `O=Android` 全部命中就记录
+     `### handleStartCopy() / Invalid APK ###` 并返回 `INSTALL_FAILED_INVALID_APK`；
+   - 我们的包沿用原机的 platform 证书（更新所必需），所以必然触发。
+4. 换成 PackageInstaller session API 再试，又在 `PackageInstallerSession.validateInstallLocked`
+   被拦：`Not apk supported`；它要求包名在 framework resources 的 Open App 白名单数组里。
+
+结论：正常安装路径走不通。改为与系统应用更新等价的手动状态：
+
+- 把 v2 APK 放进 `/data/app/com.iriver.ak.music-1/base.apk`；
+- 在 `/data/system/packages.xml` 把活动 `package` 的 codePath 指到 data 路径（version 2，
+  publicFlags 加上 `FLAG_UPDATED_SYSTEM_APP=0x80`），并增加
+  `<updated-package name="com.iriver.ak.music" ...>` 指向 `/system/priv-app/AkMusic`；
+- 重启。第一次只放文件时系统日志是 `Application package ... already installed.
+  Skipping duplicate.`；补上上述 settings 后成功加载为 updated system app。
+
+`packages.xml` 的修改是这次移植中风险最高的一步，安装前需备份。
+
+## 3. 第一次启动：缺 API，逐层修
+
+每次通过 logcat 的 `FATAL EXCEPTION` 拿栈顶，修完重新打包 APK、替换 data/app 下的
+base.apk、重启进程。修复记录（均由 v2.8 的最终 patch 包含）：
+
+| 报错 | 位置 | 处理 |
+|---|---|---|
+| `NoSuchMethodError: DeviceEnvironment.supportAkTagEditor()` | `ConstVariables.<clinit>` | 9 个 SP1000 不存在的开关改 false（16 个调用点） |
+| `NoSuchMethodError: UserManager.isUserUnlocked()` | `MediaPlaybackManagerImpl.init` | 视为 true（Android 6 没有锁定的用户存储） |
+| `NoSuchMethodError: Context.createDeviceProtectedStorageContext()` | Activity/Fragment 的继承调用、其它 10 处 | 改为返回同一个 Context |
+| `NoSuchMethodError: Configuration.getLocales()` | `Utils.getLocaleLanguage` | 改用 `Configuration.locale` |
+| `NoSuchMethodError: Cursor.setNotificationUris(...)` | `AkCursorLoader.loadInBackground` | 去掉该 API 10 调用（try only catches Exception，catch 不到 Error） |
+| `NoSuchMethodError: Map.getOrDefault(...)` | `HomeGalleryBgHashMap.get` | `get` + null → 0 |
+| `NoSuchMethodError: HashMap.replace(...)` | `SortOptionFactory` | 替换为 `put`（调用前已 containsKey，语义一致） |
+| `IncompatibleClassChangeError: ... AkNowPlayingDao.insertList ...` | Room 生成的 `Impl.insertList` | `invoke-super` 接口默认方法改为内联 `deleteAll()` + `insertAll()` |
+| `SQLiteException: no such column: gain_track` 等 | MediaProvider 查询 audio/playlists | 改 `external.db` 的 schema 与 view |
+
+`DeviceEnvironment` 缺失项里，SP1000 有的 `supportLedService`、`supportMqaSwDecode`、
+`supportAkFtpServer`、`supportRoonRaat`、`supportBuiltinAmp`、`supportOpenAppService`
+保持原样；缺失的 9 项改成 false。
+
+## 4. MediaProvider 数据字段不兼容
+
+播放器的查询包括：
+
+- `SELECT ... mqa_samplerate, gain_track, gain_album FROM audio ...`
+- `SELECT ... FROM audio_playlists WHERE ... ORDER BY playlist_order DESC ...`
+
+SP1000 原 `external.db`：
+
+- `audio` 是 `audio_meta LEFT JOIN artists LEFT JOIN albums` 的 view；
+- `audio_meta` 是 `SELECT ... FROM files WHERE media_type=2` 的 view；
+- `files` 没有 `gain_track`、`gain_album`、`sort_type`；
+- `audio_playlists` 没有 `sort_type`。
+
+处理（`media_db_migrate.py` / `patches/mediaprovider.sql`）：
+
+- `files` 加三列：`gain_track REAL DEFAULT 0`、`gain_album REAL DEFAULT 0`、
+  `sort_type INTEGER DEFAULT 0`；
+- 重建 `audio_meta` 把 gain 两列带出来，重建 `audio`（`SELECT *`）；
+- 重建 `audio_playlists`，在 select list 中加 `sort_type`。
+
+操作前用 `am force-stop com.android.providers.media` 停掉 provider（uid 10007），
+拉出 `external.db`（含 WAL/SHM）做备份，用宿主 Python sqlite3 改完，
+回写并删掉旧 `-wal`/`-shm`。`PRAGMA integrity_check` = ok，查询与播放列表查询均能跑。
+
+## 5. 菜单空白行（用户反馈）
+
+- 复现：点开侧边菜单，`Services` 与 `Roon Ready` 之间有约一行高度的空白。
+- 定位：`AkSideMenuFragment.onCreateView` 中：
+  ```
+  boolean isSupportFtp = DeviceEnvironment.supportAkFtpServer();
+  iconFtp.setVisibility(isSupportFtp ? VISIBLE : GONE);
+  textFtp.setVisibility(isSupportFtp ? VISIBLE : GONE);
+  // ← 少了 mBtnAkFileDrop.setVisibility(...)
+  ```
+  SP1000 的 `supportAkFtpServer()` 为 false，于是 icon/text 都 GONE 了，
+  但 `menu_side_filedrop_pivot` 这个 41dp 高的占位 View 还是 VISIBLE。
+- 修复：在 `textFtp.setVisibility` 后加一行对 pivot 的同一可见性设置。
+- 审查其它 `DeviceEnvironment` 条件和 ReplayGain/DAR flag：Roon、Builtin Amp 原代码已
+  同时隐藏 pivot；ReplayGain 图标在布局里默认 gone；DAR/ReplayGain 文本用 alpha=0，
+  未发现第二处同类问题。
+- 结果见 `docs/images/00-side-menu-before.jpg`（用户提供）和
+  `docs/images/03-side-menu-fixed.png`（修复后）。
+
+## 6. 最终验证
+
+- 多次完整重启；冷启动后主界面可用，`pm path` 仍是 `/data/app/com.iriver.ak.music-1/base.apk`。
+- 从歌曲列表选歌可播放；播放进度 0:21 → 0:41（Now Playing 截图）。
+- 暂停/恢复可切换；`dumpsys audio` 中出现 `pack: com.iriver.ak.music` 的
+  AudioFocus entry。点播放后 audio focus attribute 为 usage=1。
+- 最终修复菜单后重启进程再开菜单：Services 紧接 Roon Ready，下方全部上移。
+
+未完成/未验证的见 `docs/VERIFICATION.md`。
+
