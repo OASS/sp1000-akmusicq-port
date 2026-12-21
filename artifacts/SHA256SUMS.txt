@@ -1,4 +1,5 @@
-# Reference hashes for the v2.14 build (artifacts are not committed).
+# Reference hashes for the v2.14 APK build (artifacts are not committed).
+# v2.15 is a MediaProvider database-only fix; the APK hashes below are unchanged.
 # Verify your own original APK / built APK against these values.
 
 23ef7d39ea986982795afa20c8b866a2410c1ebcfeda3e2a72889ec5eda7a92d  AkMusicQ.apk                        SP3000 original, 27351351 bytes

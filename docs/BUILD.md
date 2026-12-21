@@ -1,4 +1,4 @@
-# Reproducing the v2.14 build
+# Reproducing the v2.14 APK build (v2.15 is a database-only fix)
 
 This is the exact process used for the validated APK, rewritten with placeholders.
 It is not a universal installer: APK layout and obfuscation can change between
@@ -170,3 +170,11 @@ with the original platform certificate. Our built file is 27,355,455 bytes with 
 Continue with [INSTALL.md](INSTALL.md) and [VERIFICATION.md](VERIFICATION.md).
 The original `/system` partition is not modified by this build; installation touches
 `/data` only.
+
+## v2.15 database view fix (no APK rebuild)
+
+The playlist-empty fix only changes MediaProvider's `audio_playlists_map_info` view.
+Use `scripts/media_db_migrate.py` on the pulled `external.db` copy (auto-detects an
+already-migrated DB and applies `patches/mediaprovider-playlist-members.sql`), write the
+result back, remove WAL/SHM and **reboot** (see [INSTALL.md](INSTALL.md)). No change to
+the APK or its hash is needed for v2.15.

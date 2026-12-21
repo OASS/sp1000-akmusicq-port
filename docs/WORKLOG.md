@@ -227,3 +227,43 @@ Songs / Album / Artist / Genre / Playlists 页（`mHomePager` 的 page 1）。
 - 实测：v2.14 画廊 → 右上角列表按钮 → 曲库加载完成 → BACK →
   `v214-lib4-afterback.png` 回到封面画廊（517,598 字节）。启动和操作无 fatal。
 - 诊断期间临时加的 `BackProbe` 日志/`AkLog.DEBUG` 开关已移除，最终 v2.14 是干净构建。
+
+## 11. 追加：打开播放列表为空（v2.15，仅数据库视图）
+
+用户反馈“play list 里面没有歌曲”。在 Playlists tab（Playlist2 17 首、Playlist1 8 首的计数都正常）
+点击 Playlist2 后列表为空。logcat：
+
+```
+SQLiteException: no such column: gain_track
+while compiling: SELECT _id, _data, audio_id, playlist_id, play_order, storage_id,
+title, artist, mime_type, album_id, composer, _size, duration, album, genre, track,
+year, samplerate, bitdepth, gain_track, gain_album
+FROM audio_playlists_map_info WHERE (playlist_id = 6895) ORDER BY play_order
+```
+
+- 原因：第一次 schema 迁移补了 `audio_meta` / `audio` / `audio_playlists`，但漏了
+  `audio_playlists_map_info`（PlaylistMemberListLoader 用的视图）。SP1000 原定义只从
+  `audio_playlists_map A LEFT JOIN files B` 取到 bitdepth，没带 `gain_track/gain_album`。
+  因此其它列表正常，只有播放列表成员查询报错，`PlaylistMemberListLoader` 捕获异常后
+  返回 null → 界面空白。
+- v2.15：重建 `audio_playlists_map_info`，**保留原全部列**并追加
+  `B.title_key`、`C.artist_key`、`D.album_key`、`B.gain_track`、`B.gain_album`、
+  `B.sort_type`（left join artists/albums 取 key，供播放列表排序用）。
+  - `patches/mediaprovider.sql`：新装时包含该视图；
+  - `patches/mediaprovider-playlist-members.sql`：已迁移 DB 的增量 SQL；
+  - `scripts/media_db_migrate.py`：检测 files 已有 gain_track/gain_album/sort_type 时
+    自动走增量脚本。
+- 设备操作：force-stop app + com.android.providers.media → 以 uid 10007 拉出
+  external.db/WAL/SHM → 在副本应用增量视图 → 写回 external.db、chmod 660、
+  删旧 WAL/SHM → ** reboot **。
+  - 中途教训：有一次写完直接 `am start` 而未 reboot，MediaProvider 日志出现
+    `fromVersionCopy: 0 toVersion: 811`，把 views 全部重建回原版（`audio` 又报
+    no gain_track，files 只剩 1 行）；随后用备份的完整迁移库重写并 reboot 才恢复。
+    所以写完 DB 后必须重启，让 MediaProvider 从正确的 DB 版本加载；并有原始 DB 备份。
+- 验证（重启后）：
+  - 拉回 external.db：user_version 811，files 9124 行，files 有 3 个新列；
+    `audio_playlists_map_info` 末尾有 title_key/artist_key/album_key/gain_track/gain_album/sort_type，
+    mapinfo counts：Playlist1(6894)=8，Playlist2(6895)=17；
+  - 界面：Playlists → Playlist2 显示歌曲（After All 等，17 首），logcat 无 SQLiteException；
+    截图 `docs/images/08-playlist-fixed-v2.15.png`。
+- 版本说明：本次只改 MediaProvider 数据库，APK 代码/哈希与 v2.14 相同，不重新打包 APK。

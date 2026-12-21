@@ -114,6 +114,13 @@ Procedure used:
    `external.db-shm` so SQLite cannot replay stale pages against the new file.
 5. Reboot.
 
+**v2.15 note (playlist empty):** rerun the same command on an already-migrated DB;
+`media_db_migrate.py` detects the existing `files.gain_track/gain_album/sort_type`
+columns and applies only `patches/mediaprovider-playlist-members.sql` (rebuilds
+`audio_playlists_map_info`). Then write it back and **reboot** — starting the app
+without a reboot made MediaProvider run `updateDatabase` from version 0 and revert
+the views to the stock SP1000 definitions.
+
 Keep the original database + WAL/SHM archive until you are done.
 
 ## 4. First run / what to expect

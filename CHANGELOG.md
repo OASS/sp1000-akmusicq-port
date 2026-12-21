@@ -1,5 +1,20 @@
 # Changelog
 
+## v2.15 — 2026-12-22 (database migration only; APK remains v2.14)
+
+- **修复“打开播放列表里面没有歌曲”。** Logcat:
+  `SQLiteException: no such column: gain_track` while compiling
+  `SELECT ... gain_track, gain_album FROM audio_playlists_map_info WHERE playlist_id=...`.
+  The first migration fixed `audio_meta`, `audio` and `audio_playlists` but missed the
+  `audio_playlists_map_info` view used by `PlaylistMemberListLoader`.
+- `patches/mediaprovider.sql` now recreates `audio_playlists_map_info` with
+  `gain_track`, `gain_album` (plus `title_key`, `artist_key`, `album_key`, `sort_type`).
+  `patches/mediaprovider-playlist-members.sql` is the incremental version for an
+  already-migrated DB; `scripts/media_db_migrate.py` auto-detects which one to use.
+- Applied to the device copy, removed old WAL/SHM, rebooted (MediaProvider otherwise
+  ran `updateDatabase` from version 0 and reverted the views), and verified Playlist2
+  shows 17 songs and Playlist1 8 songs. APK hash is unchanged from v2.14.
+
 ## v2.14 — 2026-12-22
 
 - **修复曲库页面按 BACK 无反应。** 点击右上角列表按钮进入的 Songs / Album / Artist /

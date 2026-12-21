@@ -48,3 +48,11 @@ SQL migration applied to a copy of the SP1000 `external.db`. It adds
 `files.gain_track`, `files.gain_album`, `files.sort_type` and recreates the three views.
 Use through `scripts/media_db_migrate.py` (it wraps the copy + sqlite backup API).
 The original SP1000 build 1730 view definitions are included in the migration text.
+
+## `mediaprovider-playlist-members.sql`
+
+v2.15 incremental fix for a DB that already had the first migration: recreates
+`audio_playlists_map_info` with `gain_track` / `gain_album` (plus `title_key`,
+`artist_key`, `album_key`, `sort_type`). Without this view change, opening a playlist
+fails with `no such column: gain_track` in `PlaylistMemberListLoader` and the list is
+empty. `media_db_migrate.py` selects this file automatically for an already-migrated DB.

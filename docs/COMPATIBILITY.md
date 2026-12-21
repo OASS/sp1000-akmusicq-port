@@ -1,6 +1,6 @@
 # Compatibility notes
 
-下面记录 v2.14 相对 SP3000 原版 `AkMusicQ.apk` 的全部已知改动及其原因。所有行号/类名
+下面记录 v2.15 相对 SP3000 原版 `AkMusicQ.apk` 的全部已知改动及其原因。所有行号/类名
 来自 apktool 3.0.3 + jadx 的反编译结果。
 
 ## 1. Install-time changes that cannot be expressed by smali
@@ -303,3 +303,38 @@ if all of the following hold, call `changeHomeIndex(0)`:
 When page 0 is already showing, `changeHomeIndex(0)` is a no-op. Existing
 drawer/Now Playing/album-detail paths before this code are unchanged.
 Verified on device: gallery → top-right list → Songs library → BACK → gallery.
+
+## 11. v2.15: Playlist members view (`audio_playlists_map_info`)
+
+Symptom: Playlists tab showed summary cards/counts but opening a user playlist was empty.
+Logcat contained:
+
+```
+SQLiteException: no such column: gain_track ... while compiling:
+SELECT _id,... samplerate, bitdepth, gain_track, gain_album
+FROM audio_playlists_map_info WHERE (playlist_id = 6895) ORDER BY play_order
+```
+
+`PlaylistMemberListLoader.loadInBackground()` catches the exception and returns null.
+The initial migration updated `audio_meta`, `audio` and `audio_playlists` but not
+`audio_playlists_map_info`, which the original SP1000 schema defined as:
+
+```
+SELECT A._id, A._data, A.audio_id, B._id as audio_rid, ... B.bitdepth
+FROM audio_playlists_map AS A LEFT JOIN files AS B ON A._data = B._data
+```
+
+v2.15 recreates this view with the original 20 columns and adds:
+`B.title_key`, `C.artist_key`, `D.album_key`, `B.gain_track`, `B.gain_album`,
+`B.sort_type`, while left-joining files/artists/albums by the same keys.
+`patches/mediaprovider.sql` includes it for fresh migrations;
+`patches/mediaprovider-playlist-members.sql` is the incremental version and
+`scripts/media_db_migrate.py` chooses it when the files columns already exist.
+
+Operational note from the device: after writing the DB and removing WAL/SHM, reboot
+before starting the app. In one attempt without reboot, MediaProvider logged
+`fromVersionCopy: 0 toVersion: 811` and ran its update scripts (recreating all views
+with the stock SP1000 definitions and leaving files with one row); the full migrated DB
+from the backup had to be written again, followed by reboot. After reboot, reading the
+DB showed user_version 811, files=9124 rows and mapinfo counts Playlist1=8,
+Playlist2=17. The playlist then showed its 17 songs on screen.

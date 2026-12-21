@@ -1,7 +1,7 @@
 # 验证记录
 
 测试设备：SP1000，Android 6.0.1，build 1730 / MMB29T，API 23。
-测试对象：SP3000 AkMusicQ 移植版 v2.14（versionCode 2，minSdk 23）。
+测试对象：SP3000 AkMusicQ 移植版 v2.14 APK + v2.15 MediaProvider 视图修复。
 
 > “能播放”的证据来自界面状态、AudioFocus 与进度时间变化；未进行听感或音频测量。
 
@@ -28,6 +28,7 @@
 | 返回键：专辑 | 画廊点开专辑详情 → BACK → 返回画廊 |
 | 返回键：Now Playing | 点底部迷你播放器展开 Now Playing → BACK → 收起并回原页面 |
 | 返回键：曲库（v2.14） | 右上角列表按钮进入 Songs 曲库 / 或切到 Album 等 tab 的顶层 → BACK → 回到封面画廊 |
+| 播放列表（v2.15） | Playlists tab 显示 Playlist2 17 首、Playlist1 8 首；打开 Playlist2 可看到实际歌曲列表，logcat 无 `no such column: gain_track`（截图 08） |
 
 截图：
 
@@ -40,6 +41,7 @@
 - `images/05-amp-sidebar-v2.11.png` — v2.11：加上了 AMP 行与开关的侧边菜单
 - `images/06-amp-settings-v2.10.png` — 点击 AMP 后的 SP1000 AMP 设置页
 - `images/07-amp-sidebar-v2.12.png` — v2.12：三个带开关的行置顶后的侧边栏
+- `images/08-playlist-fixed-v2.15.png` — v2.15：修复后 Playlist2 显示 17 首歌曲
 
 典型的 AudioFocus 行（最终重启后播放时）：
 
@@ -73,6 +75,8 @@ Audio Focus stack entries (last is top of stack):
 最终 boot launch（v2.8 前、相同 APK 包状态）的 logcat 中没有
 `FATAL EXCEPTION`、`NoSuchMethodError`、`IncompatibleClassChangeError`、
 `SQLiteException`。v2.8、v2.10、v2.11、v2.12、v2.13、v2.14 重启进程/重新打开菜单后同样无 fatal。
+v2.15 的播放列表查询之前会抛出 `SQLiteException: no such column: gain_track`；
+重建 `audio_playlists_map_info` 并重启后，打开 Playlist2 的查询成功并列出 17 首歌曲。
 
 调试过程中出现并已修复的错误：
 

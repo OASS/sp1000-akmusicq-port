@@ -3,7 +3,7 @@
 把 **SP3000 固件（update 1510）里的 AkMusicQ 播放器**搬到更老的 **Astell&Kern SP1000**
 （Android 6.0.1 / API 23 / 1730）上的个人研究项目。
 
-当前状态：**实验版 v2.14（2026-12-22）**。已能在 SP1000 上启动、浏览媒体库、播放、
+当前状态：**APK v2.14 + 数据库补丁 v2.15（2026-12-22）**。已能在 SP1000 上启动、浏览媒体库、播放、
 暂停、进入 Now Playing，并在重启后再次启动；新增了 SP1000 dock AMP 的侧边栏入口和
 电源开关。
 
@@ -16,7 +16,7 @@
 | 原 APK SHA-256 | `23ef7d39ea986982795afa20c8b866a2410c1ebcfeda3e2a72889ec5eda7a92d` |
 | 目标 | SP1000，Android 6.0.1，MMB29T，build 1730，API 23 |
 | 包名 | `com.iriver.ak.music`（sharedUserId `android.uid.system`，platform 签名） |
-| 最终版本 | v2.14：versionCode 2 / versionName 1.0；minSdkVersion 23 |
+| 最终版本 | v2.14 APK：versionCode 2 / versionName 1.0；minSdkVersion 23（v2.15 只改 MediaProvider 视图，APK 未变） |
 | 最终 APK SHA-256 | `8d9bfee59b761599e3ffe0e6cccd994baab2e5bdd4b0c4f7c44bca0469815c66` |
 
 > 最终 APK 不放进仓库（版权与仓库体积考虑）。哈希用于校验你自己构建出的 APK 是否一致；
@@ -31,6 +31,7 @@
 | 修复后的侧边菜单 | ![Side menu](docs/images/03-side-menu-fixed.png) |
 | v2.11：AMP 行与开关 | ![AMP sidebar](docs/images/05-amp-sidebar-v2.11.png) |
 | v2.12：三个带开关的行置顶 | ![Sidebar v2.12](docs/images/07-amp-sidebar-v2.12.png) |
+| v2.15：Playlist2 重新显示歌曲 | ![Playlist fixed](docs/images/08-playlist-fixed-v2.15.png) |
 
 已实际验证：
 
@@ -52,6 +53,9 @@
   专辑详情、Now Playing、AMP 设置页的 BACK 也已实测可返回。
 - v2.14：修复右上角列表按钮进入的曲库页面（Songs 等）按 BACK 无反应；
   现在曲库顶层按 BACK 回到封面画廊。
+- v2.15（数据库）：修复打开用户播放列表为空。原 SP1000 的
+  `audio_playlists_map_info` 视图没有 `gain_track`/`gain_album`，播放列表成员查询报
+  `no such column: gain_track`；重建该视图后 Playlist2 显示 17 首、Playlist1 8 首。
 
 **限制：**SP1000 没有的 SP3000 专有功能已被关闭；并非所有界面和功能都逐项验证过。
 不要把它当作“完整可用的官方 SP3000 播放器固件”。详见 [docs/VERIFICATION.md](docs/VERIFICATION.md)
