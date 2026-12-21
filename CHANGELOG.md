@@ -1,5 +1,16 @@
 # Changelog
 
+## v2.12 — 2026-12-22
+
+- **侧边栏排序**：把三个带开关的行移到最上面，顺序为
+  **AK Connect → Roon Ready → AMP**；其余保持原相对顺序：
+  Services → (File Drop) → Equalizer → DAC Filter → Timer Settings。
+- 在 `AmpSideMenuHelper.reorderSwitchRows()` 中运行时改写 ConstraintLayout 的
+  `topToBottom` 约束（`roon_pivot→akconnect_list_layout`、`amp_pivot→roon_pivot`、
+  `service_pivot→amp_pivot`、`eq_pivot→filedrop_pivot`、`dac_filter_pivot→eq_pivot`），
+  不需要重新编译资源表。AK Connect 的 Library/Speaker 面板仍跟随 AK Connect 行；
+  关闭 AK Connect 时面板收起，三个开关行仍然置顶且紧凑（实机截图 07）。
+
 ## v2.11 — 2026-12-22
 
 - AMP 侧边栏开关增加 dock/USB 广播监听

@@ -3,7 +3,7 @@
 把 **SP3000 固件（update 1510）里的 AkMusicQ 播放器**搬到更老的 **Astell&Kern SP1000**
 （Android 6.0.1 / API 23 / 1730）上的个人研究项目。
 
-当前状态：**实验版 v2.11（2026-12-22）**。已能在 SP1000 上启动、浏览媒体库、播放、
+当前状态：**实验版 v2.12（2026-12-22）**。已能在 SP1000 上启动、浏览媒体库、播放、
 暂停、进入 Now Playing，并在重启后再次启动；新增了 SP1000 dock AMP 的侧边栏入口和
 电源开关。
 
@@ -16,8 +16,8 @@
 | 原 APK SHA-256 | `23ef7d39ea986982795afa20c8b866a2410c1ebcfeda3e2a72889ec5eda7a92d` |
 | 目标 | SP1000，Android 6.0.1，MMB29T，build 1730，API 23 |
 | 包名 | `com.iriver.ak.music`（sharedUserId `android.uid.system`，platform 签名） |
-| 最终版本 | v2.11：versionCode 2 / versionName 1.0；minSdkVersion 23 |
-| 最终 APK SHA-256 | `251ef58472916c3db74d1aae112945f08dfbc31222062b3ebb31b0a73f3e9241` |
+| 最终版本 | v2.12：versionCode 2 / versionName 1.0；minSdkVersion 23 |
+| 最终 APK SHA-256 | `a2b34bfeab9d5b78c019834e28098b7faa14ceb5ba6a079541dba2a7525cccff` |
 
 > 最终 APK 不放进仓库（版权与仓库体积考虑）。哈希用于校验你自己构建出的 APK 是否一致；
 > 构建方法见 [docs/BUILD.md](docs/BUILD.md)。
@@ -30,6 +30,7 @@
 | Now Playing（播放在走） | ![Now Playing](docs/images/02-now-playing.png) |
 | 修复后的侧边菜单 | ![Side menu](docs/images/03-side-menu-fixed.png) |
 | v2.11：AMP 行与开关 | ![AMP sidebar](docs/images/05-amp-sidebar-v2.11.png) |
+| v2.12：三个带开关的行置顶 | ![Sidebar v2.12](docs/images/07-amp-sidebar-v2.12.png) |
 
 已实际验证：
 
@@ -44,6 +45,9 @@
   （Low Gain / High Gain / AMP LED / 版本）；
 - AMP 开关跟随 `InputManager.getExternalDockState()`；测试时未连接 AMP（state 0），
   开关按 SP1000 的设置逻辑显示为禁用。实际连接 AMP 后的开/关动作未做硬件验证。
+- v2.12：侧边栏顺序改为 **AK Connect → Roon Ready → AMP → Services → Equalizer →
+  DAC Filter → Timer Settings**；关闭 AK Connect 时 Library/Speaker 面板收起，
+  三个开关行仍保持在最上面，无空行。
 
 **限制：**SP1000 没有的 SP3000 专有功能已被关闭；并非所有界面和功能都逐项验证过。
 不要把它当作“完整可用的官方 SP3000 播放器固件”。详见 [docs/VERIFICATION.md](docs/VERIFICATION.md)
@@ -110,7 +114,7 @@ SP3000 的 AkMusicQ 编译为 Android 10（minSdk 29），并且有三个额外�
 3. 从 `work/` 运行 `git apply ../patches/akmusicq-smali.patch`；
    按 BUILD.md 修改 `apktool.yml` 的 minSdk/versionCode。
 4. 用 `BuildSmaliDex.java` 汇编 `smali_classes6`，再用 `rebuild_patched_apk.py`
-   替换 stage1 的 `classes6.dex`，zipalign + 签名，得到 v2.11 APK。
+   替换 stage1 的 `classes6.dex`，zipalign + 签名，得到 v2.12 APK。
 5. 按 [docs/INSTALL.md](docs/INSTALL.md) 写入 SP1000 并用
    [docs/VERIFICATION.md](docs/VERIFICATION.md) 的步骤检查。
 

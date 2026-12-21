@@ -39,6 +39,7 @@ public final class AmpSideMenuHelper {
             if (context == null) {
                 return;
             }
+            reorderSwitchRows(root, context);
             Resources resources = context.getResources();
             String pkg = context.getPackageName();
             int ampId = resources.getIdentifier("menu_side_amp_pivot", "id", pkg);
@@ -87,6 +88,47 @@ public final class AmpSideMenuHelper {
         } catch (Throwable error) {
             error.printStackTrace();
         }
+    }
+
+    /**
+     * v2.12: put the three switch rows (AK Connect, Roon Ready, AMP) at the top,
+     * in that order. The remaining rows keep their original relative order:
+     * Services -> (File Drop) -> Equalizer -> DAC Filter -> Timer.
+     */
+    private static void reorderSwitchRows(View root, Context context) {
+        try {
+            Resources resources = context.getResources();
+            String pkg = context.getPackageName();
+            int top = resources.getIdentifier("menu_side_top_pivot", "id", pkg);
+            int connectPivot = resources.getIdentifier("menu_side_akconnect_pivot", "id", pkg);
+            int connectList = resources.getIdentifier("menu_side_akconnect_list_layout", "id", pkg);
+            int servicePivot = resources.getIdentifier("menu_side_service_pivot", "id", pkg);
+            int fileDropPivot = resources.getIdentifier("menu_side_filedrop_pivot", "id", pkg);
+            int roonPivot = resources.getIdentifier("menu_side_roon_pivot", "id", pkg);
+            int eqPivot = resources.getIdentifier("menu_side_eq_pivot", "id", pkg);
+            int ampPivot = resources.getIdentifier("menu_side_amp_pivot", "id", pkg);
+            int dacPivot = resources.getIdentifier("menu_side_dac_filter_pivot", "id", pkg);
+
+            setTopBelow(root, roonPivot, connectList);
+            setTopBelow(root, ampPivot, roonPivot);
+            setTopBelow(root, servicePivot, ampPivot);
+            setTopBelow(root, eqPivot, fileDropPivot);
+            setTopBelow(root, dacPivot, eqPivot);
+        } catch (Throwable error) {
+            error.printStackTrace();
+        }
+    }
+
+    private static void setTopBelow(View root, int viewId, int aboveId) throws Exception {
+        if (viewId == 0 || aboveId == 0) {
+            throw new IllegalArgumentException("missing sidebar id");
+        }
+        View view = root.findViewById(viewId);
+        if (view == null) {
+            throw new IllegalStateException("missing sidebar view " + viewId);
+        }
+        Field field = view.getLayoutParams().getClass().getField("topToBottom");
+        field.setInt(view.getLayoutParams(), aboveId);
     }
 
     private static void registerDockReceiver(Context context) {

@@ -1,4 +1,4 @@
-# Reproducing the v2.11 build
+# Reproducing the v2.12 build
 
 This is the exact process used for the validated APK, rewritten with placeholders.
 It is not a universal installer: APK layout and obfuscation can change between
@@ -95,6 +95,10 @@ The patch changes 24 `smali_classes6` files:
 - hide `menu_side_filedrop_pivot` with its icon/text (v2.8 menu gap fix).
 - v2.10/v2.11 AMP sidebar: `supportBuiltinAmp→supportDockAmp`, AMP click action
   `BIAS_SETTINGS→AMP_SETTINGS`, plus the new `AmpSideMenuHelper*.smali` files.
+- v2.12 sidebar order: `AmpSideMenuHelper.reorderSwitchRows()` rewrites five
+  ConstraintLayout `topToBottom` constraints so the three switch rows
+  (AK Connect, Roon Ready, AMP) come first, followed by Services, Equalizer, DAC Filter
+  and Timer Settings.
 
 The three new `AmpSideMenuHelper*.smali` files in the patch were produced from
 `scripts/ampsupport/com/iriver/ak/music/fragments/AmpSideMenuHelper.java`:
@@ -135,25 +139,25 @@ SHA-1/Adler-32.
 
 ```powershell
 python scripts\rebuild_patched_apk.py `
-    AkMusicQ.stage1-unsigned.apk classes6.step.dex AkMusicQ.v2.11-unsigned.apk
-& "$BT\zipalign.exe" -p -f 4 AkMusicQ.v2.11-unsigned.apk AkMusicQ.v2.11-aligned.apk
+    AkMusicQ.stage1-unsigned.apk classes6.step.dex AkMusicQ.v2.12-unsigned.apk
+& "$BT\zipalign.exe" -p -f 4 AkMusicQ.v2.12-unsigned.apk AkMusicQ.v2.12-aligned.apk
 & "$BT\apksigner.bat" sign `
     --key $KEY --cert $CERT `
     --v1-signing-enabled true --v2-signing-enabled true `
-    --out AkMusicQ-SP1000-v2.11.apk AkMusicQ.v2.11-aligned.apk
+    --out AkMusicQ-SP1000-v2.12.apk AkMusicQ.v2.12-aligned.apk
 ```
 
 Check:
 
 ```powershell
-& "$BT\aapt2.exe" dump badging AkMusicQ-SP1000-v2.11.apk | Select-String "minSdk|targetSdk|package:"
-& "$BT\apksigner.bat" verify --print-certs AkMusicQ-SP1000-v2.11.apk
-Get-FileHash AkMusicQ-SP1000-v2.11.apk -Algorithm SHA256
+& "$BT\aapt2.exe" dump badging AkMusicQ-SP1000-v2.12.apk | Select-String "minSdk|targetSdk|package:"
+& "$BT\apksigner.bat" verify --print-certs AkMusicQ-SP1000-v2.12.apk
+Get-FileHash AkMusicQ-SP1000-v2.12.apk -Algorithm SHA256
 ```
 
 Expected: versionCode 2, minSdkVersion 23, targetSdk 29; v1/v2/v3 signatures verify
 with the original platform certificate. Our built file is 27,355,455 bytes with SHA-256
-`251ef58472916c3db74d1aae112945f08dfbc31222062b3ebb31b0a73f3e9241`.
+`a2b34bfeab9d5b78c019834e28098b7faa14ceb5ba6a079541dba2a7525cccff`.
 
 ## Result
 

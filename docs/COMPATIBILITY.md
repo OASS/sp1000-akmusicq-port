@@ -1,6 +1,6 @@
 # Compatibility notes
 
-下面记录 v2.11 相对 SP3000 原版 `AkMusicQ.apk` 的全部已知改动及其原因。所有行号/类名
+下面记录 v2.12 相对 SP3000 原版 `AkMusicQ.apk` 的全部已知改动及其原因。所有行号/类名
 来自 apktool 3.0.3 + jadx 的反编译结果。
 
 ## 1. Install-time changes that cannot be expressed by smali
@@ -228,3 +228,23 @@ Validation: tapping AMP opens `com.iriver.settings/.Settings$AmpSettingsActivity
 With no AMP attached, `getExternalDockState()` is 0; the sidebar switch is therefore
 disabled/unchecked in the test screenshot. The actual on/off transition with a
 physical dock AMP has not been hardware-tested.
+
+## 8. v2.12: switch rows moved to the top
+
+`AmpSideMenuHelper.reorderSwitchRows()` runs at the start of `install()` (after the
+menu layout has been inflated) and changes only `topToBottom` on five existing
+`ConstraintLayout.LayoutParams`:
+
+| View | Before | v2.12 |
+|---|---|---|
+| `menu_side_roon_pivot` | `menu_side_filedrop_pivot` | `menu_side_akconnect_list_layout` |
+| `menu_side_amp_pivot` | `menu_side_eq_pivot` | `menu_side_roon_pivot` |
+| `menu_side_service_pivot` | `menu_side_akconnect_list_layout` | `menu_side_amp_pivot` |
+| `menu_side_eq_pivot` | `menu_side_roon_pivot` | `menu_side_filedrop_pivot` |
+| `menu_side_dac_filter_pivot` | `menu_side_amp_pivot` | `menu_side_eq_pivot` |
+
+The AK Connect Library/Speaker panel stays below AK Connect and is still GONE when
+AK Connect is off. The Timer row is unchanged (`topToBottom` = DAC Filter).
+Result: **AK Connect → Roon Ready → AMP → Services → Equalizer → DAC Filter →
+Timer Settings**. No resource table or layout XML change was needed. Verified on
+device with AK Connect on and off; see `docs/images/07-amp-sidebar-v2.12.png`.

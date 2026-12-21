@@ -1,7 +1,7 @@
 # 验证记录
 
 测试设备：SP1000，Android 6.0.1，build 1730 / MMB29T，API 23。
-测试对象：SP3000 AkMusicQ 移植版 v2.11（versionCode 2，minSdk 23）。
+测试对象：SP3000 AkMusicQ 移植版 v2.12（versionCode 2，minSdk 23）。
 
 > “能播放”的证据来自界面状态、AudioFocus 与进度时间变化；未进行听感或音频测量。
 
@@ -19,7 +19,9 @@
 | 暂停 | 点击暂停后顶部状态和底部图标切到 paused；再次播放后恢复 |
 | 重启 | 最终重启（v2.7 之后）能回到主界面，且再点播放后 AudioFocus 重新出现 |
 | 菜单 | v2.8：Services 下方紧接 Roon Ready，空行消失（截图 03） |
-| AMP 入口（v2.11） | 侧边栏在 Equalizer 与 DAC Filter 之间显示 `AMP` 行，右端有 switch（截图 05） |
+| 菜单顺序（v2.12） | 从上到下：AK Connect → Roon Ready → AMP → Services → Equalizer → DAC Filter → Timer Settings（截图 07） |
+| AK Connect 关闭时（v2.12） | Library/Speaker 面板收起，AK Connect、Roon Ready、AMP 仍在前三行，下面条目紧接，无空行（实机观察） |
+| AMP 入口（v2.11） | 侧边栏显示 `AMP` 行，右端有 switch；v2.11 位于 Equalizer 与 DAC Filter 之间，v2.12 移到最上面（截图 05、07） |
 | AMP 设置入口 | 点 AMP 行 → `dumpsys activity top`：`com.iriver.settings/.Settings$AmpSettingsActivity`；界面显示 AMP、Low Gain、High Gain、AMP LED、Version Unknown（截图 06） |
 | AMP 开关硬件状态 | 测试设备未接 AMP，`InputManager.getExternalDockState()==0`，开关为未勾选+禁用，与 SP1000 AmpSettings 逻辑一致；**未验证连接后的开/关动作** |
 
@@ -33,6 +35,7 @@
 - `images/00-side-menu-before.jpg` — 用户提供的修复前实拍（Services 与 Roon Ready 之间空一行）
 - `images/05-amp-sidebar-v2.11.png` — v2.11：加上了 AMP 行与开关的侧边菜单
 - `images/06-amp-settings-v2.10.png` — 点击 AMP 后的 SP1000 AMP 设置页
+- `images/07-amp-sidebar-v2.12.png` — v2.12：三个带开关的行置顶后的侧边栏
 
 典型的 AudioFocus 行（最终重启后播放时）：
 
@@ -65,7 +68,7 @@ Audio Focus stack entries (last is top of stack):
 
 最终 boot launch（v2.8 前、相同 APK 包状态）的 logcat 中没有
 `FATAL EXCEPTION`、`NoSuchMethodError`、`IncompatibleClassChangeError`、
-`SQLiteException`。v2.8、v2.10、v2.11 重启进程/重新打开菜单后同样无 fatal。
+`SQLiteException`。v2.8、v2.10、v2.11、v2.12 重启进程/重新打开菜单后同样无 fatal。
 
 调试过程中出现并已修复的错误：
 

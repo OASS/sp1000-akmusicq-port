@@ -47,7 +47,7 @@
 ## 3. 第一次启动：缺 API，逐层修
 
 每次通过 logcat 的 `FATAL EXCEPTION` 拿栈顶，修完重新打包 APK、替换 data/app 下的
-base.apk、重启进程。修复记录（均包含在最终 v2.11 patch 中）：
+base.apk、重启进程。修复记录（均包含在最终 v2.12 patch 中）：
 
 | 报错 | 位置 | 处理 |
 |---|---|---|
@@ -154,3 +154,29 @@ SP1000 原 `external.db`：
   （AK Connect、Roon 保持先前的 on 状态）。修复 v2.10 之前不小心点到了 Roon 开关，
   用 `settings put system roon_use 1` 恢复为 on（`upnp_use` 当时为 0，一并恢复到 1）。
   最终截图：`docs/images/05-amp-sidebar-v2.11.png`、`06-amp-settings-v2.10.png`。
+
+## 8. 追加：三个带开关的行置顶（v2.12）
+
+用户要求把带开关的 AK Connect、Roon Ready、AMP 三行挪到侧边栏最上面。资源表不改，
+在 `AmpSideMenuHelper.install()` 开头调用新的 `reorderSwitchRows(root, context)`，
+运行时改写 `ConstraintLayout.LayoutParams.topToBottom`：
+
+| 行 | 原 topToBottom | v2.12 topToBottom |
+|---|---|---|
+| `menu_side_roon_pivot` | `menu_side_filedrop_pivot` | `menu_side_akconnect_list_layout` |
+| `menu_side_amp_pivot` | `menu_side_eq_pivot` | `menu_side_roon_pivot` |
+| `menu_side_service_pivot` | `menu_side_akconnect_list_layout` | `menu_side_amp_pivot` |
+| `menu_side_eq_pivot` | `menu_side_roon_pivot` | `menu_side_filedrop_pivot` |
+| `menu_side_dac_filter_pivot` | `menu_side_amp_pivot` | `menu_side_eq_pivot` |
+
+AK Connect 的 `menu_side_akconnect_list_layout` 仍接在 AK Connect pivot 下方；
+它平时 GONE，关闭 AK Connect 时自动收起，不会插在三个开关行之间。
+`menu_side_power_pivot` 仍接在 DAC Filter 下方。最终顺序：
+**AK Connect（+可展开的 Library/Speaker）→ Roon Ready → AMP → Services →
+Equalizer → DAC Filter → Timer Settings**。
+
+- 实测：v2.12 启动后默认 AK Connect/Roon 均 on，三个带开关行位于最上面；
+  用 `settings put system upnp_use 0` 模拟关闭 AK Connect，面板收起后
+  `AK Connect → Roon Ready → AMP → Services → Equalizer → DAC Filter → Timer Settings`
+  仍然紧凑无空行；随后 `settings put system upnp_use 1` 恢复 on。
+- 截图：`docs/images/07-amp-sidebar-v2.12.png`。logcat 无 fatal。

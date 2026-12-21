@@ -33,7 +33,7 @@ Push the built APK to `/data/local/tmp/`, then from a root/system-UID shell:
 
 ```sh
 mkdir -p /data/app/com.iriver.ak.music-1
-cp /data/local/tmp/AkMusicQ-SP1000-v2.11.apk /data/app/com.iriver.ak.music-1/base.apk
+cp /data/local/tmp/AkMusicQ-SP1000-v2.12.apk /data/app/com.iriver.ak.music-1/base.apk
 chown 1000:1000 /data/app/com.iriver.ak.music-1 /data/app/com.iriver.ak.music-1/base.apk
 chmod 755 /data/app/com.iriver.ak.music-1
 chmod 644 /data/app/com.iriver.ak.music-1/base.apk
