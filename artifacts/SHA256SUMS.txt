@@ -1,8 +1,12 @@
-# Reference hashes for the v2.13 build (artifacts are not committed).
+# Reference hashes for the v2.14 build (artifacts are not committed).
 # Verify your own original APK / built APK against these values.
 
 23ef7d39ea986982795afa20c8b866a2410c1ebcfeda3e2a72889ec5eda7a92d  AkMusicQ.apk                        SP3000 original, 27351351 bytes
 cb54802fd12a67fa7860d7a61602a52f54121cfe7eca7df9bc65498dcde900bf  AkMusicQ.stage1-unsigned.apk        after manifest/DEX patch, 27207525 bytes
+afea3ce28647b5bc40c976b71d8ab36205a1cb6fb3ad5706904137f8c1cfdfd7  AkMusicQ.v2.14-unsigned.apk          after classes6.dex replacement, 27224597 bytes
+8d9bfee59b761599e3ffe0e6cccd994baab2e5bdd4b0c4f7c44bca0469815c66  AkMusicQ-SP1000-v2.14.apk           final signed APK, 27355455 bytes
+
+# Superseded v2.13 artifacts:
 c39691bbbb32bbb565b3628785d50d0dc2ab8840e7d26c141b296c7c3a2ac048  AkMusicQ.v2.13-unsigned.apk          after classes6.dex replacement, 27224505 bytes
 26e550c01074cc25dc4aac1ebbe509851630e1ddfa6550ff231893a0f3ebcb66  AkMusicQ-SP1000-v2.13.apk           final signed APK, 27355455 bytes
 

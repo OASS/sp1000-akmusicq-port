@@ -1,9 +1,298 @@
 diff --git a/smali_classes6/com/iriver/ak/music/MainActivity.smali b/smali_classes6/com/iriver/ak/music/MainActivity.smali
-index 94bf552..7aa054e 100644
+index 94bf552..fe692c0 100644
 --- a/smali_classes6/com/iriver/ak/music/MainActivity.smali
 +++ b/smali_classes6/com/iriver/ak/music/MainActivity.smali
-@@ -551,9 +551,7 @@
-     .locals 6
+@@ -117,7 +117,7 @@
+ 
+ # direct methods
+ .method static constructor <clinit>()V
+-    .locals 1
++    .registers 1
+ 
+     .line 124
+     const-class v0, Lcom/iriver/ak/music/MainActivity;
+@@ -132,7 +132,7 @@
+ .end method
+ 
+ .method public constructor <init>()V
+-    .locals 3
++    .registers 4
+ 
+     .line 121
+     invoke-direct {p0}, Lcom/iriver/ak/music/AbsCompatActivity;-><init>()V
+@@ -258,7 +258,7 @@
+ .end method
+ 
+ .method static synthetic access$000(Lcom/iriver/ak/music/MainActivity;)Landroid/os/storage/StorageManager;
+-    .locals 1
++    .registers 2
+     .param p0, "x0"    # Lcom/iriver/ak/music/MainActivity;
+ 
+     .line 121
+@@ -268,7 +268,7 @@
+ .end method
+ 
+ .method static synthetic access$100(Lcom/iriver/ak/music/MainActivity;)Lcom/iriver/ak/music/observer/StorageChangeObserver;
+-    .locals 1
++    .registers 2
+     .param p0, "x0"    # Lcom/iriver/ak/music/MainActivity;
+ 
+     .line 121
+@@ -278,7 +278,7 @@
+ .end method
+ 
+ .method static synthetic access$1000(Lcom/iriver/ak/music/MainActivity;)Lcom/iriver/ak/repository/player/AkPlayerViewModel;
+-    .locals 1
++    .registers 2
+     .param p0, "x0"    # Lcom/iriver/ak/music/MainActivity;
+ 
+     .line 121
+@@ -288,7 +288,7 @@
+ .end method
+ 
+ .method static synthetic access$1200(Lcom/iriver/ak/music/MainActivity;I)V
+-    .locals 0
++    .registers 2
+     .param p0, "x0"    # Lcom/iriver/ak/music/MainActivity;
+     .param p1, "x1"    # I
+ 
+@@ -299,7 +299,7 @@
+ .end method
+ 
+ .method static synthetic access$1300(Lcom/iriver/ak/music/MainActivity;)Lcom/iriver/ak/music/dialog/ReplayGainProgressFragment;
+-    .locals 1
++    .registers 2
+     .param p0, "x0"    # Lcom/iriver/ak/music/MainActivity;
+ 
+     .line 121
+@@ -309,7 +309,7 @@
+ .end method
+ 
+ .method static synthetic access$1302(Lcom/iriver/ak/music/MainActivity;Lcom/iriver/ak/music/dialog/ReplayGainProgressFragment;)Lcom/iriver/ak/music/dialog/ReplayGainProgressFragment;
+-    .locals 0
++    .registers 2
+     .param p0, "x0"    # Lcom/iriver/ak/music/MainActivity;
+     .param p1, "x1"    # Lcom/iriver/ak/music/dialog/ReplayGainProgressFragment;
+ 
+@@ -320,7 +320,7 @@
+ .end method
+ 
+ .method static synthetic access$1400(Lcom/iriver/ak/music/MainActivity;)Ljava/lang/Runnable;
+-    .locals 1
++    .registers 2
+     .param p0, "x0"    # Lcom/iriver/ak/music/MainActivity;
+ 
+     .line 121
+@@ -330,7 +330,7 @@
+ .end method
+ 
+ .method static synthetic access$1500(Lcom/iriver/ak/music/MainActivity;)Ljava/lang/String;
+-    .locals 1
++    .registers 2
+     .param p0, "x0"    # Lcom/iriver/ak/music/MainActivity;
+ 
+     .line 121
+@@ -340,7 +340,7 @@
+ .end method
+ 
+ .method static synthetic access$1502(Lcom/iriver/ak/music/MainActivity;Ljava/lang/String;)Ljava/lang/String;
+-    .locals 0
++    .registers 2
+     .param p0, "x0"    # Lcom/iriver/ak/music/MainActivity;
+     .param p1, "x1"    # Ljava/lang/String;
+ 
+@@ -351,7 +351,7 @@
+ .end method
+ 
+ .method static synthetic access$200()Ljava/lang/String;
+-    .locals 1
++    .registers 1
+ 
+     .line 121
+     sget-object v0, Lcom/iriver/ak/music/MainActivity;->TAG:Ljava/lang/String;
+@@ -360,7 +360,7 @@
+ .end method
+ 
+ .method static synthetic access$300(Lcom/iriver/ak/music/MainActivity;)Ljava/lang/Runnable;
+-    .locals 1
++    .registers 2
+     .param p0, "x0"    # Lcom/iriver/ak/music/MainActivity;
+ 
+     .line 121
+@@ -370,7 +370,7 @@
+ .end method
+ 
+ .method static synthetic access$400(Lcom/iriver/ak/music/MainActivity;)Ljava/lang/Runnable;
+-    .locals 1
++    .registers 2
+     .param p0, "x0"    # Lcom/iriver/ak/music/MainActivity;
+ 
+     .line 121
+@@ -380,7 +380,7 @@
+ .end method
+ 
+ .method static synthetic access$500(Lcom/iriver/ak/music/MainActivity;)Landroid/os/Handler;
+-    .locals 1
++    .registers 2
+     .param p0, "x0"    # Lcom/iriver/ak/music/MainActivity;
+ 
+     .line 121
+@@ -390,7 +390,7 @@
+ .end method
+ 
+ .method static synthetic access$600(Lcom/iriver/ak/music/MainActivity;)Z
+-    .locals 1
++    .registers 2
+     .param p0, "x0"    # Lcom/iriver/ak/music/MainActivity;
+ 
+     .line 121
+@@ -400,7 +400,7 @@
+ .end method
+ 
+ .method static synthetic access$602(Lcom/iriver/ak/music/MainActivity;Z)Z
+-    .locals 0
++    .registers 2
+     .param p0, "x0"    # Lcom/iriver/ak/music/MainActivity;
+     .param p1, "x1"    # Z
+ 
+@@ -411,7 +411,7 @@
+ .end method
+ 
+ .method static synthetic access$700(Lcom/iriver/ak/music/MainActivity;)Lcom/iriver/ak/music/custom/CustomDrawerLayout;
+-    .locals 1
++    .registers 2
+     .param p0, "x0"    # Lcom/iriver/ak/music/MainActivity;
+ 
+     .line 121
+@@ -421,7 +421,7 @@
+ .end method
+ 
+ .method static synthetic access$800(Lcom/iriver/ak/music/MainActivity;)V
+-    .locals 0
++    .registers 1
+     .param p0, "x0"    # Lcom/iriver/ak/music/MainActivity;
+ 
+     .line 121
+@@ -431,7 +431,7 @@
+ .end method
+ 
+ .method static synthetic access$900(Lcom/iriver/ak/music/MainActivity;)Landroid/graphics/Bitmap;
+-    .locals 1
++    .registers 2
+     .param p0, "x0"    # Lcom/iriver/ak/music/MainActivity;
+ 
+     .line 121
+@@ -441,7 +441,7 @@
+ .end method
+ 
+ .method static synthetic access$902(Lcom/iriver/ak/music/MainActivity;Landroid/graphics/Bitmap;)Landroid/graphics/Bitmap;
+-    .locals 0
++    .registers 2
+     .param p0, "x0"    # Lcom/iriver/ak/music/MainActivity;
+     .param p1, "x1"    # Landroid/graphics/Bitmap;
+ 
+@@ -452,7 +452,7 @@
+ .end method
+ 
+ .method private checkEnableHomePaging(I)Z
+-    .locals 2
++    .registers 4
+     .param p1, "mode"    # I
+ 
+     .line 1649
+@@ -462,15 +462,15 @@
+     .local v0, "result":Z
+     const/4 v1, 0x1
+ 
+-    if-ne p1, v1, :cond_0
++    if-ne p1, v1, :cond_6
+ 
+     .line 1652
+     const/4 v0, 0x0
+ 
+-    goto :goto_0
++    goto :goto_13
+ 
+     .line 1654
+-    :cond_0
++    :cond_6
+     invoke-static {p0}, Lcom/iriver/ak/music/homegallery/HomeGalleryFactory;->getInstance(Landroid/content/Context;)Lcom/iriver/ak/music/homegallery/HomeGalleryFactory;
+ 
+     move-result-object v1
+@@ -479,31 +479,31 @@
+ 
+     move-result v1
+ 
+-    if-nez v1, :cond_1
++    if-nez v1, :cond_12
+ 
+     .line 1655
+     const/4 v0, 0x0
+ 
+-    goto :goto_0
++    goto :goto_13
+ 
+     .line 1657
+-    :cond_1
++    :cond_12
+     const/4 v0, 0x1
+ 
+     .line 1660
+-    :goto_0
++    :goto_13
+     return v0
+ .end method
+ 
+ .method private checkMediaScanning()V
+-    .locals 3
++    .registers 4
+ 
+     .line 1112
+     invoke-direct {p0}, Lcom/iriver/ak/music/MainActivity;->isScanningMedia()Z
+ 
+     move-result v0
+ 
+-    if-eqz v0, :cond_0
++    if-eqz v0, :cond_20
+ 
+     .line 1113
+     sget-object v0, Lcom/iriver/ak/music/MainActivity;->TAG:Ljava/lang/String;
+@@ -519,7 +519,7 @@
+ 
+     const/16 v1, 0x2775
+ 
+-    if-eq v0, v1, :cond_1
++    if-eq v0, v1, :cond_27
+ 
+     .line 1115
+     sget-object v0, Lcom/iriver/ak/music/MainActivity;->TAG:Ljava/lang/String;
+@@ -531,10 +531,10 @@
+     .line 1116
+     invoke-static {v1}, Lcom/iriver/ak/music/model/ItemConstants;->setMediaScannerStatus(I)V
+ 
+-    goto :goto_0
++    goto :goto_27
+ 
+     .line 1119
+-    :cond_0
++    :cond_20
+     sget-object v0, Lcom/iriver/ak/music/MainActivity;->TAG:Ljava/lang/String;
+ 
+     const-string v1, "## checkMediaScanning ## isScanningMedia false.."
+@@ -542,18 +542,16 @@
+     invoke-static {v0, v1}, Lcom/iriver/ak/logutil/AkLog;->d(Ljava/lang/String;Ljava/lang/String;)I
+ 
+     .line 1121
+-    :cond_1
+-    :goto_0
++    :cond_27
++    :goto_27
+     return-void
+ .end method
+ 
+ .method private checkTutorialMode()Z
+-    .locals 6
++    .registers 7
  
      .line 403
 -    invoke-virtual {p0}, Lcom/iriver/ak/music/MainActivity;->createDeviceProtectedStorageContext()Landroid/content/Context;
@@ -13,6 +302,2852 @@ index 94bf552..7aa054e 100644
  
      .line 404
      .local v0, "dbContext":Landroid/content/Context;
+@@ -571,7 +569,7 @@
+ 
+     .line 406
+     .local v3, "sharedPreferences":Landroid/content/SharedPreferences;
+-    if-eqz v3, :cond_0
++    if-eqz v3, :cond_27
+ 
+     .line 407
+     const-string v4, "is_done"
+@@ -600,23 +598,23 @@
+     invoke-static {v2, v4}, Lcom/iriver/ak/logutil/AkLog;->i(Ljava/lang/String;Ljava/lang/String;)I
+ 
+     .line 410
+-    :cond_0
++    :cond_27
+     return v1
+ .end method
+ 
+ .method private closeAllExistedView()V
+-    .locals 2
++    .registers 3
+ 
+     .line 380
+     iget-object v0, p0, Lcom/iriver/ak/music/MainActivity;->mDialogTracker:Lcom/iriver/ak/music/observer/DialogDisplayTracker;
+ 
+-    if-eqz v0, :cond_0
++    if-eqz v0, :cond_7
+ 
+     .line 381
+     invoke-virtual {v0}, Lcom/iriver/ak/music/observer/DialogDisplayTracker;->closeAllVisibleDialogs()V
+ 
+     .line 384
+-    :cond_0
++    :cond_7
+     invoke-direct {p0}, Lcom/iriver/ak/music/MainActivity;->removeAllBackStack()V
+ 
+     .line 387
+@@ -624,13 +622,13 @@
+ 
+     const/4 v1, 0x0
+ 
+-    if-eqz v0, :cond_1
++    if-eqz v0, :cond_1a
+ 
+     invoke-virtual {v0}, Lcom/iriver/ak/repository/player/AkPlayerViewModel;->isPlayerOpen()Z
+ 
+     move-result v0
+ 
+-    if-eqz v0, :cond_1
++    if-eqz v0, :cond_1a
+ 
+     .line 388
+     iget-object v0, p0, Lcom/iriver/ak/music/MainActivity;->mAkPlayerViewModel:Lcom/iriver/ak/repository/player/AkPlayerViewModel;
+@@ -638,16 +636,16 @@
+     invoke-virtual {v0, v1}, Lcom/iriver/ak/repository/player/AkPlayerViewModel;->setUserPlayerWindowOpen(Z)V
+ 
+     .line 391
+-    :cond_1
++    :cond_1a
+     iget-object v0, p0, Lcom/iriver/ak/music/MainActivity;->mAkPlayerViewModel:Lcom/iriver/ak/repository/player/AkPlayerViewModel;
+ 
+-    if-eqz v0, :cond_2
++    if-eqz v0, :cond_29
+ 
+     invoke-virtual {v0}, Lcom/iriver/ak/repository/player/AkPlayerViewModel;->isPlayerWindowHide()Z
+ 
+     move-result v0
+ 
+-    if-eqz v0, :cond_2
++    if-eqz v0, :cond_29
+ 
+     .line 392
+     iget-object v0, p0, Lcom/iriver/ak/music/MainActivity;->mAkPlayerViewModel:Lcom/iriver/ak/repository/player/AkPlayerViewModel;
+@@ -655,14 +653,14 @@
+     invoke-virtual {v0, v1}, Lcom/iriver/ak/repository/player/AkPlayerViewModel;->setUserPlayerWindowHide(Z)V
+ 
+     .line 396
+-    :cond_2
++    :cond_29
+     invoke-static {}, Lcom/iriver/ak/music/AkMusicApplication;->getMainTabState()Lcom/iriver/ak/music/main/MainAppBarStateChangeListener$State;
+ 
+     move-result-object v0
+ 
+     sget-object v1, Lcom/iriver/ak/music/main/MainAppBarStateChangeListener$State;->COLLAPSED:Lcom/iriver/ak/music/main/MainAppBarStateChangeListener$State;
+ 
+-    if-ne v0, v1, :cond_3
++    if-ne v0, v1, :cond_3f
+ 
+     .line 397
+     new-instance v0, Lcom/iriver/ak/music/eventbus/BusCommonType;
+@@ -681,12 +679,12 @@
+ 
+     .line 400
+     .end local v0    # "hideEvent":Lcom/iriver/ak/music/eventbus/BusCommonType;
+-    :cond_3
++    :cond_3f
+     return-void
+ .end method
+ 
+ .method private initViewModel()V
+-    .locals 2
++    .registers 3
+ 
+     .line 664
+     invoke-static {p0}, Landroidx/lifecycle/ViewModelProviders;->of(Landroidx/fragment/app/FragmentActivity;)Landroidx/lifecycle/ViewModelProvider;
+@@ -778,7 +776,7 @@
+ .end method
+ 
+ .method private initialize()V
+-    .locals 5
++    .registers 6
+ 
+     .line 630
+     const v0, 0x7f09017b
+@@ -887,7 +885,7 @@
+ .end method
+ 
+ .method private isCloseBackKeyBehavior()Z
+-    .locals 6
++    .registers 7
+ 
+     .line 833
+     const/4 v0, 0x0
+@@ -904,12 +902,12 @@
+ 
+     move-result v2
+ 
+-    if-lez v2, :cond_1
++    if-lez v2, :cond_4f
+ 
+     .line 837
+     const/4 v2, 0x0
+ 
+-    :try_start_0
++    :try_start_c
+     invoke-virtual {v1, v2}, Landroidx/fragment/app/FragmentManager;->getBackStackEntryAt(I)Landroidx/fragment/app/FragmentManager$BackStackEntry;
+ 
+     move-result-object v2
+@@ -955,7 +953,7 @@
+ 
+     move-result-object v3
+ 
+-    if-eqz v3, :cond_0
++    if-eqz v3, :cond_4d
+ 
+     invoke-interface {v2}, Landroidx/fragment/app/FragmentManager$BackStackEntry;->getName()Ljava/lang/String;
+ 
+@@ -970,31 +968,31 @@
+     invoke-virtual {v3, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+ 
+     move-result v3
+-    :try_end_0
+-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
++    :try_end_4a
++    .catch Ljava/lang/Exception; {:try_start_c .. :try_end_4a} :catch_4e
+ 
+-    if-eqz v3, :cond_0
++    if-eqz v3, :cond_4d
+ 
+     .line 841
+     const/4 v0, 0x1
+ 
+     .line 845
+     .end local v2    # "entry":Landroidx/fragment/app/FragmentManager$BackStackEntry;
+-    :cond_0
+-    goto :goto_0
++    :cond_4d
++    goto :goto_4f
+ 
+     .line 843
+-    :catch_0
++    :catch_4e
+     move-exception v2
+ 
+     .line 847
+-    :cond_1
+-    :goto_0
++    :cond_4f
++    :goto_4f
+     return v0
+ .end method
+ 
+ .method private isCloseGNBAddToPlaylist()Z
+-    .locals 3
++    .registers 4
+ 
+     .line 793
+     invoke-virtual {p0}, Lcom/iriver/ak/music/MainActivity;->getSupportFragmentManager()Landroidx/fragment/app/FragmentManager;
+@@ -1013,7 +1011,7 @@
+     .local v1, "fragment":Landroidx/fragment/app/Fragment;
+     instance-of v2, v1, Lcom/iriver/ak/music/main/AbsTopFragment;
+ 
+-    if-eqz v2, :cond_0
++    if-eqz v2, :cond_1a
+ 
+     .line 796
+     move-object v2, v1
+@@ -1024,7 +1022,7 @@
+ 
+     move-result v2
+ 
+-    if-eqz v2, :cond_0
++    if-eqz v2, :cond_1a
+ 
+     .line 799
+     const/4 v2, 0x1
+@@ -1032,14 +1030,14 @@
+     return v2
+ 
+     .line 803
+-    :cond_0
++    :cond_1a
+     const/4 v2, 0x0
+ 
+     return v2
+ .end method
+ 
+ .method private isScanningMedia()Z
+-    .locals 8
++    .registers 9
+ 
+     .line 1090
+     const/4 v0, 0x0
+@@ -1050,7 +1048,7 @@
+ 
+     .line 1094
+     .local v1, "scanning":Z
+-    :try_start_0
++    :try_start_2
+     invoke-virtual {p0}, Lcom/iriver/ak/music/MainActivity;->getContentResolver()Landroid/content/ContentResolver;
+ 
+     move-result-object v2
+@@ -1082,74 +1080,74 @@
+     move-object v0, v2
+ 
+     .line 1099
+-    if-eqz v0, :cond_0
++    if-eqz v0, :cond_24
+ 
+     invoke-interface {v0}, Landroid/database/Cursor;->getCount()I
+ 
+     move-result v2
+-    :try_end_0
+-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
++    :try_end_20
++    .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_20} :catch_2c
++    .catchall {:try_start_2 .. :try_end_20} :catchall_2a
+ 
+     const/4 v3, 0x1
+ 
+-    if-ne v2, v3, :cond_0
++    if-ne v2, v3, :cond_24
+ 
+     .line 1100
+     const/4 v1, 0x1
+ 
+     .line 1104
+-    :cond_0
+-    if-eqz v0, :cond_1
++    :cond_24
++    if-eqz v0, :cond_33
+ 
+     .line 1105
+-    :goto_0
++    :goto_26
+     invoke-interface {v0}, Landroid/database/Cursor;->close()V
+ 
+-    goto :goto_1
++    goto :goto_33
+ 
+     .line 1104
+-    :catchall_0
++    :catchall_2a
+     move-exception v2
+ 
+-    goto :goto_2
++    goto :goto_34
+ 
+     .line 1101
+-    :catch_0
++    :catch_2c
+     move-exception v2
+ 
+     .line 1102
+     .local v2, "e":Ljava/lang/Exception;
+-    :try_start_1
++    :try_start_2d
+     invoke-virtual {v2}, Ljava/lang/Exception;->printStackTrace()V
+-    :try_end_1
+-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
++    :try_end_30
++    .catchall {:try_start_2d .. :try_end_30} :catchall_2a
+ 
+     .line 1104
+     .end local v2    # "e":Ljava/lang/Exception;
+-    if-eqz v0, :cond_1
++    if-eqz v0, :cond_33
+ 
+     .line 1105
+-    goto :goto_0
++    goto :goto_26
+ 
+     .line 1108
+-    :cond_1
+-    :goto_1
++    :cond_33
++    :goto_33
+     return v1
+ 
+     .line 1104
+-    :goto_2
+-    if-eqz v0, :cond_2
++    :goto_34
++    if-eqz v0, :cond_39
+ 
+     .line 1105
+     invoke-interface {v0}, Landroid/database/Cursor;->close()V
+ 
+-    :cond_2
++    :cond_39
+     throw v2
+ .end method
+ 
+ .method static synthetic lambda$initViewModel$0(Ljava/lang/Boolean;)V
+-    .locals 3
++    .registers 4
+     .param p0, "isUpnpUse"    # Ljava/lang/Boolean;
+ 
+     .line 672
+@@ -1176,7 +1174,7 @@
+ .end method
+ 
+ .method private postEventBackKey()V
+-    .locals 2
++    .registers 3
+ 
+     .line 787
+     new-instance v0, Lcom/iriver/ak/music/eventbus/BusCommonType;
+@@ -1198,7 +1196,7 @@
+ .end method
+ 
+ .method private registerReveiver()V
+-    .locals 6
++    .registers 7
+ 
+     .line 894
+     new-instance v0, Landroid/content/IntentFilter;
+@@ -1294,7 +1292,7 @@
+     .line 915
+     sget-boolean v4, Lcom/iriver/ak/music/AkMusicApplication;->mSupportDirectBoot:Z
+ 
+-    if-eqz v4, :cond_0
++    if-eqz v4, :cond_6a
+ 
+     .line 916
+     new-instance v4, Landroid/content/IntentFilter;
+@@ -1314,7 +1312,7 @@
+ 
+     .line 921
+     .end local v4    # "bootFilter":Landroid/content/IntentFilter;
+-    :cond_0
++    :cond_6a
+     new-instance v4, Landroid/content/IntentFilter;
+ 
+     invoke-direct {v4}, Landroid/content/IntentFilter;-><init>()V
+@@ -1335,7 +1333,7 @@
+ .end method
+ 
+ .method private removeAllBackStack()V
+-    .locals 8
++    .registers 9
+ 
+     .line 1367
+     invoke-virtual {p0}, Lcom/iriver/ak/music/MainActivity;->getSupportFragmentManager()Landroidx/fragment/app/FragmentManager;
+@@ -1353,8 +1351,8 @@
+     const/4 v2, 0x0
+ 
+     .local v2, "i":I
+-    :goto_0
+-    if-ge v2, v1, :cond_0
++    :goto_9
++    if-ge v2, v1, :cond_39
+ 
+     .line 1372
+     invoke-virtual {v0, v2}, Landroidx/fragment/app/FragmentManager;->getBackStackEntryAt(I)Landroidx/fragment/app/FragmentManager$BackStackEntry;
+@@ -1409,21 +1407,21 @@
+     .end local v3    # "entry":Landroidx/fragment/app/FragmentManager$BackStackEntry;
+     add-int/lit8 v2, v2, 0x1
+ 
+-    goto :goto_0
++    goto :goto_9
+ 
+     .line 1377
+     .end local v2    # "i":I
+-    :cond_0
++    :cond_39
+     invoke-direct {p0}, Lcom/iriver/ak/music/MainActivity;->postEventBackKey()V
+ 
+     .line 1379
+-    if-nez v1, :cond_1
++    if-nez v1, :cond_3f
+ 
+     .line 1381
+     return-void
+ 
+     .line 1384
+-    :cond_1
++    :cond_3f
+     invoke-virtual {v0}, Landroidx/fragment/app/FragmentManager;->beginTransaction()Landroidx/fragment/app/FragmentTransaction;
+ 
+     move-result-object v2
+@@ -1438,12 +1436,12 @@
+ 
+     .line 1386
+     .local v3, "subContent":Landroidx/fragment/app/Fragment;
+-    if-eqz v3, :cond_9
++    if-eqz v3, :cond_9c
+ 
+     .line 1393
+     instance-of v4, v3, Lcom/iriver/ak/music/main/album/AlbumsSubTopFragmentImpl;
+ 
+-    if-eqz v4, :cond_2
++    if-eqz v4, :cond_56
+ 
+     .line 1394
+     move-object v4, v3
+@@ -1453,10 +1451,10 @@
+     invoke-virtual {v4}, Lcom/iriver/ak/music/main/album/AlbumsSubTopFragmentImpl;->clearChildFragment()V
+ 
+     .line 1396
+-    :cond_2
++    :cond_56
+     instance-of v4, v3, Lcom/iriver/ak/music/main/artist/ArtistSubTopFragmentImpl;
+ 
+-    if-eqz v4, :cond_3
++    if-eqz v4, :cond_60
+ 
+     .line 1397
+     move-object v4, v3
+@@ -1466,10 +1464,10 @@
+     invoke-virtual {v4}, Lcom/iriver/ak/music/main/artist/ArtistSubTopFragmentImpl;->clearChildFragment()V
+ 
+     .line 1399
+-    :cond_3
++    :cond_60
+     instance-of v4, v3, Lcom/iriver/ak/music/main/artist/latest/CombiArtistSubTopFragmentImpl;
+ 
+-    if-eqz v4, :cond_4
++    if-eqz v4, :cond_6a
+ 
+     .line 1400
+     move-object v4, v3
+@@ -1479,10 +1477,10 @@
+     invoke-virtual {v4}, Lcom/iriver/ak/music/main/artist/latest/CombiArtistSubTopFragmentImpl;->clearChildFragment()V
+ 
+     .line 1402
+-    :cond_4
++    :cond_6a
+     instance-of v4, v3, Lcom/iriver/ak/music/main/genre/GenresSubTopFragmentImpl;
+ 
+-    if-eqz v4, :cond_5
++    if-eqz v4, :cond_74
+ 
+     .line 1403
+     move-object v4, v3
+@@ -1492,10 +1490,10 @@
+     invoke-virtual {v4}, Lcom/iriver/ak/music/main/genre/GenresSubTopFragmentImpl;->clearChildFragment()V
+ 
+     .line 1405
+-    :cond_5
++    :cond_74
+     instance-of v4, v3, Lcom/iriver/ak/music/main/playlist/PlaylistSubTopFragmentImpl;
+ 
+-    if-eqz v4, :cond_6
++    if-eqz v4, :cond_7e
+ 
+     .line 1406
+     move-object v4, v3
+@@ -1505,10 +1503,10 @@
+     invoke-virtual {v4}, Lcom/iriver/ak/music/main/playlist/PlaylistSubTopFragmentImpl;->clearChildFragment()V
+ 
+     .line 1408
+-    :cond_6
++    :cond_7e
+     instance-of v4, v3, Lcom/iriver/ak/music/browser/BrowserSubTopFragmentImpl;
+ 
+-    if-eqz v4, :cond_7
++    if-eqz v4, :cond_88
+ 
+     .line 1409
+     move-object v4, v3
+@@ -1518,10 +1516,10 @@
+     invoke-virtual {v4}, Lcom/iriver/ak/music/browser/BrowserSubTopFragmentImpl;->clearChildFragment()V
+ 
+     .line 1411
+-    :cond_7
++    :cond_88
+     instance-of v4, v3, Lcom/iriver/ak/music/main/cdlibrary/CDLibrarySubTopFragmentImpl;
+ 
+-    if-eqz v4, :cond_8
++    if-eqz v4, :cond_92
+ 
+     .line 1412
+     move-object v4, v3
+@@ -1531,10 +1529,10 @@
+     invoke-virtual {v4}, Lcom/iriver/ak/music/main/cdlibrary/CDLibrarySubTopFragmentImpl;->clearChildFragment()V
+ 
+     .line 1415
+-    :cond_8
++    :cond_92
+     instance-of v4, v3, Lcom/iriver/ak/dlna/fragments/DlnaMusicBrowserSubTopFragmentImpl;
+ 
+-    if-eqz v4, :cond_9
++    if-eqz v4, :cond_9c
+ 
+     .line 1416
+     move-object v4, v3
+@@ -1544,7 +1542,7 @@
+     invoke-virtual {v4}, Lcom/iriver/ak/dlna/fragments/DlnaMusicBrowserSubTopFragmentImpl;->clearChildFragment()V
+ 
+     .line 1420
+-    :cond_9
++    :cond_9c
+     const v4, 0x7f090264
+ 
+     invoke-virtual {v0, v4}, Landroidx/fragment/app/FragmentManager;->findFragmentById(I)Landroidx/fragment/app/Fragment;
+@@ -1556,45 +1554,45 @@
+     nop
+ 
+     .line 1428
+-    :goto_1
+-    :try_start_0
++    :goto_a4
++    :try_start_a4
+     invoke-virtual {v0}, Landroidx/fragment/app/FragmentManager;->getBackStackEntryCount()I
+ 
+     move-result v5
+ 
+-    if-eqz v5, :cond_a
++    if-eqz v5, :cond_ae
+ 
+     .line 1429
+     invoke-virtual {v0}, Landroidx/fragment/app/FragmentManager;->popBackStackImmediate()Z
+-    :try_end_0
+-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
++    :try_end_ad
++    .catch Ljava/lang/Exception; {:try_start_a4 .. :try_end_ad} :catch_b1
++    .catchall {:try_start_a4 .. :try_end_ad} :catchall_af
+ 
+     .line 1431
+-    goto :goto_1
++    goto :goto_a4
+ 
+     .line 1450
+-    :cond_a
+-    :goto_2
+-    goto :goto_3
++    :cond_ae
++    :goto_ae
++    goto :goto_c6
+ 
+     .line 1448
+-    :catchall_0
++    :catchall_af
+     move-exception v5
+ 
+-    goto :goto_4
++    goto :goto_c7
+ 
+     .line 1432
+-    :catch_0
++    :catch_b1
+     move-exception v5
+ 
+     .line 1433
+     .local v5, "e":Ljava/lang/Exception;
+-    :try_start_1
++    :try_start_b2
+     invoke-virtual {v5}, Ljava/lang/Exception;->printStackTrace()V
+ 
+     .line 1435
+-    if-eqz v3, :cond_b
++    if-eqz v3, :cond_bd
+ 
+     .line 1438
+     invoke-virtual {v2, v3}, Landroidx/fragment/app/FragmentTransaction;->remove(Landroidx/fragment/app/Fragment;)Landroidx/fragment/app/FragmentTransaction;
+@@ -1603,49 +1601,49 @@
+     invoke-virtual {v2}, Landroidx/fragment/app/FragmentTransaction;->commitAllowingStateLoss()I
+ 
+     .line 1441
+-    :cond_b
+-    if-eqz v4, :cond_a
++    :cond_bd
++    if-eqz v4, :cond_ae
+ 
+     .line 1444
+     invoke-virtual {v2, v4}, Landroidx/fragment/app/FragmentTransaction;->remove(Landroidx/fragment/app/Fragment;)Landroidx/fragment/app/FragmentTransaction;
+ 
+     .line 1445
+     invoke-virtual {v2}, Landroidx/fragment/app/FragmentTransaction;->commitAllowingStateLoss()I
+-    :try_end_1
+-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
++    :try_end_c5
++    .catchall {:try_start_b2 .. :try_end_c5} :catchall_af
+ 
+-    goto :goto_2
++    goto :goto_ae
+ 
+     .line 1451
+     .end local v5    # "e":Ljava/lang/Exception;
+-    :goto_3
++    :goto_c6
+     return-void
+ 
+     .line 1448
+-    :goto_4
++    :goto_c7
+     throw v5
+ .end method
+ 
+ .method private resumeStatusBar()V
+-    .locals 10
++    .registers 11
+ 
+     .line 706
+     iget-object v0, p0, Lcom/iriver/ak/music/MainActivity;->mAkReplayGainViewModel:Lcom/iriver/ak/repository/replaygain/AkReplayGainViewModel;
+ 
+-    if-eqz v0, :cond_4
++    if-eqz v0, :cond_a9
+ 
+     iget-object v1, p0, Lcom/iriver/ak/music/MainActivity;->mAkConnectedViewModel:Lcom/iriver/ak/repository/connected/AkConnectedViewModel;
+ 
+-    if-eqz v1, :cond_4
++    if-eqz v1, :cond_a9
+ 
+     iget-object v1, p0, Lcom/iriver/ak/music/MainActivity;->mAkPlayerViewModel:Lcom/iriver/ak/repository/player/AkPlayerViewModel;
+ 
+-    if-nez v1, :cond_0
++    if-nez v1, :cond_e
+ 
+-    goto/16 :goto_2
++    goto/16 :goto_a9
+ 
+     .line 710
+-    :cond_0
++    :cond_e
+     invoke-virtual {v0}, Lcom/iriver/ak/repository/replaygain/AkReplayGainViewModel;->getReplayGainItem()Lcom/iriver/ak/repository/replaygain/AkReplayGainItem;
+ 
+     move-result-object v0
+@@ -1666,18 +1664,18 @@
+ 
+     const/4 v4, 0x0
+ 
+-    if-eqz v2, :cond_1
++    if-eqz v2, :cond_20
+ 
+     move v2, v3
+ 
+-    goto :goto_0
++    goto :goto_21
+ 
+-    :cond_1
++    :cond_20
+     move v2, v4
+ 
+     .line 713
+     .local v2, "isProgressDialog":Z
+-    :goto_0
++    :goto_21
+     iget-object v5, p0, Lcom/iriver/ak/music/MainActivity;->mAkConnectedViewModel:Lcom/iriver/ak/repository/connected/AkConnectedViewModel;
+ 
+     invoke-virtual {v5}, Lcom/iriver/ak/repository/connected/AkConnectedViewModel;->isSelectedLocalRenderer()Z
+@@ -1733,9 +1731,9 @@
+     .line 719
+     sget-object v7, Lcom/iriver/ak/repository/replaygain/AkReplayGainStatus;->START:Lcom/iriver/ak/repository/replaygain/AkReplayGainStatus;
+ 
+-    if-ne v1, v7, :cond_2
++    if-ne v1, v7, :cond_78
+ 
+-    if-eqz v2, :cond_2
++    if-eqz v2, :cond_78
+ 
+     .line 720
+     sget-object v3, Lcom/iriver/ak/music/MainActivity;->TAG:Ljava/lang/String;
+@@ -1756,13 +1754,13 @@
+ 
+     invoke-static {v3, v7}, Lcom/iriver/ak/logutil/AkLog;->i(Ljava/lang/String;Ljava/lang/String;)I
+ 
+-    goto :goto_1
++    goto :goto_a1
+ 
+     .line 723
+-    :cond_2
+-    if-eqz v5, :cond_3
++    :cond_78
++    if-eqz v5, :cond_93
+ 
+-    if-eqz v6, :cond_3
++    if-eqz v6, :cond_93
+ 
+     .line 724
+     sget-object v3, Lcom/iriver/ak/music/MainActivity;->TAG:Ljava/lang/String;
+@@ -1783,10 +1781,10 @@
+ 
+     invoke-static {v3, v7}, Lcom/iriver/ak/logutil/AkLog;->i(Ljava/lang/String;Ljava/lang/String;)I
+ 
+-    goto :goto_1
++    goto :goto_a1
+ 
+     .line 727
+-    :cond_3
++    :cond_93
+     sget-object v7, Lcom/iriver/ak/music/MainActivity;->TAG:Ljava/lang/String;
+ 
+     const-string v8, "#### resumeStatusBar #### IRIVER_ACTION_STATUSBAR_TOUCH_ENABLED TRUE"
+@@ -1801,7 +1799,7 @@
+     invoke-static {v7, v3}, Lcom/iriver/ak/music/utils/Utils;->setStatusBarTouch(Landroid/content/Context;Z)V
+ 
+     .line 730
+-    :goto_1
++    :goto_a1
+     invoke-virtual {p0}, Lcom/iriver/ak/music/MainActivity;->getBaseContext()Landroid/content/Context;
+ 
+     move-result-object v3
+@@ -1817,8 +1815,8 @@
+     .end local v2    # "isProgressDialog":Z
+     .end local v5    # "isSelectedLocalRenderer":Z
+     .end local v6    # "isPlayerOpen":Z
+-    :cond_4
+-    :goto_2
++    :cond_a9
++    :goto_a9
+     sget-object v0, Lcom/iriver/ak/music/MainActivity;->TAG:Ljava/lang/String;
+ 
+     const-string v1, "resumeStatusBar one of one viewModel is null!!"
+@@ -1830,7 +1828,7 @@
+ .end method
+ 
+ .method private rxAutoEventRepeatList(I)V
+-    .locals 6
++    .registers 8
+     .param p1, "autoMode"    # I
+ 
+     .line 1562
+@@ -1898,7 +1896,7 @@
+ .end method
+ 
+ .method private rxTagUpdateTrackEvent(Lcom/iriver/ak/music/model/ReplayGainDBItem;)V
+-    .locals 6
++    .registers 8
+     .param p1, "item"    # Lcom/iriver/ak/music/model/ReplayGainDBItem;
+ 
+     .line 1505
+@@ -1968,7 +1966,7 @@
+ .end method
+ 
+ .method private setWallpaperBackground()V
+-    .locals 1
++    .registers 2
+ 
+     .line 1133
+     new-instance v0, Lcom/iriver/ak/music/MainActivity$12;
+@@ -1982,7 +1980,7 @@
+ .end method
+ 
+ .method private showReplayGainDebugPopup(ILjava/lang/String;)V
+-    .locals 1
++    .registers 4
+     .param p1, "progress"    # I
+     .param p2, "filepath"    # Ljava/lang/String;
+ 
+@@ -1998,7 +1996,7 @@
+ .end method
+ 
+ .method private showReplayGainResultPopup(III)V
+-    .locals 11
++    .registers 15
+     .param p1, "successCount"    # I
+     .param p2, "failCount"    # I
+     .param p3, "remainCount"    # I
+@@ -2075,7 +2073,7 @@
+ 
+     const/4 v8, 0x0
+ 
+-    if-eqz v3, :cond_0
++    if-eqz v3, :cond_4f
+ 
+     .line 1738
+     new-array v9, v7, [Ljava/lang/Object;
+@@ -2093,8 +2091,8 @@
+     invoke-virtual {v3, v9}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+ 
+     .line 1740
+-    :cond_0
+-    if-eqz v4, :cond_1
++    :cond_4f
++    if-eqz v4, :cond_60
+ 
+     .line 1741
+     new-array v9, v7, [Ljava/lang/Object;
+@@ -2112,8 +2110,8 @@
+     invoke-virtual {v4, v6}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+ 
+     .line 1743
+-    :cond_1
+-    if-eqz v5, :cond_2
++    :cond_60
++    if-eqz v5, :cond_78
+ 
+     .line 1744
+     const v6, 0x7f0f00d8
+@@ -2137,7 +2135,7 @@
+     invoke-virtual {v5, v6}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+ 
+     .line 1746
+-    :cond_2
++    :cond_78
+     invoke-virtual {v0, v2}, Landroid/app/AlertDialog$Builder;->setView(Landroid/view/View;)Landroid/app/AlertDialog$Builder;
+ 
+     .line 1747
+@@ -2180,90 +2178,90 @@
+ .end method
+ 
+ .method private unregisterReceiver()V
+-    .locals 1
++    .registers 2
+ 
+     .line 936
+     iget-object v0, p0, Lcom/iriver/ak/music/MainActivity;->mScanReceiver:Landroid/content/BroadcastReceiver;
+ 
+-    if-eqz v0, :cond_0
++    if-eqz v0, :cond_7
+ 
+     .line 937
+     invoke-virtual {p0, v0}, Lcom/iriver/ak/music/MainActivity;->unregisterReceiver(Landroid/content/BroadcastReceiver;)V
+ 
+     .line 940
+-    :cond_0
++    :cond_7
+     iget-object v0, p0, Lcom/iriver/ak/music/MainActivity;->mDatabaseRebuildRecv:Landroid/content/BroadcastReceiver;
+ 
+-    if-eqz v0, :cond_1
++    if-eqz v0, :cond_e
+ 
+     .line 941
+     invoke-virtual {p0, v0}, Lcom/iriver/ak/music/MainActivity;->unregisterReceiver(Landroid/content/BroadcastReceiver;)V
+ 
+     .line 943
+-    :cond_1
++    :cond_e
+     iget-object v0, p0, Lcom/iriver/ak/music/MainActivity;->mBroadcastReceiver:Landroid/content/BroadcastReceiver;
+ 
+-    if-eqz v0, :cond_2
++    if-eqz v0, :cond_15
+ 
+     .line 944
+     invoke-virtual {p0, v0}, Lcom/iriver/ak/music/MainActivity;->unregisterReceiver(Landroid/content/BroadcastReceiver;)V
+ 
+     .line 947
+-    :cond_2
++    :cond_15
+     iget-object v0, p0, Lcom/iriver/ak/music/MainActivity;->mMediaButtonReceiver:Lcom/iriver/ak/music/player/receiver/MediaPlaybackButtonReceiver;
+ 
+-    if-eqz v0, :cond_3
++    if-eqz v0, :cond_1c
+ 
+     .line 948
+     invoke-virtual {p0, v0}, Lcom/iriver/ak/music/MainActivity;->unregisterReceiver(Landroid/content/BroadcastReceiver;)V
+ 
+     .line 951
+-    :cond_3
++    :cond_1c
+     sget-boolean v0, Lcom/iriver/ak/music/AkMusicApplication;->mSupportDirectBoot:Z
+ 
+-    if-eqz v0, :cond_4
++    if-eqz v0, :cond_27
+ 
+     .line 952
+     iget-object v0, p0, Lcom/iriver/ak/music/MainActivity;->mBootRecv:Landroid/content/BroadcastReceiver;
+ 
+-    if-eqz v0, :cond_4
++    if-eqz v0, :cond_27
+ 
+     .line 953
+     invoke-virtual {p0, v0}, Lcom/iriver/ak/music/MainActivity;->unregisterReceiver(Landroid/content/BroadcastReceiver;)V
+ 
+     .line 957
+-    :cond_4
++    :cond_27
+     iget-object v0, p0, Lcom/iriver/ak/music/MainActivity;->mMountReceiver:Landroid/content/BroadcastReceiver;
+ 
+-    if-eqz v0, :cond_5
++    if-eqz v0, :cond_2e
+ 
+     .line 958
+     invoke-virtual {p0, v0}, Lcom/iriver/ak/music/MainActivity;->unregisterReceiver(Landroid/content/BroadcastReceiver;)V
+ 
+     .line 968
+-    :cond_5
++    :cond_2e
+     return-void
+ .end method
+ 
+ .method private updateMiniPlayerBG(I)V
+-    .locals 1
++    .registers 3
+     .param p1, "mode"    # I
+ 
+     .line 735
+     iget-object v0, p0, Lcom/iriver/ak/music/MainActivity;->mAkPlayerViewModel:Lcom/iriver/ak/repository/player/AkPlayerViewModel;
+ 
+-    if-eqz v0, :cond_0
++    if-eqz v0, :cond_7
+ 
+     .line 736
+     invoke-virtual {v0, p1}, Lcom/iriver/ak/repository/player/AkPlayerViewModel;->setHomeMode(I)V
+ 
+     .line 738
+-    :cond_0
++    :cond_7
+     return-void
+ .end method
+ 
+ .method private updateReplayGainStatus(Lcom/iriver/ak/repository/replaygain/AkReplayGainStatus;)V
+-    .locals 8
++    .registers 10
+     .param p1, "status"    # Lcom/iriver/ak/repository/replaygain/AkReplayGainStatus;
+ 
+     .line 1669
+@@ -2294,7 +2292,7 @@
+ 
+     const/4 v3, 0x0
+ 
+-    if-ne p1, v0, :cond_1
++    if-ne p1, v0, :cond_4a
+ 
+     .line 1672
+     iget-object v0, p0, Lcom/iriver/ak/music/MainActivity;->mAkReplayGainViewModel:Lcom/iriver/ak/repository/replaygain/AkReplayGainViewModel;
+@@ -2325,7 +2323,7 @@
+ 
+     .line 1676
+     .local v4, "dialog":Lcom/iriver/ak/music/dialog/ReplayGainProgressFragment;
+-    if-eqz v4, :cond_0
++    if-eqz v4, :cond_49
+ 
+     .line 1677
+     const/16 v5, 0x64
+@@ -2348,13 +2346,13 @@
+     .line 1682
+     .end local v0    # "item":Lcom/iriver/ak/repository/replaygain/AkReplayGainItem;
+     .end local v4    # "dialog":Lcom/iriver/ak/music/dialog/ReplayGainProgressFragment;
+-    :cond_0
+-    goto :goto_1
++    :cond_49
++    goto :goto_ac
+ 
+-    :cond_1
++    :cond_4a
+     sget-object v0, Lcom/iriver/ak/repository/replaygain/AkReplayGainStatus;->CANCEL:Lcom/iriver/ak/repository/replaygain/AkReplayGainStatus;
+ 
+-    if-ne p1, v0, :cond_2
++    if-ne p1, v0, :cond_5d
+ 
+     .line 1683
+     const v0, 0x7f0f00d9
+@@ -2373,12 +2371,12 @@
+ 
+     .line 1685
+     .end local v0    # "msg":Ljava/lang/String;
+-    goto :goto_1
++    goto :goto_ac
+ 
+-    :cond_2
++    :cond_5d
+     sget-object v0, Lcom/iriver/ak/repository/replaygain/AkReplayGainStatus;->ERROR:Lcom/iriver/ak/repository/replaygain/AkReplayGainStatus;
+ 
+-    if-ne p1, v0, :cond_4
++    if-ne p1, v0, :cond_83
+ 
+     .line 1686
+     iget-object v0, p0, Lcom/iriver/ak/music/MainActivity;->mAkReplayGainViewModel:Lcom/iriver/ak/repository/replaygain/AkReplayGainViewModel;
+@@ -2393,7 +2391,7 @@
+ 
+     move-result v4
+ 
+-    if-eqz v4, :cond_3
++    if-eqz v4, :cond_78
+ 
+     .line 1688
+     const v4, 0x7f0f00b5
+@@ -2404,10 +2402,10 @@
+ 
+     invoke-virtual {p0, v4, v3}, Lcom/iriver/ak/music/MainActivity;->onProcessFinishedReport(Ljava/lang/String;Z)V
+ 
+-    goto :goto_0
++    goto :goto_ab
+ 
+     .line 1690
+-    :cond_3
++    :cond_78
+     const v4, 0x7f0f00dc
+ 
+     invoke-virtual {p0, v4}, Lcom/iriver/ak/music/MainActivity;->getString(I)Ljava/lang/String;
+@@ -2416,14 +2414,14 @@
+ 
+     invoke-virtual {p0, v4, v3}, Lcom/iriver/ak/music/MainActivity;->onProcessFinishedReport(Ljava/lang/String;Z)V
+ 
+-    goto :goto_0
++    goto :goto_ab
+ 
+     .line 1692
+     .end local v0    # "item":Lcom/iriver/ak/repository/replaygain/AkReplayGainItem;
+-    :cond_4
++    :cond_83
+     sget-object v0, Lcom/iriver/ak/repository/replaygain/AkReplayGainStatus;->SUCCESS:Lcom/iriver/ak/repository/replaygain/AkReplayGainStatus;
+ 
+-    if-ne p1, v0, :cond_5
++    if-ne p1, v0, :cond_ab
+ 
+     .line 1693
+     iget-object v0, p0, Lcom/iriver/ak/music/MainActivity;->mAkReplayGainViewModel:Lcom/iriver/ak/repository/replaygain/AkReplayGainViewModel;
+@@ -2465,20 +2463,20 @@
+ 
+     invoke-virtual {v5, v4}, Lorg/greenrobot/eventbus/EventBus;->post(Ljava/lang/Object;)V
+ 
+-    goto :goto_1
++    goto :goto_ac
+ 
+     .line 1692
+     .end local v0    # "item":Lcom/iriver/ak/repository/replaygain/AkReplayGainItem;
+     .end local v4    # "eventType":Lcom/iriver/ak/music/eventbus/BusCommonType;
+-    :cond_5
+-    :goto_0
++    :cond_ab
++    :goto_ab
+     nop
+ 
+     .line 1703
+-    :goto_1
++    :goto_ac
+     sget-object v0, Lcom/iriver/ak/repository/replaygain/AkReplayGainStatus;->START:Lcom/iriver/ak/repository/replaygain/AkReplayGainStatus;
+ 
+-    if-ne p1, v0, :cond_6
++    if-ne p1, v0, :cond_b8
+ 
+     .line 1704
+     invoke-virtual {p0}, Lcom/iriver/ak/music/MainActivity;->getApplicationContext()Landroid/content/Context;
+@@ -2487,10 +2485,10 @@
+ 
+     invoke-static {v0, v3}, Lcom/iriver/ak/music/utils/Utils;->setStatusBarTouch(Landroid/content/Context;Z)V
+ 
+-    goto :goto_2
++    goto :goto_c8
+ 
+     .line 1706
+-    :cond_6
++    :cond_b8
+     iget-object v0, p0, Lcom/iriver/ak/music/MainActivity;->mAkReplayGainViewModel:Lcom/iriver/ak/repository/replaygain/AkReplayGainViewModel;
+ 
+     invoke-virtual {v0}, Lcom/iriver/ak/repository/replaygain/AkReplayGainViewModel;->getReplayGainItem()Lcom/iriver/ak/repository/replaygain/AkReplayGainItem;
+@@ -2510,14 +2508,14 @@
+ 
+     .line 1710
+     .end local v0    # "item":Lcom/iriver/ak/repository/replaygain/AkReplayGainItem;
+-    :goto_2
++    :goto_c8
+     return-void
+ .end method
+ 
+ 
+ # virtual methods
+ .method public adjustMenuTabVisible(Z)V
+-    .locals 5
++    .registers 7
+     .param p1, "isShow"    # Z
+ 
+     .line 1168
+@@ -2541,7 +2539,7 @@
+ 
+     instance-of v3, v3, Lcom/iriver/ak/music/main/MainFragment;
+ 
+-    if-eqz v3, :cond_0
++    if-eqz v3, :cond_1c
+ 
+     .line 1174
+     sget-object v3, Lcom/iriver/ak/music/MainActivity;->TAG:Ljava/lang/String;
+@@ -2555,10 +2553,10 @@
+ 
+     invoke-virtual {v3, p1}, Lcom/iriver/ak/music/main/MainFragment;->rxMainHeaderStateEvent(Z)V
+ 
+-    goto :goto_0
++    goto :goto_23
+ 
+     .line 1177
+-    :cond_0
++    :cond_1c
+     sget-object v3, Lcom/iriver/ak/music/MainActivity;->TAG:Ljava/lang/String;
+ 
+     const-string v4, "adjustMenuTabVisible - MainFragment is null!!"
+@@ -2566,29 +2564,29 @@
+     invoke-static {v3, v4}, Lcom/iriver/ak/logutil/AkLog;->e(Ljava/lang/String;Ljava/lang/String;)I
+ 
+     .line 1179
+-    :goto_0
++    :goto_23
+     return-void
+ .end method
+ 
+ .method public changeHomeIndex(I)V
+-    .locals 1
++    .registers 3
+     .param p1, "position"    # I
+ 
+     .line 1626
+     iget-object v0, p0, Lcom/iriver/ak/music/MainActivity;->mHomePager:Lcom/iriver/ak/music/custom/CustomViewPager;
+ 
+-    if-eqz v0, :cond_0
++    if-eqz v0, :cond_7
+ 
+     .line 1627
+     invoke-virtual {v0, p1}, Lcom/iriver/ak/music/custom/CustomViewPager;->setCurrentItem(I)V
+ 
+     .line 1629
+-    :cond_0
++    :cond_7
+     return-void
+ .end method
+ 
+ .method public getMenuListMode()I
+-    .locals 1
++    .registers 2
+ 
+     .line 1632
+     iget v0, p0, Lcom/iriver/ak/music/MainActivity;->mListMode:I
+@@ -2597,7 +2595,7 @@
+ .end method
+ 
+ .method public hideSearchList()V
+-    .locals 2
++    .registers 3
+ 
+     .line 881
+     sget-object v0, Lcom/iriver/ak/music/MainActivity;->TAG:Ljava/lang/String;
+@@ -2609,7 +2607,7 @@
+     .line 883
+     iget-object v0, p0, Lcom/iriver/ak/music/MainActivity;->mDrawerLayout:Lcom/iriver/ak/music/custom/CustomDrawerLayout;
+ 
+-    if-eqz v0, :cond_1
++    if-eqz v0, :cond_1f
+ 
+     .line 884
+     const v1, 0x800005
+@@ -2618,29 +2616,29 @@
+ 
+     move-result v0
+ 
+-    if-eqz v0, :cond_0
++    if-eqz v0, :cond_1a
+ 
+     .line 885
+     iget-object v0, p0, Lcom/iriver/ak/music/MainActivity;->mDrawerLayout:Lcom/iriver/ak/music/custom/CustomDrawerLayout;
+ 
+     invoke-virtual {v0, v1}, Lcom/iriver/ak/music/custom/CustomDrawerLayout;->closeDrawer(I)V
+ 
+-    goto :goto_0
++    goto :goto_1f
+ 
+     .line 887
+-    :cond_0
++    :cond_1a
+     iget-object v0, p0, Lcom/iriver/ak/music/MainActivity;->mDrawerLayout:Lcom/iriver/ak/music/custom/CustomDrawerLayout;
+ 
+     invoke-virtual {v0, v1}, Lcom/iriver/ak/music/custom/CustomDrawerLayout;->openDrawer(I)V
+ 
+     .line 890
+-    :cond_1
+-    :goto_0
++    :cond_1f
++    :goto_1f
+     return-void
+ .end method
+ 
+ .method public isCloseAddToPlaylist()Z
+-    .locals 1
++    .registers 2
+ 
+     .line 810
+     const/4 v0, 0x0
+@@ -2649,7 +2647,7 @@
+ .end method
+ 
+ .method public isCloseEditActionMode()Z
+-    .locals 1
++    .registers 2
+ 
+     .line 828
+     const/4 v0, 0x0
+@@ -2658,7 +2656,7 @@
+ .end method
+ 
+ .method public isShowMainPlayer()Z
+-    .locals 2
++    .registers 3
+ 
+     .line 1587
+     iget-object v0, p0, Lcom/iriver/ak/music/MainActivity;->mDrawerLayout:Lcom/iriver/ak/music/custom/CustomDrawerLayout;
+@@ -2669,7 +2667,7 @@
+ 
+     move-result v0
+ 
+-    if-nez v0, :cond_0
++    if-nez v0, :cond_18
+ 
+     iget-object v0, p0, Lcom/iriver/ak/music/MainActivity;->mDrawerLayout:Lcom/iriver/ak/music/custom/CustomDrawerLayout;
+ 
+@@ -2679,7 +2677,7 @@
+ 
+     move-result v0
+ 
+-    if-nez v0, :cond_0
++    if-nez v0, :cond_18
+ 
+     .line 1588
+     const/4 v0, 0x1
+@@ -2687,19 +2685,19 @@
+     return v0
+ 
+     .line 1590
+-    :cond_0
++    :cond_18
+     const/4 v0, 0x0
+ 
+     return v0
+ .end method
+ 
+ .method public isShowingNavigation()Z
+-    .locals 2
++    .registers 3
+ 
+     .line 877
+     iget-object v0, p0, Lcom/iriver/ak/music/MainActivity;->mDrawerLayout:Lcom/iriver/ak/music/custom/CustomDrawerLayout;
+ 
+-    if-eqz v0, :cond_0
++    if-eqz v0, :cond_f
+ 
+     const v1, 0x800003
+ 
+@@ -2707,21 +2705,21 @@
+ 
+     move-result v0
+ 
+-    if-eqz v0, :cond_0
++    if-eqz v0, :cond_f
+ 
+     const/4 v0, 0x1
+ 
+-    goto :goto_0
++    goto :goto_10
+ 
+-    :cond_0
++    :cond_f
+     const/4 v0, 0x0
+ 
+-    :goto_0
++    :goto_10
+     return v0
+ .end method
+ 
+ .method public synthetic lambda$initViewModel$1$MainActivity(Ljava/lang/Boolean;)V
+-    .locals 3
++    .registers 5
+     .param p1, "isStartUpnpService"    # Ljava/lang/Boolean;
+ 
+     .line 676
+@@ -2750,7 +2748,7 @@
+ 
+     const/4 v1, 0x0
+ 
+-    if-eqz v0, :cond_0
++    if-eqz v0, :cond_2c
+ 
+     .line 679
+     invoke-virtual {p0}, Lcom/iriver/ak/music/MainActivity;->getApplicationContext()Landroid/content/Context;
+@@ -2765,10 +2763,10 @@
+ 
+     invoke-virtual {v0}, Landroid/widget/Toast;->show()V
+ 
+-    goto :goto_0
++    goto :goto_47
+ 
+     .line 681
+-    :cond_0
++    :cond_2c
+     invoke-virtual {p0}, Lcom/iriver/ak/music/MainActivity;->getApplicationContext()Landroid/content/Context;
+ 
+     move-result-object v0
+@@ -2786,7 +2784,7 @@
+ 
+     move-result v0
+ 
+-    if-eqz v0, :cond_1
++    if-eqz v0, :cond_47
+ 
+     .line 689
+     invoke-virtual {p0}, Lcom/iriver/ak/music/MainActivity;->getApplicationContext()Landroid/content/Context;
+@@ -2796,13 +2794,13 @@
+     invoke-static {v0}, Lcom/iriver/ak/music/utils/Utils;->setCurrentLedDepthColor(Landroid/content/Context;)V
+ 
+     .line 692
+-    :cond_1
+-    :goto_0
++    :cond_47
++    :goto_47
+     return-void
+ .end method
+ 
+ .method public synthetic lambda$initViewModel$2$MainActivity(Lcom/iriver/ak/repository/replaygain/AkReplayGainStatus;)V
+-    .locals 3
++    .registers 5
+     .param p1, "status"    # Lcom/iriver/ak/repository/replaygain/AkReplayGainStatus;
+ 
+     .line 700
+@@ -2832,7 +2830,7 @@
+ .end method
+ 
+ .method public onBackPressed()V
+-    .locals 3
++    .registers 4
+ 
+     .line 747
+     sget-object v0, Lcom/iriver/ak/music/MainActivity;->TAG:Ljava/lang/String;
+@@ -2850,7 +2848,7 @@
+ 
+     move-result v0
+ 
+-    if-eqz v0, :cond_0
++    if-eqz v0, :cond_20
+ 
+     .line 750
+     sget-object v0, Lcom/iriver/ak/music/MainActivity;->TAG:Ljava/lang/String;
+@@ -2864,10 +2862,10 @@
+ 
+     invoke-virtual {v0, v1}, Lcom/iriver/ak/music/custom/CustomDrawerLayout;->closeDrawer(I)V
+ 
+-    goto :goto_0
++    goto/16 :goto_c3
+ 
+     .line 752
+-    :cond_0
++    :cond_20
+     iget-object v0, p0, Lcom/iriver/ak/music/MainActivity;->mDrawerLayout:Lcom/iriver/ak/music/custom/CustomDrawerLayout;
+ 
+     const v1, 0x800005
+@@ -2876,7 +2874,7 @@
+ 
+     move-result v0
+ 
+-    if-eqz v0, :cond_2
++    if-eqz v0, :cond_47
+ 
+     .line 754
+     sget-object v0, Lcom/iriver/ak/music/MainActivity;->TAG:Ljava/lang/String;
+@@ -2890,7 +2888,7 @@
+ 
+     move-result-object v0
+ 
+-    if-eqz v0, :cond_1
++    if-eqz v0, :cond_41
+ 
+     .line 756
+     invoke-static {}, Lcom/iriver/ak/music/player/motion/nowplaying/AkNowPlayingViewManager;->getInstance()Lcom/iriver/ak/music/player/motion/nowplaying/AkNowPlayingViewManager;
+@@ -2899,23 +2897,23 @@
+ 
+     invoke-virtual {v0}, Lcom/iriver/ak/music/player/motion/nowplaying/AkNowPlayingViewManager;->close()V
+ 
+-    goto :goto_0
++    goto/16 :goto_c3
+ 
+     .line 758
+-    :cond_1
++    :cond_41
+     iget-object v0, p0, Lcom/iriver/ak/music/MainActivity;->mDrawerLayout:Lcom/iriver/ak/music/custom/CustomDrawerLayout;
+ 
+     invoke-virtual {v0, v1}, Lcom/iriver/ak/music/custom/CustomDrawerLayout;->closeDrawer(I)V
+ 
+-    goto :goto_0
++    goto :goto_c3
+ 
+     .line 761
+-    :cond_2
++    :cond_47
+     invoke-direct {p0}, Lcom/iriver/ak/music/MainActivity;->isCloseBackKeyBehavior()Z
+ 
+     move-result v0
+ 
+-    if-eqz v0, :cond_3
++    if-eqz v0, :cond_58
+ 
+     .line 762
+     sget-object v0, Lcom/iriver/ak/music/MainActivity;->TAG:Ljava/lang/String;
+@@ -2931,14 +2929,14 @@
+     return-void
+ 
+     .line 767
+-    :cond_3
++    :cond_58
+     iget-object v0, p0, Lcom/iriver/ak/music/MainActivity;->mAkPlayerViewModel:Lcom/iriver/ak/repository/player/AkPlayerViewModel;
+ 
+     invoke-virtual {v0}, Lcom/iriver/ak/repository/player/AkPlayerViewModel;->isPlayerOpen()Z
+ 
+     move-result v0
+ 
+-    if-eqz v0, :cond_5
++    if-eqz v0, :cond_7d
+ 
+     .line 768
+     iget-object v0, p0, Lcom/iriver/ak/music/MainActivity;->mAkConnectedViewModel:Lcom/iriver/ak/repository/connected/AkConnectedViewModel;
+@@ -2947,7 +2945,7 @@
+ 
+     move-result v0
+ 
+-    if-nez v0, :cond_4
++    if-nez v0, :cond_76
+ 
+     .line 769
+     iget-object v0, p0, Lcom/iriver/ak/music/MainActivity;->mAkPlayerViewModel:Lcom/iriver/ak/repository/player/AkPlayerViewModel;
+@@ -2967,7 +2965,7 @@
+     return-void
+ 
+     .line 774
+-    :cond_4
++    :cond_76
+     sget-object v0, Lcom/iriver/ak/music/MainActivity;->TAG:Ljava/lang/String;
+ 
+     const-string v1, "### onBackPressed ### Speaker Mode!! Pass!!"
+@@ -2975,12 +2973,12 @@
+     invoke-static {v0, v1}, Lcom/iriver/ak/logutil/AkLog;->w(Ljava/lang/String;Ljava/lang/String;)I
+ 
+     .line 778
+-    :cond_5
++    :cond_7d
+     invoke-direct {p0}, Lcom/iriver/ak/music/MainActivity;->isCloseGNBAddToPlaylist()Z
+ 
+     move-result v0
+ 
+-    if-nez v0, :cond_6
++    if-nez v0, :cond_c3
+ 
+     .line 779
+     sget-object v0, Lcom/iriver/ak/music/MainActivity;->TAG:Ljava/lang/String;
+@@ -2992,14 +2990,60 @@
+     .line 780
+     invoke-direct {p0}, Lcom/iriver/ak/music/MainActivity;->postEventBackKey()V
+ 
++    # v2.14: if no contents/search sub-fragment is open and the local
++    # (non-DLNA) menu is active with the Home Gallery enabled, BACK on the
++    # top-level library page returns to Home Gallery. changeHomeIndex(0) is a
++    # no-op when page 0 is already showing.
++    invoke-virtual {p0}, Lcom/iriver/ak/music/MainActivity;->getSupportFragmentManager()Landroidx/fragment/app/FragmentManager;
++
++    move-result-object v0
++
++    const v1, 0x7f0900b5
++
++    invoke-virtual {v0, v1}, Landroidx/fragment/app/FragmentManager;->findFragmentById(I)Landroidx/fragment/app/Fragment;
++
++    move-result-object v2
++
++    if-nez v2, :cond_c3
++
++    const v1, 0x7f090264
++
++    invoke-virtual {v0, v1}, Landroidx/fragment/app/FragmentManager;->findFragmentById(I)Landroidx/fragment/app/Fragment;
++
++    move-result-object v2
++
++    if-nez v2, :cond_c3
++
++    invoke-virtual {p0}, Lcom/iriver/ak/music/MainActivity;->getMenuListMode()I
++
++    move-result v0
++
++    if-nez v0, :cond_c3
++
++    invoke-static {p0}, Lcom/iriver/ak/music/homegallery/HomeGalleryFactory;->getInstance(Landroid/content/Context;)Lcom/iriver/ak/music/homegallery/HomeGalleryFactory;
++
++    move-result-object v0
++
++    invoke-virtual {v0}, Lcom/iriver/ak/music/homegallery/HomeGalleryFactory;->getHomeGalleryUseState()I
++
++    move-result v0
++
++    const/4 v1, 0x1
++
++    if-ne v0, v1, :cond_c3
++
++    const/4 v1, 0x0
++
++    invoke-virtual {p0, v1}, Lcom/iriver/ak/music/MainActivity;->changeHomeIndex(I)V
++
+     .line 783
+-    :cond_6
+-    :goto_0
++    :cond_c3
++    :goto_c3
+     return-void
+ .end method
+ 
+ .method public onBackStackChanged()V
+-    .locals 6
++    .registers 7
+ 
+     .line 1321
+     invoke-virtual {p0}, Lcom/iriver/ak/music/MainActivity;->getSupportFragmentManager()Landroidx/fragment/app/FragmentManager;
+@@ -3017,8 +3061,8 @@
+     const/4 v2, 0x0
+ 
+     .local v2, "i":I
+-    :goto_0
+-    if-ge v2, v1, :cond_0
++    :goto_9
++    if-ge v2, v1, :cond_11
+ 
+     .line 1327
+     invoke-virtual {v0, v2}, Landroidx/fragment/app/FragmentManager;->getBackStackEntryAt(I)Landroidx/fragment/app/FragmentManager$BackStackEntry;
+@@ -3026,11 +3070,11 @@
+     .line 1326
+     add-int/lit8 v2, v2, 0x1
+ 
+-    goto :goto_0
++    goto :goto_9
+ 
+     .line 1332
+     .end local v2    # "i":I
+-    :cond_0
++    :cond_11
+     const v2, 0x7f0900b5
+ 
+     invoke-virtual {v0, v2}, Landroidx/fragment/app/FragmentManager;->findFragmentById(I)Landroidx/fragment/app/Fragment;
+@@ -3053,12 +3097,12 @@
+     nop
+ 
+     .line 1344
+-    if-nez v1, :cond_2
++    if-nez v1, :cond_42
+ 
+     .line 1345
+     iget-object v4, p0, Lcom/iriver/ak/music/MainActivity;->mMainAppBar:Lcom/google/android/material/appbar/AppBarLayout;
+ 
+-    if-eqz v4, :cond_1
++    if-eqz v4, :cond_2b
+ 
+     .line 1346
+     const/4 v5, 0x1
+@@ -3066,14 +3110,14 @@
+     invoke-static {v4, v5}, Lcom/iriver/ak/music/utils/Utils;->mainAppBarScrollEnable(Lcom/google/android/material/appbar/AppBarLayout;Z)V
+ 
+     .line 1349
+-    :cond_1
++    :cond_2b
+     iget-object v4, p0, Lcom/iriver/ak/music/MainActivity;->mHomePager:Lcom/iriver/ak/music/custom/CustomViewPager;
+ 
+-    if-eqz v4, :cond_2
++    if-eqz v4, :cond_42
+ 
+     iget-object v5, p0, Lcom/iriver/ak/music/MainActivity;->mAkPlayerViewModel:Lcom/iriver/ak/repository/player/AkPlayerViewModel;
+ 
+-    if-eqz v5, :cond_2
++    if-eqz v5, :cond_42
+ 
+     .line 1350
+     invoke-virtual {v4}, Lcom/iriver/ak/music/custom/CustomViewPager;->getCurrentItem()I
+@@ -3090,7 +3134,7 @@
+ 
+     .line 1355
+     .local v5, "playerIndex":I
+-    if-eq v4, v5, :cond_2
++    if-eq v4, v5, :cond_42
+ 
+     .line 1358
+     invoke-direct {p0, v4}, Lcom/iriver/ak/music/MainActivity;->updateMiniPlayerBG(I)V
+@@ -3098,47 +3142,47 @@
+     .line 1364
+     .end local v4    # "homeIndex":I
+     .end local v5    # "playerIndex":I
+-    :cond_2
++    :cond_42
+     return-void
+ .end method
+ 
+ .method public onClickEvent(I)V
+-    .locals 1
++    .registers 3
+     .param p1, "id"    # I
+ 
+     .line 1063
+-    packed-switch p1, :pswitch_data_0
++    packed-switch p1, :pswitch_data_e
+ 
+-    goto :goto_0
++    goto :goto_d
+ 
+     .line 1069
+-    :pswitch_0
++    :pswitch_4
+     const/4 v0, 0x1
+ 
+     invoke-virtual {p0, v0}, Lcom/iriver/ak/music/MainActivity;->changeHomeIndex(I)V
+ 
+-    goto :goto_0
++    goto :goto_d
+ 
+     .line 1065
+-    :pswitch_1
++    :pswitch_9
+     invoke-virtual {p0}, Lcom/iriver/ak/music/MainActivity;->toggleNavigation()V
+ 
+     .line 1066
+     nop
+ 
+     .line 1072
+-    :goto_0
++    :goto_d
+     return-void
+ 
+-    :pswitch_data_0
++    :pswitch_data_e
+     .packed-switch 0x7f09008b
+-        :pswitch_1
+-        :pswitch_0
++        :pswitch_9
++        :pswitch_4
+     .end packed-switch
+ .end method
+ 
+ .method public onConfigurationChanged(Landroid/content/res/Configuration;)V
+-    .locals 3
++    .registers 5
+     .param p1, "newConfig"    # Landroid/content/res/Configuration;
+ 
+     .line 583
+@@ -3168,7 +3212,7 @@
+ .end method
+ 
+ .method protected onCreate(Landroid/os/Bundle;)V
+-    .locals 10
++    .registers 12
+     .param p1, "savedInstanceState"    # Landroid/os/Bundle;
+ 
+     .line 415
+@@ -3240,7 +3284,7 @@
+ 
+     move-result v0
+ 
+-    if-eqz v0, :cond_0
++    if-eqz v0, :cond_77
+ 
+     .line 440
+     new-instance v0, Landroid/os/StrictMode$ThreadPolicy$Builder;
+@@ -3298,7 +3342,7 @@
+     invoke-static {v0}, Landroid/os/StrictMode;->setVmPolicy(Landroid/os/StrictMode$VmPolicy;)V
+ 
+     .line 448
+-    :cond_0
++    :cond_77
+     invoke-static {p0}, Lcom/iriver/ak/music/AkMusicApplication;->setActivityCommunicator(Lcom/iriver/ak/music/interfaces/IActivityCommunicator;)V
+ 
+     .line 451
+@@ -3332,7 +3376,7 @@
+     .line 456
+     iget-object v2, p0, Lcom/iriver/ak/music/MainActivity;->mBackRetainedFragment:Lcom/iriver/ak/music/fragments/BackgroundRetainedFragment;
+ 
+-    if-nez v2, :cond_1
++    if-nez v2, :cond_c2
+ 
+     .line 457
+     new-instance v2, Lcom/iriver/ak/music/fragments/BackgroundRetainedFragment;
+@@ -3378,7 +3422,7 @@
+ 
+     .line 462
+     .end local v1    # "result":I
+-    :cond_1
++    :cond_c2
+     const-string v1, "storage"
+ 
+     invoke-virtual {p0, v1}, Lcom/iriver/ak/music/MainActivity;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+@@ -3442,7 +3486,7 @@
+     invoke-virtual {v2, v3}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+ 
+     .line 484
+-    :try_start_0
++    :try_start_fe
+     invoke-static {}, Lorg/greenrobot/eventbus/EventBus;->getDefault()Lorg/greenrobot/eventbus/EventBus;
+ 
+     move-result-object v2
+@@ -3451,7 +3495,7 @@
+ 
+     move-result v2
+ 
+-    if-nez v2, :cond_2
++    if-nez v2, :cond_10f
+ 
+     .line 485
+     invoke-static {}, Lorg/greenrobot/eventbus/EventBus;->getDefault()Lorg/greenrobot/eventbus/EventBus;
+@@ -3459,15 +3503,15 @@
+     move-result-object v2
+ 
+     invoke-virtual {v2, p0}, Lorg/greenrobot/eventbus/EventBus;->register(Ljava/lang/Object;)V
+-    :try_end_0
+-    .catch Lorg/greenrobot/eventbus/EventBusException; {:try_start_0 .. :try_end_0} :catch_0
++    :try_end_10f
++    .catch Lorg/greenrobot/eventbus/EventBusException; {:try_start_fe .. :try_end_10f} :catch_110
+ 
+     .line 489
+-    :cond_2
+-    goto :goto_0
++    :cond_10f
++    goto :goto_114
+ 
+     .line 487
+-    :catch_0
++    :catch_110
+     move-exception v2
+ 
+     .line 488
+@@ -3476,10 +3520,10 @@
+ 
+     .line 491
+     .end local v2    # "e":Lorg/greenrobot/eventbus/EventBusException;
+-    :goto_0
++    :goto_114
+     iget-object v2, p0, Lcom/iriver/ak/music/MainActivity;->mRxCompDisposable:Lio/reactivex/disposables/CompositeDisposable;
+ 
+-    if-nez v2, :cond_3
++    if-nez v2, :cond_11f
+ 
+     .line 492
+     new-instance v2, Lio/reactivex/disposables/CompositeDisposable;
+@@ -3489,7 +3533,7 @@
+     iput-object v2, p0, Lcom/iriver/ak/music/MainActivity;->mRxCompDisposable:Lio/reactivex/disposables/CompositeDisposable;
+ 
+     .line 497
+-    :cond_3
++    :cond_11f
+     sget-object v2, Lcom/iriver/ak/music/MainActivity;->TAG:Ljava/lang/String;
+ 
+     const-string v3, "Create MotionFragment!!!"
+@@ -3530,7 +3574,7 @@
+     .local v4, "homeView":Landroid/view/View;
+     const/4 v5, 0x1
+ 
+-    if-eqz v4, :cond_5
++    if-eqz v4, :cond_1b0
+ 
+     .line 509
+     const v6, 0x7f090189
+@@ -3548,7 +3592,7 @@
+ 
+     const/4 v7, 0x0
+ 
+-    if-eqz v6, :cond_4
++    if-eqz v6, :cond_164
+ 
+     .line 511
+     invoke-virtual {v6, v7}, Lcom/iriver/ak/music/custom/CustomViewPager;->setVisibility(I)V
+@@ -3566,7 +3610,7 @@
+     invoke-virtual {v6, v5}, Lcom/iriver/ak/music/custom/CustomViewPager;->setOffscreenPageLimit(I)V
+ 
+     .line 515
+-    :cond_4
++    :cond_164
+     new-instance v6, Lcom/iriver/ak/music/adapters/MainMenuStatePagerAdapter;
+ 
+     invoke-virtual {p0}, Lcom/iriver/ak/music/MainActivity;->getSupportFragmentManager()Landroidx/fragment/app/FragmentManager;
+@@ -3634,7 +3678,7 @@
+     invoke-virtual {v8, v9}, Lcom/iriver/ak/music/custom/CustomViewPager;->setAdapter(Landroidx/viewpager/widget/PagerAdapter;)V
+ 
+     .line 536
+-    if-nez v6, :cond_5
++    if-nez v6, :cond_1b0
+ 
+     .line 537
+     iget-object v8, p0, Lcom/iriver/ak/music/MainActivity;->mHomePager:Lcom/iriver/ak/music/custom/CustomViewPager;
+@@ -3649,7 +3693,7 @@
+ 
+     .line 546
+     .end local v6    # "homeGalleryState":I
+-    :cond_5
++    :cond_1b0
+     iput-boolean v5, p0, Lcom/iriver/ak/music/MainActivity;->isFirstScan:Z
+ 
+     .line 547
+@@ -3657,7 +3701,7 @@
+ 
+     move-result v5
+ 
+-    if-nez v5, :cond_6
++    if-nez v5, :cond_1c4
+ 
+     .line 548
+     iget-object v5, p0, Lcom/iriver/ak/music/MainActivity;->mHandler:Landroid/os/Handler;
+@@ -3671,12 +3715,12 @@
+     invoke-virtual {v5, v6, v7, v8}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+ 
+     .line 557
+-    :cond_6
++    :cond_1c4
+     return-void
+ .end method
+ 
+ .method protected onDestroy()V
+-    .locals 2
++    .registers 3
+ 
+     .line 608
+     invoke-static {p0}, Lcom/iriver/ak/dlna/controller/RendererController;->getInstance(Landroid/content/Context;)Lcom/iriver/ak/dlna/controller/RendererController;
+@@ -3700,7 +3744,7 @@
+     invoke-virtual {v0, v1}, Lcom/iriver/ak/music/browser/utils/StorageSummaryLoader;->stopMonitoringStorageFileChange(Landroid/content/Context;)V
+ 
+     .line 616
+-    :try_start_0
++    :try_start_15
+     invoke-static {}, Lorg/greenrobot/eventbus/EventBus;->getDefault()Lorg/greenrobot/eventbus/EventBus;
+ 
+     move-result-object v0
+@@ -3709,7 +3753,7 @@
+ 
+     move-result v0
+ 
+-    if-eqz v0, :cond_0
++    if-eqz v0, :cond_26
+ 
+     .line 617
+     invoke-static {}, Lorg/greenrobot/eventbus/EventBus;->getDefault()Lorg/greenrobot/eventbus/EventBus;
+@@ -3717,15 +3761,15 @@
+     move-result-object v0
+ 
+     invoke-virtual {v0, p0}, Lorg/greenrobot/eventbus/EventBus;->unregister(Ljava/lang/Object;)V
+-    :try_end_0
+-    .catch Lorg/greenrobot/eventbus/EventBusException; {:try_start_0 .. :try_end_0} :catch_0
++    :try_end_26
++    .catch Lorg/greenrobot/eventbus/EventBusException; {:try_start_15 .. :try_end_26} :catch_27
+ 
+     .line 621
+-    :cond_0
+-    goto :goto_0
++    :cond_26
++    goto :goto_2b
+ 
+     .line 619
+-    :catch_0
++    :catch_27
+     move-exception v0
+ 
+     .line 620
+@@ -3734,15 +3778,15 @@
+ 
+     .line 623
+     .end local v0    # "e":Lorg/greenrobot/eventbus/EventBusException;
+-    :goto_0
++    :goto_2b
+     iget-object v0, p0, Lcom/iriver/ak/music/MainActivity;->mWallpaperBmp:Landroid/graphics/Bitmap;
+ 
+-    if-eqz v0, :cond_1
++    if-eqz v0, :cond_32
+ 
+     invoke-virtual {v0}, Landroid/graphics/Bitmap;->recycle()V
+ 
+     .line 625
+-    :cond_1
++    :cond_32
+     invoke-super {p0}, Lcom/iriver/ak/music/AbsCompatActivity;->onDestroy()V
+ 
+     .line 626
+@@ -3750,7 +3794,7 @@
+ .end method
+ 
+ .method public onEventBusKey(Lcom/iriver/ak/music/eventbus/BusCommonType;)V
+-    .locals 6
++    .registers 8
+     .param p1, "val"    # Lcom/iriver/ak/music/eventbus/BusCommonType;
+     .annotation runtime Lorg/greenrobot/eventbus/Subscribe;
+     .end annotation
+@@ -3764,7 +3808,7 @@
+     .local v0, "mode":I
+     const/16 v1, 0x6e
+ 
+-    if-ne v0, v1, :cond_1
++    if-ne v0, v1, :cond_1b
+ 
+     .line 1286
+     sget-object v1, Lcom/iriver/ak/music/MainActivity;->TAG:Ljava/lang/String;
+@@ -3782,20 +3826,20 @@
+ 
+     .line 1288
+     .local v1, "item":Lcom/iriver/ak/music/model/ReplayGainDBItem;
+-    if-eqz v1, :cond_0
++    if-eqz v1, :cond_1a
+ 
+     .line 1289
+     invoke-direct {p0, v1}, Lcom/iriver/ak/music/MainActivity;->rxTagUpdateTrackEvent(Lcom/iriver/ak/music/model/ReplayGainDBItem;)V
+ 
+     .line 1291
+     .end local v1    # "item":Lcom/iriver/ak/music/model/ReplayGainDBItem;
+-    :cond_0
+-    goto :goto_0
++    :cond_1a
++    goto :goto_83
+ 
+-    :cond_1
++    :cond_1b
+     const/16 v1, 0x7c
+ 
+-    if-ne v0, v1, :cond_2
++    if-ne v0, v1, :cond_2a
+ 
+     .line 1292
+     sget-object v1, Lcom/iriver/ak/music/MainActivity;->TAG:Ljava/lang/String;
+@@ -3807,15 +3851,15 @@
+     .line 1293
+     invoke-virtual {p0}, Lcom/iriver/ak/music/MainActivity;->showSearchFragment()V
+ 
+-    goto :goto_0
++    goto :goto_83
+ 
+     .line 1294
+-    :cond_2
++    :cond_2a
+     const/16 v1, 0x86
+ 
+     const/4 v2, 0x1
+ 
+-    if-ne v0, v1, :cond_4
++    if-ne v0, v1, :cond_60
+ 
+     .line 1295
+     invoke-virtual {p1}, Lcom/iriver/ak/music/eventbus/BusCommonType;->getValue()I
+@@ -3845,7 +3889,7 @@
+     .line 1297
+     iget-object v3, p0, Lcom/iriver/ak/music/MainActivity;->mHomePager:Lcom/iriver/ak/music/custom/CustomViewPager;
+ 
+-    if-eqz v3, :cond_3
++    if-eqz v3, :cond_5f
+ 
+     .line 1298
+     invoke-virtual {p0}, Lcom/iriver/ak/music/MainActivity;->getMenuListMode()I
+@@ -3865,7 +3909,7 @@
+     invoke-virtual {v5, v4}, Lcom/iriver/ak/music/custom/CustomViewPager;->setPagingEnabled(Z)V
+ 
+     .line 1301
+-    if-nez v4, :cond_3
++    if-nez v4, :cond_5f
+ 
+     .line 1302
+     invoke-virtual {p0, v2}, Lcom/iriver/ak/music/MainActivity;->changeHomeIndex(I)V
+@@ -3874,13 +3918,13 @@
+     .end local v1    # "galleryState":I
+     .end local v3    # "listMode":I
+     .end local v4    # "enableHomePaging":Z
+-    :cond_3
+-    goto :goto_0
++    :cond_5f
++    goto :goto_83
+ 
+-    :cond_4
++    :cond_60
+     const/16 v1, 0x87
+ 
+-    if-ne v0, v1, :cond_5
++    if-ne v0, v1, :cond_7b
+ 
+     .line 1306
+     sget-object v1, Lcom/iriver/ak/music/MainActivity;->TAG:Ljava/lang/String;
+@@ -3904,28 +3948,28 @@
+ 
+     invoke-virtual {v1}, Landroid/widget/Toast;->show()V
+ 
+-    goto :goto_0
++    goto :goto_83
+ 
+     .line 1311
+-    :cond_5
+-    if-eq v0, v2, :cond_6
++    :cond_7b
++    if-eq v0, v2, :cond_80
+ 
+     const/4 v1, 0x4
+ 
+-    if-ne v0, v1, :cond_7
++    if-ne v0, v1, :cond_83
+ 
+     .line 1313
+-    :cond_6
++    :cond_80
+     invoke-direct {p0, v0}, Lcom/iriver/ak/music/MainActivity;->rxAutoEventRepeatList(I)V
+ 
+     .line 1315
+-    :cond_7
+-    :goto_0
++    :cond_83
++    :goto_83
+     return-void
+ .end method
+ 
+ .method public onKeyDown(ILandroid/view/KeyEvent;)Z
+-    .locals 3
++    .registers 6
+     .param p1, "keyCode"    # I
+     .param p2, "event"    # Landroid/view/KeyEvent;
+ 
+@@ -3953,19 +3997,19 @@
+ 
+     const/16 v1, 0x19
+ 
+-    if-eq p1, v1, :cond_1
++    if-eq p1, v1, :cond_34
+ 
+     const/16 v1, 0x18
+ 
+-    if-ne p1, v1, :cond_0
++    if-ne p1, v1, :cond_20
+ 
+-    goto :goto_0
++    goto :goto_34
+ 
+     .line 983
+-    :cond_0
++    :cond_20
+     const/16 v1, 0xa4
+ 
+-    if-ne p1, v1, :cond_2
++    if-ne p1, v1, :cond_4c
+ 
+     .line 984
+     iget-object v1, p0, Lcom/iriver/ak/music/MainActivity;->mAkConnectedViewModel:Lcom/iriver/ak/repository/connected/AkConnectedViewModel;
+@@ -3974,7 +4018,7 @@
+ 
+     move-result v1
+ 
+-    if-eqz v1, :cond_2
++    if-eqz v1, :cond_4c
+ 
+     .line 985
+     sget-object v1, Lcom/iriver/ak/music/MainActivity;->TAG:Ljava/lang/String;
+@@ -3987,15 +4031,15 @@
+     return v0
+ 
+     .line 976
+-    :cond_1
+-    :goto_0
++    :cond_34
++    :goto_34
+     iget-object v1, p0, Lcom/iriver/ak/music/MainActivity;->mAkConnectedViewModel:Lcom/iriver/ak/repository/connected/AkConnectedViewModel;
+ 
+     invoke-virtual {v1}, Lcom/iriver/ak/repository/connected/AkConnectedViewModel;->isConnectedLibRemoteRenderer()Z
+ 
+     move-result v1
+ 
+-    if-eqz v1, :cond_2
++    if-eqz v1, :cond_4c
+ 
+     .line 977
+     new-instance v1, Landroid/content/Intent;
+@@ -4018,7 +4062,7 @@
+ 
+     .line 997
+     .end local v1    # "intent":Landroid/content/Intent;
+-    :cond_2
++    :cond_4c
+     invoke-super {p0, p1, p2}, Lcom/iriver/ak/music/AbsCompatActivity;->onKeyDown(ILandroid/view/KeyEvent;)Z
+ 
+     move-result v0
+@@ -4027,7 +4071,7 @@
+ .end method
+ 
+ .method protected onNewIntent(Landroid/content/Intent;)V
+-    .locals 3
++    .registers 5
+     .param p1, "intent"    # Landroid/content/Intent;
+ 
+     .line 561
+@@ -4043,13 +4087,13 @@
+     .line 565
+     iget-object v0, p0, Lcom/iriver/ak/music/MainActivity;->mDrawerLayout:Lcom/iriver/ak/music/custom/CustomDrawerLayout;
+ 
+-    if-eqz v0, :cond_0
++    if-eqz v0, :cond_11
+ 
+     .line 566
+     invoke-virtual {v0}, Lcom/iriver/ak/music/custom/CustomDrawerLayout;->closeDrawers()V
+ 
+     .line 569
+-    :cond_0
++    :cond_11
+     new-instance v0, Lcom/iriver/ak/music/eventbus/BusCommonType;
+ 
+     const/16 v1, 0x78
+@@ -4072,7 +4116,7 @@
+ 
+     move-result v1
+ 
+-    if-nez v1, :cond_1
++    if-nez v1, :cond_32
+ 
+     .line 575
+     const/4 v1, 0x0
+@@ -4081,18 +4125,18 @@
+ 
+     move-result v2
+ 
+-    if-eqz v2, :cond_1
++    if-eqz v2, :cond_32
+ 
+     .line 576
+     invoke-virtual {p0, v1}, Lcom/iriver/ak/music/MainActivity;->changeHomeIndex(I)V
+ 
+     .line 579
+-    :cond_1
++    :cond_32
+     return-void
+ .end method
+ 
+ .method protected onPause()V
+-    .locals 2
++    .registers 3
+ 
+     .line 600
+     invoke-super {p0}, Lcom/iriver/ak/music/AbsCompatActivity;->onPause()V
+@@ -4100,7 +4144,7 @@
+     .line 601
+     iget-object v0, p0, Lcom/iriver/ak/music/MainActivity;->mAkPlayerRepository:Lcom/iriver/ak/repository/player/AkPlayerRepository;
+ 
+-    if-eqz v0, :cond_0
++    if-eqz v0, :cond_b
+ 
+     .line 602
+     const/4 v1, 0x0
+@@ -4108,17 +4152,17 @@
+     invoke-virtual {v0, v1}, Lcom/iriver/ak/repository/player/AkPlayerRepository;->setActivityResume(Z)V
+ 
+     .line 604
+-    :cond_0
++    :cond_b
+     return-void
+ .end method
+ 
+ .method public onProcessFinishedReport(Ljava/lang/String;Z)V
+-    .locals 2
++    .registers 5
+     .param p1, "msg"    # Ljava/lang/String;
+     .param p2, "isSuccess"    # Z
+ 
+     .line 1055
+-    if-eqz p1, :cond_0
++    if-eqz p1, :cond_7
+ 
+     .line 1056
+     const/4 v0, 0x1
+@@ -4128,12 +4172,12 @@
+     invoke-static {p0, p1, v0, v1}, Lcom/iriver/ak/music/utils/Utils;->showToastMessage(Landroid/content/Context;Ljava/lang/String;IZ)V
+ 
+     .line 1059
+-    :cond_0
++    :cond_7
+     return-void
+ .end method
+ 
+ .method public onRequestPermissionsResult(I[Ljava/lang/String;[I)V
+-    .locals 2
++    .registers 6
+     .param p1, "requestCode"    # I
+     .param p2, "permissions"    # [Ljava/lang/String;
+         .annotation build Landroidx/annotation/NonNull;
+@@ -4150,21 +4194,21 @@
+     .line 853
+     const/16 v0, 0x64
+ 
+-    if-eq p1, v0, :cond_0
++    if-eq p1, v0, :cond_8
+ 
+-    goto :goto_0
++    goto :goto_1f
+ 
+     .line 855
+-    :cond_0
++    :cond_8
+     array-length v0, p3
+ 
+-    if-lez v0, :cond_1
++    if-lez v0, :cond_18
+ 
+     const/4 v0, 0x0
+ 
+     aget v0, p3, v0
+ 
+-    if-nez v0, :cond_1
++    if-nez v0, :cond_18
+ 
+     .line 858
+     sget-object v0, Lcom/iriver/ak/music/MainActivity;->TAG:Ljava/lang/String;
+@@ -4173,10 +4217,10 @@
+ 
+     invoke-static {v0, v1}, Lcom/iriver/ak/logutil/AkLog;->v(Ljava/lang/String;Ljava/lang/String;)I
+ 
+-    goto :goto_0
++    goto :goto_1f
+ 
+     .line 860
+-    :cond_1
++    :cond_18
+     sget-object v0, Lcom/iriver/ak/music/MainActivity;->TAG:Ljava/lang/String;
+ 
+     const-string v1, "#### onRequestPermissionsResult PERMISSION_DENIED"
+@@ -4184,12 +4228,12 @@
+     invoke-static {v0, v1}, Lcom/iriver/ak/logutil/AkLog;->v(Ljava/lang/String;Ljava/lang/String;)I
+ 
+     .line 864
+-    :goto_0
++    :goto_1f
+     return-void
+ .end method
+ 
+ .method protected onResume()V
+-    .locals 2
++    .registers 3
+ 
+     .line 590
+     invoke-super {p0}, Lcom/iriver/ak/music/AbsCompatActivity;->onResume()V
+@@ -4197,7 +4241,7 @@
+     .line 591
+     iget-object v0, p0, Lcom/iriver/ak/music/MainActivity;->mAkPlayerRepository:Lcom/iriver/ak/repository/player/AkPlayerRepository;
+ 
+-    if-eqz v0, :cond_0
++    if-eqz v0, :cond_b
+ 
+     .line 592
+     const/4 v1, 0x1
+@@ -4205,7 +4249,7 @@
+     invoke-virtual {v0, v1}, Lcom/iriver/ak/repository/player/AkPlayerRepository;->setActivityResume(Z)V
+ 
+     .line 595
+-    :cond_0
++    :cond_b
+     invoke-direct {p0}, Lcom/iriver/ak/music/MainActivity;->resumeStatusBar()V
+ 
+     .line 596
+@@ -4213,7 +4257,7 @@
+ .end method
+ 
+ .method public onShowPlayer()V
+-    .locals 4
++    .registers 5
+ 
+     .line 1076
+     sget-object v0, Lcom/iriver/ak/music/MainActivity;->TAG:Ljava/lang/String;
+@@ -4238,7 +4282,7 @@
+ .end method
+ 
+ .method public onSubDepthEvent(Lcom/iriver/ak/music/eventbus/EventBusSubDepth;)V
+-    .locals 14
++    .registers 16
+     .param p1, "val"    # Lcom/iriver/ak/music/eventbus/EventBusSubDepth;
+     .annotation runtime Lorg/greenrobot/eventbus/Subscribe;
+     .end annotation
+@@ -4262,7 +4306,7 @@
+ 
+     const/16 v4, 0x77
+ 
+-    if-ne v3, v4, :cond_f
++    if-ne v3, v4, :cond_195
+ 
+     .line 1189
+     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
+@@ -4284,7 +4328,7 @@
+ 
+     cmp-long v7, v5, v7
+ 
+-    if-gtz v7, :cond_0
++    if-gtz v7, :cond_23
+ 
+     .line 1193
+     sget-object v7, Lcom/iriver/ak/music/MainActivity;->TAG:Ljava/lang/String;
+@@ -4297,14 +4341,14 @@
+     return-void
+ 
+     .line 1198
+-    :cond_0
++    :cond_23
+     invoke-static {}, Lcom/iriver/ak/music/AkMusicApplication;->getMainTabState()Lcom/iriver/ak/music/main/MainAppBarStateChangeListener$State;
+ 
+     move-result-object v7
+ 
+     sget-object v8, Lcom/iriver/ak/music/main/MainAppBarStateChangeListener$State;->IDLE:Lcom/iriver/ak/music/main/MainAppBarStateChangeListener$State;
+ 
+-    if-ne v7, v8, :cond_1
++    if-ne v7, v8, :cond_33
+ 
+     .line 1199
+     sget-object v7, Lcom/iriver/ak/music/MainActivity;->TAG:Ljava/lang/String;
+@@ -4317,7 +4361,7 @@
+     return-void
+ 
+     .line 1203
+-    :cond_1
++    :cond_33
+     invoke-virtual {p1}, Lcom/iriver/ak/music/eventbus/EventBusSubDepth;->getSubDepthInfo()Lcom/iriver/ak/music/model/SubDepthInfo;
+ 
+     move-result-object v7
+@@ -4394,7 +4438,7 @@
+ 
+     move-result v10
+ 
+-    if-eqz v10, :cond_6
++    if-eqz v10, :cond_e7
+ 
+     .line 1214
+     iget-object v10, v7, Lcom/iriver/ak/music/model/SubDepthInfo;->token:Lcom/iriver/ak/music/model/Token;
+@@ -4405,7 +4449,7 @@
+ 
+     const/4 v11, 0x2
+ 
+-    if-ne v10, v11, :cond_3
++    if-ne v10, v11, :cond_9c
+ 
+     .line 1215
+     invoke-static {v7}, Lcom/iriver/ak/music/main/album/AlbumsSubTopFragmentImpl;->newInstance(Ljava/lang/Object;)Lcom/iriver/ak/music/main/album/AlbumsSubTopFragmentImpl;
+@@ -4415,7 +4459,7 @@
+     .line 1216
+     instance-of v10, v1, Lcom/iriver/ak/music/main/album/AlbumsSubTopFragmentImpl;
+ 
+-    if-eqz v10, :cond_2
++    if-eqz v10, :cond_99
+ 
+     .line 1217
+     move-object v10, v1
+@@ -4429,13 +4473,13 @@
+     invoke-virtual {v10, v11}, Lcom/iriver/ak/music/main/album/AlbumsSubTopFragmentImpl;->setSubViewHolder(Lcom/iriver/ak/music/model/MultiSelectViewHolderLocal;)V
+ 
+     .line 1219
+-    :cond_2
++    :cond_99
+     const/4 v0, 0x1
+ 
+-    goto/16 :goto_2
++    goto/16 :goto_174
+ 
+     .line 1220
+-    :cond_3
++    :cond_9c
+     iget-object v10, v7, Lcom/iriver/ak/music/model/SubDepthInfo;->token:Lcom/iriver/ak/music/model/Token;
+ 
+     invoke-virtual {v10}, Lcom/iriver/ak/music/model/Token;->getGnbMenuId()I
+@@ -4444,7 +4488,7 @@
+ 
+     const/16 v11, 0x9
+ 
+-    if-ne v10, v11, :cond_5
++    if-ne v10, v11, :cond_ba
+ 
+     .line 1221
+     invoke-static {v7}, Lcom/iriver/ak/music/main/cdlibrary/CDLibrarySubTopFragmentImpl;->newInstance(Ljava/lang/Object;)Lcom/iriver/ak/music/main/cdlibrary/CDLibrarySubTopFragmentImpl;
+@@ -4454,7 +4498,7 @@
+     .line 1222
+     instance-of v10, v1, Lcom/iriver/ak/music/main/cdlibrary/CDLibrarySubTopFragmentImpl;
+ 
+-    if-eqz v10, :cond_4
++    if-eqz v10, :cond_b7
+ 
+     .line 1223
+     move-object v10, v1
+@@ -4468,13 +4512,13 @@
+     invoke-virtual {v10, v11}, Lcom/iriver/ak/music/main/cdlibrary/CDLibrarySubTopFragmentImpl;->setSubViewHolder(Lcom/iriver/ak/music/model/MultiSelectViewHolderLocal;)V
+ 
+     .line 1225
+-    :cond_4
++    :cond_b7
+     const/4 v0, 0x1
+ 
+-    goto/16 :goto_2
++    goto/16 :goto_174
+ 
+     .line 1228
+-    :cond_5
++    :cond_ba
+     invoke-virtual {v9}, Lcom/iriver/ak/music/model/TokenInfo;->getKey()Ljava/lang/String;
+ 
+     move-result-object v10
+@@ -4485,7 +4529,7 @@
+ 
+     move-result v10
+ 
+-    if-eqz v10, :cond_e
++    if-eqz v10, :cond_174
+ 
+     .line 1229
+     sget-object v10, Lcom/iriver/ak/music/MainActivity;->TAG:Ljava/lang/String;
+@@ -4518,10 +4562,10 @@
+     .line 1231
+     const/4 v0, 0x1
+ 
+-    goto/16 :goto_2
++    goto/16 :goto_174
+ 
+     .line 1233
+-    :cond_6
++    :cond_e7
+     invoke-virtual {v9}, Lcom/iriver/ak/music/model/TokenInfo;->getSymbol()Ljava/lang/String;
+ 
+     move-result-object v10
+@@ -4532,7 +4576,7 @@
+ 
+     move-result v10
+ 
+-    if-nez v10, :cond_d
++    if-nez v10, :cond_16f
+ 
+     .line 1234
+     invoke-virtual {v9}, Lcom/iriver/ak/music/model/TokenInfo;->getSymbol()Ljava/lang/String;
+@@ -4545,12 +4589,12 @@
+ 
+     move-result v10
+ 
+-    if-eqz v10, :cond_7
++    if-eqz v10, :cond_101
+ 
+-    goto/16 :goto_1
++    goto/16 :goto_16f
+ 
+     .line 1242
+-    :cond_7
++    :cond_101
+     invoke-virtual {v9}, Lcom/iriver/ak/music/model/TokenInfo;->getSymbol()Ljava/lang/String;
+ 
+     move-result-object v10
+@@ -4561,7 +4605,7 @@
+ 
+     move-result v10
+ 
+-    if-eqz v10, :cond_8
++    if-eqz v10, :cond_113
+ 
+     .line 1243
+     invoke-static {v7}, Lcom/iriver/ak/music/main/genre/GenresSubTopFragmentImpl;->newInstance(Ljava/lang/Object;)Lcom/iriver/ak/music/main/genre/GenresSubTopFragmentImpl;
+@@ -4571,10 +4615,10 @@
+     .line 1244
+     const/4 v0, 0x1
+ 
+-    goto :goto_2
++    goto :goto_174
+ 
+     .line 1245
+-    :cond_8
++    :cond_113
+     invoke-virtual {v9}, Lcom/iriver/ak/music/model/TokenInfo;->getSymbol()Ljava/lang/String;
+ 
+     move-result-object v10
+@@ -4585,7 +4629,7 @@
+ 
+     move-result v10
+ 
+-    if-nez v10, :cond_c
++    if-nez v10, :cond_169
+ 
+     .line 1246
+     invoke-virtual {v9}, Lcom/iriver/ak/music/model/TokenInfo;->getSymbol()Ljava/lang/String;
+@@ -4598,12 +4642,12 @@
+ 
+     move-result v10
+ 
+-    if-eqz v10, :cond_9
++    if-eqz v10, :cond_12c
+ 
+-    goto :goto_0
++    goto :goto_169
+ 
+     .line 1249
+-    :cond_9
++    :cond_12c
+     invoke-virtual {v9}, Lcom/iriver/ak/music/model/TokenInfo;->getSymbol()Ljava/lang/String;
+ 
+     move-result-object v10
+@@ -4614,7 +4658,7 @@
+ 
+     move-result v10
+ 
+-    if-eqz v10, :cond_a
++    if-eqz v10, :cond_13e
+ 
+     .line 1250
+     invoke-static {v7}, Lcom/iriver/ak/music/browser/BrowserSubTopFragmentImpl;->newInstance(Ljava/lang/Object;)Lcom/iriver/ak/music/browser/BrowserSubTopFragmentImpl;
+@@ -4624,10 +4668,10 @@
+     .line 1251
+     const/4 v0, 0x1
+ 
+-    goto :goto_2
++    goto :goto_174
+ 
+     .line 1254
+-    :cond_a
++    :cond_13e
+     invoke-virtual {v9}, Lcom/iriver/ak/music/model/TokenInfo;->getSymbol()Ljava/lang/String;
+ 
+     move-result-object v10
+@@ -4638,7 +4682,7 @@
+ 
+     move-result v10
+ 
+-    if-eqz v10, :cond_b
++    if-eqz v10, :cond_150
+ 
+     .line 1255
+     invoke-static {v7}, Lcom/iriver/ak/dlna/fragments/DlnaMusicBrowserSubTopFragmentImpl;->newInstance(Ljava/lang/Object;)Lcom/iriver/ak/dlna/fragments/DlnaMusicBrowserSubTopFragmentImpl;
+@@ -4648,10 +4692,10 @@
+     .line 1256
+     const/4 v0, 0x1
+ 
+-    goto :goto_2
++    goto :goto_174
+ 
+     .line 1259
+-    :cond_b
++    :cond_150
+     invoke-virtual {v9}, Lcom/iriver/ak/music/model/TokenInfo;->getSymbol()Ljava/lang/String;
+ 
+     move-result-object v10
+@@ -4662,7 +4706,7 @@
+ 
+     move-result v10
+ 
+-    if-eqz v10, :cond_e
++    if-eqz v10, :cond_174
+ 
+     .line 1260
+     sget-object v10, Lcom/iriver/ak/music/MainActivity;->TAG:Ljava/lang/String;
+@@ -4679,11 +4723,11 @@
+     .line 1262
+     const/4 v0, 0x1
+ 
+-    goto :goto_2
++    goto :goto_174
+ 
+     .line 1247
+-    :cond_c
+-    :goto_0
++    :cond_169
++    :goto_169
+     invoke-static {v7}, Lcom/iriver/ak/music/main/playlist/PlaylistSubTopFragmentImpl;->newInstance(Ljava/lang/Object;)Lcom/iriver/ak/music/main/playlist/PlaylistSubTopFragmentImpl;
+ 
+     move-result-object v1
+@@ -4691,11 +4735,11 @@
+     .line 1248
+     const/4 v0, 0x1
+ 
+-    goto :goto_2
++    goto :goto_174
+ 
+     .line 1237
+-    :cond_d
+-    :goto_1
++    :cond_16f
++    :goto_16f
+     invoke-static {v7}, Lcom/iriver/ak/music/main/artist/latest/CombiArtistSubTopFragmentImpl;->newInstance(Ljava/lang/Object;)Lcom/iriver/ak/music/main/artist/latest/CombiArtistSubTopFragmentImpl;
+ 
+     move-result-object v1
+@@ -4704,9 +4748,9 @@
+     const/4 v0, 0x1
+ 
+     .line 1265
+-    :cond_e
+-    :goto_2
+-    if-eqz v0, :cond_f
++    :cond_174
++    :goto_174
++    if-eqz v0, :cond_195
+ 
+     .line 1266
+     invoke-virtual {p0}, Lcom/iriver/ak/music/MainActivity;->getSupportFragmentManager()Landroidx/fragment/app/FragmentManager;
+@@ -4737,7 +4781,7 @@
+     .line 1274
+     iget-object v12, p0, Lcom/iriver/ak/music/MainActivity;->mMainAppBar:Lcom/google/android/material/appbar/AppBarLayout;
+ 
+-    if-eqz v12, :cond_f
++    if-eqz v12, :cond_195
+ 
+     .line 1275
+     const/4 v13, 0x0
+@@ -4752,12 +4796,12 @@
+     .end local v9    # "tokenInfo":Lcom/iriver/ak/music/model/TokenInfo;
+     .end local v10    # "fm":Landroidx/fragment/app/FragmentManager;
+     .end local v11    # "ft":Landroidx/fragment/app/FragmentTransaction;
+-    :cond_f
++    :cond_195
+     return-void
+ .end method
+ 
+ .method public passDataListFunction(Landroidx/fragment/app/FragmentManager;Lcom/iriver/ak/music/model/Token;ILcom/iriver/ak/music/model/ActionGroup;)V
+-    .locals 3
++    .registers 8
+     .param p1, "frManager"    # Landroidx/fragment/app/FragmentManager;
+     .param p2, "token"    # Lcom/iriver/ak/music/model/Token;
+     .param p3, "action_id"    # I
+@@ -4778,11 +4822,11 @@
+ 
+     .line 1046
+     .local v1, "fragment":Landroidx/fragment/app/Fragment;
+-    if-eqz v1, :cond_0
++    if-eqz v1, :cond_19
+ 
+     instance-of v2, v1, Lcom/iriver/ak/music/fragments/BackgroundRetainedFragment;
+ 
+-    if-eqz v2, :cond_0
++    if-eqz v2, :cond_19
+ 
+     .line 1047
+     move-object v2, v1
+@@ -4798,12 +4842,12 @@
+ 
+     .line 1051
+     .end local v2    # "retainedFragment":Lcom/iriver/ak/music/fragments/BackgroundRetainedFragment;
+-    :cond_0
++    :cond_19
+     return-void
+ .end method
+ 
+ .method public passDataListGroupPlay(Landroidx/fragment/app/FragmentManager;Lcom/iriver/ak/music/model/Token;Lcom/iriver/ak/music/model/ActionGroup;)Z
+-    .locals 4
++    .registers 8
+     .param p1, "frManager"    # Landroidx/fragment/app/FragmentManager;
+     .param p2, "token"    # Lcom/iriver/ak/music/model/Token;
+     .param p3, "actGroup"    # Lcom/iriver/ak/music/model/ActionGroup;
+@@ -4827,11 +4871,11 @@
+ 
+     .line 1032
+     .local v2, "fragment":Landroidx/fragment/app/Fragment;
+-    if-eqz v2, :cond_0
++    if-eqz v2, :cond_1b
+ 
+     instance-of v3, v2, Lcom/iriver/ak/music/fragments/BackgroundRetainedFragment;
+ 
+-    if-eqz v3, :cond_0
++    if-eqz v3, :cond_1b
+ 
+     .line 1033
+     move-object v3, v2
+@@ -4849,12 +4893,12 @@
+ 
+     .line 1038
+     .end local v3    # "retainedFragment":Lcom/iriver/ak/music/fragments/BackgroundRetainedFragment;
+-    :cond_0
++    :cond_1b
+     return v0
+ .end method
+ 
+ .method public passDataSelectPlay(Landroidx/fragment/app/FragmentManager;Lcom/iriver/ak/music/model/Token;Landroid/database/Cursor;II)Z
+-    .locals 4
++    .registers 10
+     .param p1, "frManager"    # Landroidx/fragment/app/FragmentManager;
+     .param p2, "token"    # Lcom/iriver/ak/music/model/Token;
+     .param p3, "cursor"    # Landroid/database/Cursor;
+@@ -4880,11 +4924,11 @@
+ 
+     .line 1005
+     .local v2, "fragment":Landroidx/fragment/app/Fragment;
+-    if-eqz v2, :cond_0
++    if-eqz v2, :cond_18
+ 
+     instance-of v3, v2, Lcom/iriver/ak/music/fragments/BackgroundRetainedFragment;
+ 
+-    if-eqz v3, :cond_0
++    if-eqz v3, :cond_18
+ 
+     .line 1006
+     move-object v3, v2
+@@ -4899,12 +4943,12 @@
+ 
+     .line 1010
+     .end local v3    # "retainedFragment":Lcom/iriver/ak/music/fragments/BackgroundRetainedFragment;
+-    :cond_0
++    :cond_18
+     return v0
+ .end method
+ 
+ .method public passDataSelectPlay(Landroidx/fragment/app/FragmentManager;Lcom/iriver/ak/music/model/Token;Lcom/iriver/ak/music/model/ActionGroup;I)Z
+-    .locals 4
++    .registers 9
+     .param p1, "frManager"    # Landroidx/fragment/app/FragmentManager;
+     .param p2, "token"    # Lcom/iriver/ak/music/model/Token;
+     .param p3, "actGroup"    # Lcom/iriver/ak/music/model/ActionGroup;
+@@ -4929,11 +4973,11 @@
+ 
+     .line 1018
+     .local v2, "fragment":Landroidx/fragment/app/Fragment;
+-    if-eqz v2, :cond_0
++    if-eqz v2, :cond_1b
+ 
+     instance-of v3, v2, Lcom/iriver/ak/music/fragments/BackgroundRetainedFragment;
+ 
+-    if-eqz v3, :cond_0
++    if-eqz v3, :cond_1b
+ 
+     .line 1019
+     move-object v3, v2
+@@ -4951,12 +4995,12 @@
+ 
+     .line 1024
+     .end local v3    # "retainedFragment":Lcom/iriver/ak/music/fragments/BackgroundRetainedFragment;
+-    :cond_0
++    :cond_1b
+     return v0
+ .end method
+ 
+ .method public setMainAppBar(Lcom/google/android/material/appbar/AppBarLayout;)V
+-    .locals 2
++    .registers 4
+     .param p1, "appBar"    # Lcom/google/android/material/appbar/AppBarLayout;
+ 
+     .line 741
+@@ -4974,7 +5018,7 @@
+ .end method
+ 
+ .method public setMenuListMode(I)V
+-    .locals 2
++    .registers 4
+     .param p1, "mode"    # I
+ 
+     .line 1636
+@@ -4983,7 +5027,7 @@
+     .line 1639
+     iget-object v0, p0, Lcom/iriver/ak/music/MainActivity;->mHomePager:Lcom/iriver/ak/music/custom/CustomViewPager;
+ 
+-    if-eqz v0, :cond_0
++    if-eqz v0, :cond_13
+ 
+     .line 1640
+     invoke-direct {p0, p1}, Lcom/iriver/ak/music/MainActivity;->checkEnableHomePaging(I)Z
+@@ -4995,18 +5039,18 @@
+     .line 1641
+     const/4 v0, 0x1
+ 
+-    if-ne p1, v0, :cond_0
++    if-ne p1, v0, :cond_13
+ 
+     .line 1642
+     invoke-virtual {p0, v0}, Lcom/iriver/ak/music/MainActivity;->changeHomeIndex(I)V
+ 
+     .line 1646
+-    :cond_0
++    :cond_13
+     return-void
+ .end method
+ 
+ .method public showReplayGainProgressDialog(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Lcom/iriver/ak/music/dialog/ReplayGainProgressFragment;
+-    .locals 4
++    .registers 8
+     .param p1, "title"    # Ljava/lang/String;
+     .param p2, "message"    # Ljava/lang/String;
+     .param p3, "cancelAction"    # Ljava/lang/Runnable;
+@@ -5028,13 +5072,13 @@
+ 
+     .line 1715
+     .local v1, "before":Lcom/iriver/ak/music/dialog/ReplayGainProgressFragment;
+-    if-eqz v1, :cond_0
++    if-eqz v1, :cond_11
+ 
+     .line 1716
+     invoke-virtual {v1}, Lcom/iriver/ak/music/dialog/ReplayGainProgressFragment;->dismiss()V
+ 
+     .line 1719
+-    :cond_0
++    :cond_11
+     invoke-static {p1, p2}, Lcom/iriver/ak/music/dialog/ReplayGainProgressFragment;->newInstance(Ljava/lang/String;Ljava/lang/String;)Lcom/iriver/ak/music/dialog/ReplayGainProgressFragment;
+ 
+     move-result-object v2
+@@ -5057,7 +5101,7 @@
+ .end method
+ 
+ .method public showSearchFragment()V
+-    .locals 5
++    .registers 6
+ 
+     .line 1150
+     sget-object v0, Lcom/iriver/ak/music/MainActivity;->TAG:Ljava/lang/String;
+@@ -5095,7 +5139,7 @@
+     .line 1157
+     instance-of v3, v2, Lcom/iriver/ak/music/search/SearchTopFragment;
+ 
+-    if-eqz v3, :cond_0
++    if-eqz v3, :cond_2f
+ 
+     .line 1158
+     sget-object v3, Lcom/iriver/ak/music/MainActivity;->TAG:Ljava/lang/String;
+@@ -5116,7 +5160,7 @@
+     invoke-virtual {v3}, Landroidx/fragment/app/FragmentTransaction;->commit()I
+ 
+     .line 1161
+-    :cond_0
++    :cond_2f
+     new-instance v3, Lcom/iriver/ak/music/search/SearchTopFragment;
+ 
+     invoke-direct {v3}, Lcom/iriver/ak/music/search/SearchTopFragment;-><init>()V
+@@ -5143,12 +5187,12 @@
+ .end method
+ 
+ .method public toggleNavigation()V
+-    .locals 2
++    .registers 3
+ 
+     .line 867
+     iget-object v0, p0, Lcom/iriver/ak/music/MainActivity;->mDrawerLayout:Lcom/iriver/ak/music/custom/CustomDrawerLayout;
+ 
+-    if-eqz v0, :cond_1
++    if-eqz v0, :cond_18
+ 
+     .line 868
+     const v1, 0x800003
+@@ -5157,23 +5201,23 @@
+ 
+     move-result v0
+ 
+-    if-eqz v0, :cond_0
++    if-eqz v0, :cond_13
+ 
+     .line 869
+     iget-object v0, p0, Lcom/iriver/ak/music/MainActivity;->mDrawerLayout:Lcom/iriver/ak/music/custom/CustomDrawerLayout;
+ 
+     invoke-virtual {v0, v1}, Lcom/iriver/ak/music/custom/CustomDrawerLayout;->closeDrawer(I)V
+ 
+-    goto :goto_0
++    goto :goto_18
+ 
+     .line 871
+-    :cond_0
++    :cond_13
+     iget-object v0, p0, Lcom/iriver/ak/music/MainActivity;->mDrawerLayout:Lcom/iriver/ak/music/custom/CustomDrawerLayout;
+ 
+     invoke-virtual {v0, v1}, Lcom/iriver/ak/music/custom/CustomDrawerLayout;->openDrawer(I)V
+ 
+     .line 874
+-    :cond_1
+-    :goto_0
++    :cond_18
++    :goto_18
+     return-void
+ .end method
 diff --git a/smali_classes6/com/iriver/ak/music/custom/CustomDrawerLayout.smali b/smali_classes6/com/iriver/ak/music/custom/CustomDrawerLayout.smali
 index 6ff42a6..1ef530e 100644
 --- a/smali_classes6/com/iriver/ak/music/custom/CustomDrawerLayout.smali

@@ -206,3 +206,24 @@ Equalizer → DAC Filter → Timer Settings**。
   - 底部迷你播放器打开 Now Playing → BACK → 收起；
   - 之前 AMP 设置页 → BACK 正常回 AkMusic（SP1000 系统 settings 本就不受影响）。
 - 临时启用了 `AkLog.DEBUG` 做诊断，最终 v2.13 已恢复（未保留调试开关）。
+
+## 10. 追加：曲库（右上角列表页）按返回键无反应（v2.14）
+
+用户反馈“右侧的曲库也无法用返回键”。这里的曲库是从画廊右上角列表按钮进入的
+Songs / Album / Artist / Genre / Playlists 页（`mHomePager` 的 page 1）。
+
+- 复现（v2.13）：画廊 → 点右上角列表 → Songs → BACK：截图 hash 完全不变
+  （`457527` 字节同一 hash）。说明 `MainActivity.onBackPressed()` 已收到
+  `postEventBackKey()`（debug log 可见），但没有处理者改变页面。
+- 代码：`MainActivity.onClickEvent(btn_main_header_list)` → `changeHomeIndex(1)`；
+  曲库顶层 `MainFragment` / `SongsTopFragmentImpl.onEventBackKey(100)` 只在
+  编辑模式时退出编辑，没有“返回 Gallery”。`MainActivity.onBackPressed()` 也没有
+  home pager 的 page1→page0 分支。
+- v2.14 修复：在 `MainActivity.onBackPressed()` 最后的
+  `postEventBackKey();` 之后加回退：若 `contents_fragment` 和 `search_content`
+  都为空、`getMenuListMode()==0` 且 `HomeGalleryFactory.getHomeGalleryUseState()==1`，
+  调用 `changeHomeIndex(0)`（在 page0 时 no-op）。这样不影响侧边栏/播放页等
+  之前已修好的分支，也不会在 sub-fragment 打开时抢返回键。
+- 实测：v2.14 画廊 → 右上角列表按钮 → 曲库加载完成 → BACK →
+  `v214-lib4-afterback.png` 回到封面画廊（517,598 字节）。启动和操作无 fatal。
+- 诊断期间临时加的 `BackProbe` 日志/`AkLog.DEBUG` 开关已移除，最终 v2.14 是干净构建。

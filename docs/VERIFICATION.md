@@ -1,7 +1,7 @@
 # 验证记录
 
 测试设备：SP1000，Android 6.0.1，build 1730 / MMB29T，API 23。
-测试对象：SP3000 AkMusicQ 移植版 v2.13（versionCode 2，minSdk 23）。
+测试对象：SP3000 AkMusicQ 移植版 v2.14（versionCode 2，minSdk 23）。
 
 > “能播放”的证据来自界面状态、AudioFocus 与进度时间变化；未进行听感或音频测量。
 
@@ -27,6 +27,7 @@
 | 返回键（v2.13 修复） | 打开侧边栏按 KEYCODE_BACK：日志 `MainActivity ### onBackPressed ### isDrawerOpen[START]: true -> closeDrawer`，抽屉关闭返回原页面 |
 | 返回键：专辑 | 画廊点开专辑详情 → BACK → 返回画廊 |
 | 返回键：Now Playing | 点底部迷你播放器展开 Now Playing → BACK → 收起并回原页面 |
+| 返回键：曲库（v2.14） | 右上角列表按钮进入 Songs 曲库 / 或切到 Album 等 tab 的顶层 → BACK → 回到封面画廊 |
 
 截图：
 
@@ -71,7 +72,7 @@ Audio Focus stack entries (last is top of stack):
 
 最终 boot launch（v2.8 前、相同 APK 包状态）的 logcat 中没有
 `FATAL EXCEPTION`、`NoSuchMethodError`、`IncompatibleClassChangeError`、
-`SQLiteException`。v2.8、v2.10、v2.11、v2.12、v2.13 重启进程/重新打开菜单后同样无 fatal。
+`SQLiteException`。v2.8、v2.10、v2.11、v2.12、v2.13、v2.14 重启进程/重新打开菜单后同样无 fatal。
 
 调试过程中出现并已修复的错误：
 

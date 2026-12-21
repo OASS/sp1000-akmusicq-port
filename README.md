@@ -3,7 +3,7 @@
 把 **SP3000 固件（update 1510）里的 AkMusicQ 播放器**搬到更老的 **Astell&Kern SP1000**
 （Android 6.0.1 / API 23 / 1730）上的个人研究项目。
 
-当前状态：**实验版 v2.13（2026-12-22）**。已能在 SP1000 上启动、浏览媒体库、播放、
+当前状态：**实验版 v2.14（2026-12-22）**。已能在 SP1000 上启动、浏览媒体库、播放、
 暂停、进入 Now Playing，并在重启后再次启动；新增了 SP1000 dock AMP 的侧边栏入口和
 电源开关。
 
@@ -16,8 +16,8 @@
 | 原 APK SHA-256 | `23ef7d39ea986982795afa20c8b866a2410c1ebcfeda3e2a72889ec5eda7a92d` |
 | 目标 | SP1000，Android 6.0.1，MMB29T，build 1730，API 23 |
 | 包名 | `com.iriver.ak.music`（sharedUserId `android.uid.system`，platform 签名） |
-| 最终版本 | v2.13：versionCode 2 / versionName 1.0；minSdkVersion 23 |
-| 最终 APK SHA-256 | `26e550c01074cc25dc4aac1ebbe509851630e1ddfa6550ff231893a0f3ebcb66` |
+| 最终版本 | v2.14：versionCode 2 / versionName 1.0；minSdkVersion 23 |
+| 最终 APK SHA-256 | `8d9bfee59b761599e3ffe0e6cccd994baab2e5bdd4b0c4f7c44bca0469815c66` |
 
 > 最终 APK 不放进仓库（版权与仓库体积考虑）。哈希用于校验你自己构建出的 APK 是否一致；
 > 构建方法见 [docs/BUILD.md](docs/BUILD.md)。
@@ -50,6 +50,8 @@
   三个开关行仍保持在最上面，无空行。
 - v2.13：修复侧边栏打开时按返回键无反应；现在 BACK 可关闭侧边栏并回到原页面。
   专辑详情、Now Playing、AMP 设置页的 BACK 也已实测可返回。
+- v2.14：修复右上角列表按钮进入的曲库页面（Songs 等）按 BACK 无反应；
+  现在曲库顶层按 BACK 回到封面画廊。
 
 **限制：**SP1000 没有的 SP3000 专有功能已被关闭；并非所有界面和功能都逐项验证过。
 不要把它当作“完整可用的官方 SP3000 播放器固件”。详见 [docs/VERIFICATION.md](docs/VERIFICATION.md)
@@ -116,7 +118,7 @@ SP3000 的 AkMusicQ 编译为 Android 10（minSdk 29），并且有三个额外�
 3. 从 `work/` 运行 `git apply ../patches/akmusicq-smali.patch`；
    按 BUILD.md 修改 `apktool.yml` 的 minSdk/versionCode。
 4. 用 `BuildSmaliDex.java` 汇编 `smali_classes6`，再用 `rebuild_patched_apk.py`
-   替换 stage1 的 `classes6.dex`，zipalign + 签名，得到 v2.13 APK。
+   替换 stage1 的 `classes6.dex`，zipalign + 签名，得到 v2.14 APK。
 5. 按 [docs/INSTALL.md](docs/INSTALL.md) 写入 SP1000 并用
    [docs/VERIFICATION.md](docs/VERIFICATION.md) 的步骤检查。
 

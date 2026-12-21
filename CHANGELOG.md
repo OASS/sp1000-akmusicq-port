@@ -1,5 +1,19 @@
 # Changelog
 
+## v2.14 — 2026-12-22
+
+- **修复曲库页面按 BACK 无反应。** 点击右上角列表按钮进入的 Songs / Album / Artist /
+  Genre / Playlists 曲库是 Home ViewPager 的第 2 页（page 1）；该页面顶层
+  `MainFragment`/各 top fragment 的 `onEventBackKey(100)` 只处理编辑模式等局部状态，
+  没有“回到 Gallery”的动作，所以事件被消费但没有界面变化。
+- 在 `MainActivity.onBackPressed()` 最后的 `postEventBackKey()` 之后增加回退：
+  当 `contents_fragment`、`search_content` 都为空、`getMenuListMode()==0` 且
+  `HomeGalleryFactory.getHomeGalleryUseState()==1` 时调用 `changeHomeIndex(0)`。
+  已经在 Gallery(page 0) 时它是 no-op；有 contents/search 子页面时不触发，
+  保留原来的返回逻辑。
+- 实测：v2.14 画廊点右上角列表按钮 → Songs 曲库 → BACK → 回到封面画廊。
+  侧边栏、专辑详情、Now Playing 的 BACK 修复保持不变。
+
 ## v2.13 — 2026-12-22
 
 - **修复返回键：侧边栏打开时按 BACK 无反应。**

@@ -1,6 +1,6 @@
 # Compatibility notes
 
-下面记录 v2.13 相对 SP3000 原版 `AkMusicQ.apk` 的全部已知改动及其原因。所有行号/类名
+下面记录 v2.14 相对 SP3000 原版 `AkMusicQ.apk` 的全部已知改动及其原因。所有行号/类名
 来自 apktool 3.0.3 + jadx 的反编译结果。
 
 ## 1. Install-time changes that cannot be expressed by smali
@@ -282,3 +282,24 @@ Verified on v2.13: logging showed
 `MainActivity ### onBackPressed ### isDrawerOpen[START]: true -> closeDrawer`
 and the sidebar closed; album detail → BACK returned to the gallery; the expanded
 Now Playing → BACK collapsed it; the AMP settings page → BACK returned to AkMusic.
+
+## 10. v2.14: Back on the top-level library page returns to Home Gallery
+
+The "library" opened from the top-right list button is page 1 of `mHomePager`
+(`HomeGalleryTopFragment` is page 0, `MainFragment` is page 1). On v2.13, BACK from
+that page called `postEventBackKey()` but no handler changed the page: top fragments
+only exit edit mode for event 100. There was no page-1 → page-0 branch in
+`MainActivity.onBackPressed()`.
+
+Fix: after the final `postEventBackKey()` call in `MainActivity.onBackPressed()`,
+if all of the following hold, call `changeHomeIndex(0)`:
+
+- `findFragmentById(R.id.contents_fragment) == null` (no sub-depth page);
+- `findFragmentById(R.id.search_content) == null` (search not open);
+- `getMenuListMode() == 0` (local library, not DLNA menu);
+- `HomeGalleryFactory.getInstance(this).getHomeGalleryUseState() == 1`
+  (same condition as the existing logo-click return-to-gallery action).
+
+When page 0 is already showing, `changeHomeIndex(0)` is a no-op. Existing
+drawer/Now Playing/album-detail paths before this code are unchanged.
+Verified on device: gallery → top-right list → Songs library → BACK → gallery.
