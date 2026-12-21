@@ -13,6 +13,39 @@ index 94bf552..7aa054e 100644
  
      .line 404
      .local v0, "dbContext":Landroid/content/Context;
+diff --git a/smali_classes6/com/iriver/ak/music/custom/CustomDrawerLayout.smali b/smali_classes6/com/iriver/ak/music/custom/CustomDrawerLayout.smali
+index 6ff42a6..1ef530e 100644
+--- a/smali_classes6/com/iriver/ak/music/custom/CustomDrawerLayout.smali
++++ b/smali_classes6/com/iriver/ak/music/custom/CustomDrawerLayout.smali
+@@ -644,3 +644,28 @@
+     .line 61
+     return-void
+ .end method
++
++.method public onKeyDown(ILandroid/view/KeyEvent;)Z
++    .locals 1
++    .param p1, "keyCode"    # I
++    .param p2, "event"    # Landroid/view/KeyEvent;
++
++    # v2.13: MainActivity.onBackPressed() must get BACK while a drawer is open.
++    # DrawerLayout.onKeyDown consumes it whenever a drawer is visible, but this
++    # app locks an open drawer (mode 2), so DrawerLayout.onKeyUp will not close it
++    # and Activity never sees the key. Returning false delegates to Activity.
++    const/4 v0, 0x0
++
++    return v0
++.end method
++
++.method public onKeyUp(ILandroid/view/KeyEvent;)Z
++    .locals 1
++    .param p1, "keyCode"    # I
++    .param p2, "event"    # Landroid/view/KeyEvent;
++
++    # v2.13: same as onKeyDown — do not run DrawerLayout's lock-gated back path.
++    const/4 v0, 0x0
++
++    return v0
++.end method
 diff --git a/smali_classes6/com/iriver/ak/music/database/AkCursorLoader.smali b/smali_classes6/com/iriver/ak/music/database/AkCursorLoader.smali
 index 07e244a..57ddec7 100644
 --- a/smali_classes6/com/iriver/ak/music/database/AkCursorLoader.smali

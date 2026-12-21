@@ -47,7 +47,7 @@
 ## 3. 第一次启动：缺 API，逐层修
 
 每次通过 logcat 的 `FATAL EXCEPTION` 拿栈顶，修完重新打包 APK、替换 data/app 下的
-base.apk、重启进程。修复记录（均包含在最终 v2.12 patch 中）：
+base.apk、重启进程。修复记录（均包含在最终 v2.13 patch 中）：
 
 | 报错 | 位置 | 处理 |
 |---|---|---|
@@ -180,3 +180,29 @@ Equalizer → DAC Filter → Timer Settings**。
   `AK Connect → Roon Ready → AMP → Services → Equalizer → DAC Filter → Timer Settings`
   仍然紧凑无空行；随后 `settings put system upnp_use 1` 恢复 on。
 - 截图：`docs/images/07-amp-sidebar-v2.12.png`。logcat 无 fatal。
+
+## 9. 追加：返回键在侧边栏打开时无反应（v2.13）
+
+用户反馈“为什么按返回键有些界面不能返回”。用 `adb shell input keyevent 4` 实测：
+
+- v2.12 打开侧边栏后按返回键：screen 不变；logcat 只有
+  `SoftKeyboard: ### onKeyDown ### keyCode : 4`，**没有 MainActivity.onKeyDown**。
+- 用 X 关掉侧边栏后再按返回键，MainActivity 正常收到 onKeyDown/onBackPressed；
+  说明不是 `input` 注入问题，也不是 AkIME 吃键——只是可见抽屉时键被 DrawerLayout 消费。
+- 定位：`NavigationViewContainer.onDrawerStateChanged(newState==0)` 在抽屉打开后
+  `setDrawerLockMode(2, START)`（`LOCK_MODE_LOCKED_OPEN`）。`DrawerLayout.onKeyDown`
+  只要 `keyCode==4 && hasVisibleDrawer()` 就 `startTracking()` 并 return true；
+  `DrawerLayout.onKeyUp` 仅当 `getDrawerLockMode(visibleDrawer)==0` 才 `closeDrawers()`，
+  锁为 2 时不关闭但仍 return true。因此 `MainActivity.onBackPressed()`（里有
+  `isDrawerOpen(START) → closeDrawer` 分支）根本收不到 BACK。
+- 修复：在 app 自己的 `CustomDrawerLayout` 加两个 override：`onKeyDown` 与 `onKeyUp`
+  直接 return false，不再走 DrawerLayout 的锁门控 back 逻辑；事件冒泡到
+  Activity，由原有 `MainActivity.onBackPressed()` 处理。START 抽屉关闭走
+  `closeDrawer(START)`；END 抽屉仍走 `AkNowPlayingViewManager.close()`（如果可见），
+  保留 `setUserPlayerWindowHide(false)`、`setNowPlayingShow(false)`、编辑模式退出等逻辑。
+- 验证（v2.13，修复后）：
+  - 侧边栏打开 → BACK → 日志 `isDrawerOpen[START]: true -> closeDrawer`，截图回到原页；
+  - 画廊打开专辑详情 → BACK → 回画廊；
+  - 底部迷你播放器打开 Now Playing → BACK → 收起；
+  - 之前 AMP 设置页 → BACK 正常回 AkMusic（SP1000 系统 settings 本就不受影响）。
+- 临时启用了 `AkLog.DEBUG` 做诊断，最终 v2.13 已恢复（未保留调试开关）。

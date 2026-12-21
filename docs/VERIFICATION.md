@@ -1,7 +1,7 @@
 # 验证记录
 
 测试设备：SP1000，Android 6.0.1，build 1730 / MMB29T，API 23。
-测试对象：SP3000 AkMusicQ 移植版 v2.12（versionCode 2，minSdk 23）。
+测试对象：SP3000 AkMusicQ 移植版 v2.13（versionCode 2，minSdk 23）。
 
 > “能播放”的证据来自界面状态、AudioFocus 与进度时间变化；未进行听感或音频测量。
 
@@ -24,6 +24,9 @@
 | AMP 入口（v2.11） | 侧边栏显示 `AMP` 行，右端有 switch；v2.11 位于 Equalizer 与 DAC Filter 之间，v2.12 移到最上面（截图 05、07） |
 | AMP 设置入口 | 点 AMP 行 → `dumpsys activity top`：`com.iriver.settings/.Settings$AmpSettingsActivity`；界面显示 AMP、Low Gain、High Gain、AMP LED、Version Unknown（截图 06） |
 | AMP 开关硬件状态 | 测试设备未接 AMP，`InputManager.getExternalDockState()==0`，开关为未勾选+禁用，与 SP1000 AmpSettings 逻辑一致；**未验证连接后的开/关动作** |
+| 返回键（v2.13 修复） | 打开侧边栏按 KEYCODE_BACK：日志 `MainActivity ### onBackPressed ### isDrawerOpen[START]: true -> closeDrawer`，抽屉关闭返回原页面 |
+| 返回键：专辑 | 画廊点开专辑详情 → BACK → 返回画廊 |
+| 返回键：Now Playing | 点底部迷你播放器展开 Now Playing → BACK → 收起并回原页面 |
 
 截图：
 
@@ -68,9 +71,26 @@ Audio Focus stack entries (last is top of stack):
 
 最终 boot launch（v2.8 前、相同 APK 包状态）的 logcat 中没有
 `FATAL EXCEPTION`、`NoSuchMethodError`、`IncompatibleClassChangeError`、
-`SQLiteException`。v2.8、v2.10、v2.11、v2.12 重启进程/重新打开菜单后同样无 fatal。
+`SQLiteException`。v2.8、v2.10、v2.11、v2.12、v2.13 重启进程/重新打开菜单后同样无 fatal。
 
 调试过程中出现并已修复的错误：
+
+v2.13 的返回键问题（不是 crash，而是按键被消费）：
+
+```
+MainActivity: #### onKeyDown #### ... KEYCODE_BACK   # v2.12 打开侧边栏时没有这一行
+SoftKeyboard: ### onKeyDown ### keyCode : 4
+```
+
+原因是 DrawerLayout 在可见抽屉时消费 BACK，但打开的抽屉 lockMode=2，
+`DrawerLayout.onKeyUp` 不会调用 closeDrawers()，Activity 的 onBackPressed 收不到。
+修复并验证后的日志：
+
+```
+MainActivity: #### onKeyDown #### ... KEYCODE_BACK
+MainActivity: ### onBackPressed ###
+MainActivity: ### onBackPressed ### isDrawerOpen[START]: true -> closeDrawer
+```
 
 ```
 java.lang.NoSuchMethodError: No static method supportAkTagEditor()Z

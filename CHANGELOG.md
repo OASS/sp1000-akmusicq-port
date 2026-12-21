@@ -1,5 +1,19 @@
 # Changelog
 
+## v2.13 — 2026-12-22
+
+- **修复返回键：侧边栏打开时按 BACK 无反应。**
+  原因是打开后 `NavigationViewContainer` 把侧栏锁为 `LOCK_MODE_LOCKED_OPEN`（2），
+  而 `DrawerLayout.onKeyDown` 只要看到可见抽屉就吞掉 BACK；`onKeyUp` 又只在
+  lockMode 为 0 时才调用 `closeDrawers()`，所以键被消费但抽屉不会关，
+  `MainActivity.onBackPressed()` 里的 `isDrawerOpen(START) → closeDrawer` 分支
+  根本无法执行。这不是这次 Android 6 兼容性改动造成的。
+- 在 app 自己的 `CustomDrawerLayout` 里覆盖 `onKeyDown` / `onKeyUp` 返回 `false`，
+  把 BACK 交还 Activity 的原有 `onBackPressed()`。这样侧边栏（START）由原有
+  `closeDrawer(START)` 关闭；Now Playing 等路径也仍走原有逻辑。
+- 实测：v2.13 打开侧边栏按 BACK 可关闭；专辑详情 → BACK 回画廊；
+  展开的 Now Playing → BACK 收起；AMP 设置页 → BACK 返回 AkMusic。
+
 ## v2.12 — 2026-12-22
 
 - **侧边栏排序**：把三个带开关的行移到最上面，顺序为

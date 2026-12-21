@@ -1,6 +1,6 @@
 # Compatibility notes
 
-下面记录 v2.12 相对 SP3000 原版 `AkMusicQ.apk` 的全部已知改动及其原因。所有行号/类名
+下面记录 v2.13 相对 SP3000 原版 `AkMusicQ.apk` 的全部已知改动及其原因。所有行号/类名
 来自 apktool 3.0.3 + jadx 的反编译结果。
 
 ## 1. Install-time changes that cannot be expressed by smali
@@ -248,3 +248,37 @@ AK Connect is off. The Timer row is unchanged (`topToBottom` = DAC Filter).
 Result: **AK Connect → Roon Ready → AMP → Services → Equalizer → DAC Filter →
 Timer Settings**. No resource table or layout XML change was needed. Verified on
 device with AK Connect on and off; see `docs/images/07-amp-sidebar-v2.12.png`.
+
+## 9. v2.13: Back key while the side drawer is open
+
+Symptom: after opening the sidebar on v2.12, KEYCODE_BACK did nothing. Logcat showed
+only `SoftKeyboard: ### onKeyDown ### keyCode : 4`, with no
+`MainActivity.onKeyDown` / `onBackPressed` line. After closing the drawer with the
+X button, the same KEYCODE_BACK reached MainActivity normally.
+
+Root cause is the app's own drawer-lock logic, not an Android 6 API shim:
+
+- `NavigationViewContainer.onDrawerStateChanged(newState == 0)` calls
+  `setDrawerLockMode(2, GravityCompat.START)` after the drawer opens (2 =
+  `LOCK_MODE_LOCKED_OPEN`), and `onDrawerOpened` calls `setSlideLockMode(true)`.
+- `androidx.drawerlayout.widget.DrawerLayout.onKeyDown` consumes BACK whenever
+  `hasVisibleDrawer()` is true (it calls `event.startTracking()` and returns true),
+  so the key never bubbles to `Activity.onKeyDown` → `onBackPressed`.
+- `DrawerLayout.onKeyUp` only calls `closeDrawers()` when
+  `getDrawerLockMode(visibleDrawer) == 0`. With lock mode 2 it returns true without
+  closing, leaving the open drawer stuck. The existing
+  `MainActivity.onBackPressed()` branch `isDrawerOpen(START) → closeDrawer(START)`
+  was unreachable.
+
+Fix (smali only, `CustomDrawerLayout`, no resources changed): override
+`onKeyDown(int, KeyEvent)` and `onKeyUp(int, KeyEvent)` to return `false`. The key
+then bubbles to `MainActivity.onKeyDown` / `onBackPressed`, whose existing logic
+closes START with `closeDrawer(START)` and keeps the special END path
+(`AkNowPlayingViewManager.close()` with its state cleanup). `DrawerLayout`'s own
+lock-gated back handling is bypassed only in this app's `CustomDrawerLayout`
+subclass; other keys still reach Activity.
+
+Verified on v2.13: logging showed
+`MainActivity ### onBackPressed ### isDrawerOpen[START]: true -> closeDrawer`
+and the sidebar closed; album detail → BACK returned to the gallery; the expanded
+Now Playing → BACK collapsed it; the AMP settings page → BACK returned to AkMusic.

@@ -1,6 +1,6 @@
 # Scripts
 
-These are the cleaned, parameterized versions of the scripts used for the v2.12
+These are the cleaned, parameterized versions of the scripts used for the v2.13
 build and install. They are intentionally small and tied to the specific SP3000
 AkMusicQ build / SP1000 1730 MediaProvider schema.
 
@@ -8,7 +8,7 @@ AkMusicQ build / SP1000 1730 MediaProvider schema.
 |---|---|---|
 | `patch_manifest_dex.py` | original APK → unsigned stage1 (manifest minSdk/versionCode, DEX 039→035, strip old v1 signature) | No |
 | `BuildSmaliDex.java` | apktool `smali_classes6/` → `classes6.step.dex` (DEX 039) | No |
-| `rebuild_patched_apk.py` | stage1 unsigned APK + classes6.step.dex → v2.12 unsigned APK (DEX header 035) | No |
+| `rebuild_patched_apk.py` | stage1 unsigned APK + classes6.step.dex → v2.13 unsigned APK (DEX header 035) | No |
 | `media_db_migrate.py` | copy of `external.db` → migrated DB using `patches/mediaprovider.sql` | No (operate on a pulled copy) |
 | `register_updated_system_app.py` | pulled `packages.xml` → modified copy for updated-system-app state | No (operate on a pulled copy) |
 | `ampsupport/com/iriver/ak/music/fragments/AmpSideMenuHelper.java` | source for the v2.10–v2.12 AMP sidebar switch + top-row ordering helper (compiled smali is in the patch) | Runtime helper only |
