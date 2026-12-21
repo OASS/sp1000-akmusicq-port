@@ -1,5 +1,27 @@
 # Changelog
 
+## v2.11 — 2026-12-22
+
+- AMP 侧边栏开关增加 dock/USB 广播监听
+  （`EXTERNAL_DOCK_EVENT`、`EXTERNAL_DOCK_UPDATE_STATE_EVENT`、`USB_STATE`），
+  连接/断开 AMP 或切换供电时无需重启 AkMusic 就能刷新开关状态。
+- 保留 `onResume()` 的状态刷新，以及无 AMP 连接时禁用开关的行为
+  （与 SP1000 自带 AMP 设置页一致）。
+
+## v2.10 — 2026-12-22
+
+- **SP1000 dock AMP 侧边栏支持**：
+  - SP1000 的 `DeviceEnvironment.supportBuiltinAmp()` 为 false，但
+    `supportDockAmp()` 为 true；侧边栏 AMP 行的显示条件改用 `supportDockAmp()`。
+  - 点击 AMP 行从 SP3000 的 `com.iriver.settings.BIAS_SETTINGS` 改为 SP1000 的
+    `com.iriver.settings.AMP_SETTINGS`，打开已有的 `AmpSettingsActivity`。
+  - 通过 `AmpSideMenuHelper` 在运行时给菜单创建 `Switch`（不修改资源表）：
+    绑定 `InputManager.getExternalDockState()`；state 3 = 已供电，state 0 = 未连接时禁用；
+    开关使用 `InputManager.setExternalDockPower(boolean)`，与 SP1000 设置页相同。
+- 内部尝试：用 Roon 开关的 `ConstraintLayout.LayoutParams` 拷贝会共享其
+  `ConstraintWidget`，导致 Roon 开关消失。v2.10 改为新建 LayoutParams 并手动设置
+  `endToEnd` / `topToTop` / `bottomToBottom` / `endMargin`，修复该问题。
+
 ## v2.8 — 2026-12-22
 
 - **UI fix:** DeviceEnvironment.supportAkFtpServer() 为 false 时，原本只隐藏了
@@ -64,4 +86,3 @@
   `/data/app/com.iriver.ak.music-1/base.apk` + `packages.xml` 的
   `<package>` / `<updated-package>` 状态。
 - 首次在真实 SP1000 上加载了 SP3000 的 AkMusicQ。
-

@@ -1,6 +1,6 @@
 # Compatibility notes
 
-下面记录 v2.8 相对 SP3000 原版 `AkMusicQ.apk` 的全部已知改动及其原因。所有行号/类名
+下面记录 v2.11 相对 SP3000 原版 `AkMusicQ.apk` 的全部已知改动及其原因。所有行号/类名
 来自 apktool 3.0.3 + jadx 的反编译结果。
 
 ## 1. Install-time changes that cannot be expressed by smali
@@ -187,3 +187,44 @@ These are not implemented or validated on SP1000:
 Do not enable them by just flipping a compile-time false; their framework APIs and
 hardware support are not present on SP1000.
 
+## 7. v2.10/v2.11: SP1000 dock AMP sidebar entry and power switch
+
+SP1000 reports `DeviceEnvironment.supportBuiltinAmp() == false` but
+`supportDockAmp() == true`. Its own AkSettingsStudio has an Amp screen at action
+`com.iriver.settings.AMP_SETTINGS` (`Settings$AmpSettingsActivity`) with AMP power,
+Low Gain / High Gain, AMP LED and version. The SP3000 side-menu AMP row instead
+called `com.iriver.settings.BIAS_SETTINGS` and was hidden by supportBuiltinAmp().
+
+Changes in `AkSideMenuFragment` / `AkSideMenuFragment$2`:
+
+- visibility gate: `DeviceEnvironment.supportBuiltinAmp()` →
+  `DeviceEnvironment.supportDockAmp()`;
+- click action for AMP: `com.iriver.settings.BIAS_SETTINGS` →
+  `com.iriver.settings.AMP_SETTINGS` (the existing SP1000 AmpSettings screen opens).
+
+New `AmpSideMenuHelper` (source in `scripts/ampsupport/...`; smali is included in the
+patch) adds a `Switch` programmatically after inflating `menu_side_layout`:
+
+- No `resources.arsc`/layout XML rebuild: find the views via
+  `Resources.getIdentifier("menu_side_amp_pivot", "id", packageName)` and
+  `menu_side_roon_switch`;
+- create `new Switch(context)`, tag it;
+- create fresh `ConstraintLayout.LayoutParams(width, height)` via reflection from the
+  Roon switch size, set `endToEnd=0` (parent), `topToTop=bottomToBottom=ampPivotId`,
+  and 16dp `endMargin` (same as Roon switch). Do **not** use the LayoutParams copy
+  constructor: it shares `ConstraintWidget` with the source switch and removes the
+  Roon switch from the layout;
+- state from `InputManager.getExternalDockState()`:
+  `0` → disabled/unchecked, `3` (DOCK_STATE_POWERED) → checked; enabled for state != 0.
+  This matches AkSettingsStudio's `AmpSettings` logic/`AMP_POWER` switch;
+- user toggle calls `InputManager.setExternalDockPower(boolean)` via reflection
+  (these SP1000 methods are public at runtime but not in the public SDK stubs);
+- on resume `update(getView())` refreshes state; a process-lifetime receiver for
+  `EXTERNAL_DOCK_EVENT`, `EXTERNAL_DOCK_UPDATE_STATE_EVENT`, `USB_STATE` refreshes it
+  when the dock state changes while the app is open (v2.11).
+
+Validation: tapping AMP opens `com.iriver.settings/.Settings$AmpSettingsActivity`
+(SP1000 AMP page showing AMP, Low Gain, High Gain, AMP LED, Version Unknown).
+With no AMP attached, `getExternalDockState()` is 0; the sidebar switch is therefore
+disabled/unchecked in the test screenshot. The actual on/off transition with a
+physical dock AMP has not been hardware-tested.

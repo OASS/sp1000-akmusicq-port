@@ -1,7 +1,7 @@
 # 验证记录
 
 测试设备：SP1000，Android 6.0.1，build 1730 / MMB29T，API 23。
-测试对象：SP3000 AkMusicQ 移植版 v2.8（versionCode 2，minSdk 23）。
+测试对象：SP3000 AkMusicQ 移植版 v2.11（versionCode 2，minSdk 23）。
 
 > “能播放”的证据来自界面状态、AudioFocus 与进度时间变化；未进行听感或音频测量。
 
@@ -19,6 +19,9 @@
 | 暂停 | 点击暂停后顶部状态和底部图标切到 paused；再次播放后恢复 |
 | 重启 | 最终重启（v2.7 之后）能回到主界面，且再点播放后 AudioFocus 重新出现 |
 | 菜单 | v2.8：Services 下方紧接 Roon Ready，空行消失（截图 03） |
+| AMP 入口（v2.11） | 侧边栏在 Equalizer 与 DAC Filter 之间显示 `AMP` 行，右端有 switch（截图 05） |
+| AMP 设置入口 | 点 AMP 行 → `dumpsys activity top`：`com.iriver.settings/.Settings$AmpSettingsActivity`；界面显示 AMP、Low Gain、High Gain、AMP LED、Version Unknown（截图 06） |
+| AMP 开关硬件状态 | 测试设备未接 AMP，`InputManager.getExternalDockState()==0`，开关为未勾选+禁用，与 SP1000 AmpSettings 逻辑一致；**未验证连接后的开/关动作** |
 
 截图：
 
@@ -28,6 +31,8 @@
 - `images/02-now-playing-0-21.png` — 同一播放过程前一帧，0:21 / 8:32
 - `images/03-side-menu-fixed.png` — v2.8 修复后的侧边菜单
 - `images/00-side-menu-before.jpg` — 用户提供的修复前实拍（Services 与 Roon Ready 之间空一行）
+- `images/05-amp-sidebar-v2.11.png` — v2.11：加上了 AMP 行与开关的侧边菜单
+- `images/06-amp-settings-v2.10.png` — 点击 AMP 后的 SP1000 AMP 设置页
 
 典型的 AudioFocus 行（最终重启后播放时）：
 
@@ -49,6 +54,9 @@ Audio Focus stack entries (last is top of stack):
 - 未逐项验证：EQ、DAC Filter、搜索、Cue Sheet、文件夹浏览、播放列表、
   AK Connect / DLNA、Roon Ready、蓝牙、定时器、音频硬件格式、歌词、MQA 等。
 - 仅一台 SP1000 build 1730 上验证；其他 build（1.52 等）未测试。
+- v2.11 的 AMP 开关逻辑与 SP1000 设置页相同（`getExternalDockState` /
+  `setExternalDockPower`），但测试时没有实体 AMP/底座，所以只验证了“未连接时
+  state=0 → 开关禁用”和 AMP 设置页能打开，没有验证接上 AMP 后的通电行为和音质。
 - 只看到 UI/状态/进度；没有测量真实模拟输出是否无失真，也没有测 DSD/大文件/长时间播放。
 - 在代码中直接把缺失 API 替换为常量/原 Context 是一种“让应用在旧 OS 上跑”的
   compatibility shim，不等价于 Android 10 上的原始行为。
@@ -57,7 +65,7 @@ Audio Focus stack entries (last is top of stack):
 
 最终 boot launch（v2.8 前、相同 APK 包状态）的 logcat 中没有
 `FATAL EXCEPTION`、`NoSuchMethodError`、`IncompatibleClassChangeError`、
-`SQLiteException`。v2.8 重启进程后同样无 fatal。
+`SQLiteException`。v2.8、v2.10、v2.11 重启进程/重新打开菜单后同样无 fatal。
 
 调试过程中出现并已修复的错误：
 
@@ -81,4 +89,3 @@ android.database.sqlite.SQLiteException: no such column: gain_track (code 1)
 ```
 
 所有原始 logcat 只保存在制作人的本机（未提交到仓库）。
-

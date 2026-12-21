@@ -47,7 +47,7 @@
 ## 3. 第一次启动：缺 API，逐层修
 
 每次通过 logcat 的 `FATAL EXCEPTION` 拿栈顶，修完重新打包 APK、替换 data/app 下的
-base.apk、重启进程。修复记录（均由 v2.8 的最终 patch 包含）：
+base.apk、重启进程。修复记录（均包含在最终 v2.11 patch 中）：
 
 | 报错 | 位置 | 处理 |
 |---|---|---|
@@ -119,3 +119,38 @@ SP1000 原 `external.db`：
 
 未完成/未验证的见 `docs/VERIFICATION.md`。
 
+## 7. 追加：侧边栏 AMP 行与 dock AMP 电源开关（v2.10 / v2.11）
+
+用户反馈 SP1000 可以通过 Dock 接外部 AMP，要求侧边栏加入 AMP 与开关。
+
+- 反射查询 SP1000 `DeviceEnvironment`：
+  `supportBuiltinAmp()=false`（所以原 SP3000 判断下 AMP 行不显示）、
+  `supportDockAmp()=true`；Roon 的 `supportRoonRaat()` 为 true。
+  `InputManager` 有 `getExternalDockState()` / `setExternalDockPower(boolean)` /
+  `isExternalDockPowered()` 等公开方法。
+- SP1000 的 `AkSettingsStudio` 已有 `com.iriver.settings.AMP_SETTINGS` →
+  `Settings$AmpSettingsActivity`，界面是 AMP 总开关、Low Gain / High Gain、
+  AMP LED、Version。SP3000 的侧边栏 AMP 行原来跳 `BIAS_SETTINGS`，在 SP1000 上不适用。
+- v2.10 的修改：
+  - `AkSideMenuFragment` 里把 `supportBuiltinAmp()` 换成 `supportDockAmp()`；
+  - `AkSideMenuFragment$2` 中 AMP 点击动作改为 `com.iriver.settings.AMP_SETTINGS`；
+  - 新增 `AmpSideMenuHelper`：在 `onCreateView` 末尾向根 ConstraintLayout
+    动态添加一个 `Switch`，限制在 `menu_side_amp_pivot` 行右侧。
+    没有改 resources.arsc / layout XML；用 `Resources.getIdentifier()` 查找 id，
+    用反射构造 `ConstraintLayout.LayoutParams(int,int)` 并设置
+    `endToEnd=0`、`topToTop/bottomToBottom=ampId`、16dp end margin。
+  - 从 Roon 开关 copy LayoutParams 的第一次尝试共享了 `ConstraintWidget`，
+    导致 Roon 开关消失。之后改用新建 LayoutParams，菜单三个开关都正常显示。
+  - 开关状态：`InputManager.getExternalDockState()`；state 0 时禁用，state 3 时
+    勾选（powered，与 AmpSettings 的 `AMP_POWER` 相同）。用户点按调用
+    `setExternalDockPower(isChecked)`；测试时设备 dock state=0，AMP 开关正确显示
+    为禁用，所以“连接 AMP 后开/关”的真实硬件行为未能验证。
+- v2.11 的修改：
+  - `AmpSideMenuHelper` 动态注册 BroadcastReceiver 监听
+    `EXTERNAL_DOCK_EVENT`、`EXTERNAL_DOCK_UPDATE_STATE_EVENT`、`USB_STATE`；
+    收到后回到 `update(root)` 刷新开关。`onResume` 也调用一次 `update(getView())`。
+- 验证：点 AMP 行 → Activity 为 `com.iriver.settings/.Settings$AmpSettingsActivity`，
+  显示 SP1000 AMP 页；侧边菜单同时可见 AK Connect、Roon Ready、AMP 三个开关
+  （AK Connect、Roon 保持先前的 on 状态）。修复 v2.10 之前不小心点到了 Roon 开关，
+  用 `settings put system roon_use 1` 恢复为 on（`upnp_use` 当时为 0，一并恢复到 1）。
+  最终截图：`docs/images/05-amp-sidebar-v2.11.png`、`06-amp-settings-v2.10.png`。
