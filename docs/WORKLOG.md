@@ -423,3 +423,21 @@ Services 36×36、Home 36×40、Back 23×38；v2.18 实测是 54×60、54×60、
   Home/Back from Settings 仍回到 AkMusicQ。截图 16/17/18。
 - 传输：全量 adb push 多次掉 USB，改用3MB分片 push 到 /data/local/tmp/*.part + cat
   合并 + md5 核对成功。
+
+
+## 19. v2.23：按 Activity 自动切换 overscan，去掉 AkMusicQ 的多余空位
+
+用户照片指出 Now Playing 与主页在导航栏上方多了一条空位。起因是 v2.22 的全局
+overscan52 在 AkMusicQ 的 AppCompat 里变成3层（content 底1124），而 Settings 是2层
+（1176）。解决办法（AkNavBar.java 增加 ActivityLifecycleCallbacks）：
+- AkMusicQ onResume：wm overscan reset；drawer_layout.bottomMargin=104；
+  sLp.y=0 → nav frame [0,1176][720,1280]，UI content 底1176，恢复无空位。
+- AkMusicQ onPause（离开到 Settings/Services）：先 margin=0；wm overscan 52；
+  sLp.y=-52 → nav frame [0,1176][720,1280]，Settings content 底1176。
+- 实测：启动后 home drawer 底1176；进 Settings overscan52/content1176；用底栏
+  Back 回 AkMusicQ 后 overscan消失、drawer底1176（截屏 v223-back-home）、
+  main title mini y1070（回到v2.19布局）。Services同样验证。
+- 要点：ActivityLifecycleCallbacks 的 onActivityPaused/Resumed 只针对 sHost；
+  重入onCreate时 sLastForeground=null 重新应用。wm 命令 `Process.waitFor()`。
+- v2.23 的 md5 1c4fb02f15915d31e7ee4fbd3669ac6a，sha256
+  74f5e49cafc5506b932d9005743ef05377cdb6710f3ca329853bfda1324bf892。

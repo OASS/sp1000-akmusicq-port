@@ -1,5 +1,19 @@
 # Changelog
 
+## v2.23 — 2026-12-22 (per-Activity inset switching)
+
+- v2.22's global overscan left an extra 52px gap above the bar inside AkMusicQ
+  (AppCompat consumes 3x the overscan value vs Settings' 2x). User asked for the
+  original no-gap AkMusicQ layout while keeping other apps unobscured.
+- AkNavBar now registers ActivityLifecycleCallbacks. In MainActivity (resumed):
+  `wm overscan reset`, drawer_root bottomMargin=104px, overlay y=0 → window
+  [0,1176][720,1280]; content bottom 1176, no gap. On pause (another app on top):
+  overscan becomes `0,0,0,52`, bottomMargin=0, overlay y=-52 → still
+  [0,1176][720,1280], Settings/OpenService content bottom 1176.
+- Verified on 1740: initial home content bottom 1176; Settings content bottom
+  1176 at overscan52; Back to AkMusicQ resets overscan and restores no-gap home;
+  Services page content above bar; Home/Back still work.
+
 ## v2.22 — 2026-12-22 (global bottom inset)
 
 - v2.18-v2.19's overlay bar covered the bottom 52dp of other apps (Services / Settings).

@@ -1,4 +1,4 @@
-# SP3000 three-key navigation bar on SP1000 (v2.22, build 1740)
+# SP3000 three-key navigation bar on SP1000 (v2.23, build 1740)
 
 The SP3000 has a bottom, on-screen three-key navigation bar. SP1000 has only
 A&K's floating round Back overlay, not this bar. v2.17 added the SP3000 bar;
@@ -130,3 +130,22 @@ its content ends at 1124, i.e. ~52px extra gap above the bar (not covered).
 `wm overscan reset` removes the inset. The setting is re-applied at app startup
 after reboot; if the app is force-stopped the overscan remains until reset/reboot
 while the overlay window disappears.
+
+## v2.23 per-Activity inset switching (no gap in AkMusicQ, no cover elsewhere)
+
+v2.22's global overscan left an extra 52px gap above the bar inside AkMusicQ,
+because AppCompat consumes 3x the overscan value while Settings consumes 2x.
+v2.23 registers `ActivityLifecycleCallbacks` from AkNavBar and switches:
+
+- AkMusicQ resumed: `wm overscan reset`, `drawer_layout` bottomMargin=104px,
+  nav window `lp.y=0` → frame [0,1176][720,1280], content bottom 1176 — the
+  original no-gap layout.
+- AkMusicQ paused (Services/Settings on top): `wm overscan 0,0,0,52`,
+  bottomMargin=0, `lp.y=-52` → same frame [0,1176][720,1280], Settings/
+  OpenService content bottom 1176.
+
+Verified on 1740: after boot, AkMusicQ drawer bounds [0,0][720,1176] and no
+gap; opening Settings gave overscan(0,0,0,52) and Settings content bottom 1176;
+tapping overlay Back returned to MainActivity, overscan was reset and the home
+screen was no-gap again; Services page also ended above the bar. Screenshots:
+`images/19-v223-no-gap-home.png`, `images/20-v223-no-overlap-settings.png`.

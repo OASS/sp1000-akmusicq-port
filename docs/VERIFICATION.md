@@ -189,3 +189,14 @@ mFrame 为 [0,1176][720,1280]。Home/Back 在改动后仍可用。AkMusicQ 自�
 content 会再吃一层 inset（底边1124），所以主界面多约52px 空白，但不遮挡。
 截图 `images/16-v222-no-overlap-home.png`、`images/17-v222-no-overlap-settings.png`、
 `images/18-v222-no-overlap-services.png`。
+
+
+## v2.23 按 Activity 切换 inset（build 1740）
+
+v2.22 全局 overscan52 会把 AkMusicQ 的 AppCompat 多缩一层（content 到1124，出现
+52px空位）。v2.23 在 AkMusicQ 前台时 `wm overscan reset`、`drawer_layout`
+bottomMargin104、窗口 lp.y=0：content 底1176，无空位；一进 Settings（onPause）自动
+`wm overscan 0,0,0,52`、margin0、lp.y=-52：Settings content 底1176、底栏 frame
+[0,1176][720,1280]。点底栏 Back 回 AkMusicQ 后 onResume 又 reset，界面恢复无空位。
+Services 同样正常。截图 `images/19-v223-no-gap-home.png`、
+`images/20-v223-no-overlap-settings.png`。
