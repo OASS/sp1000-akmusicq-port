@@ -3,9 +3,9 @@
 把 **SP3000 固件（update 1510）里的 AkMusicQ 播放器**搬到更老的 **Astell&Kern SP1000**
 （Android 6.0.1 / API 23 / build 1730、1740）上的个人研究项目。
 
-当前状态：**v3.0（2026-12-23，SP1000 build 1740 已实机验证稳定）**。
+当前状态：**v3.0.1（2026-12-23，SP1000 build 1740 已实机验证稳定）**。
 - **零全局侵入导航栏**：彻底移除 v2.25 的全局 `wm overscan`、系统悬浮窗和输入注入，将 SP3000 底部三键（Services / Home / Back）收回到 `MainActivity` 应用内（52dp，像素级对齐）；同时随生命周期自动管理 SP1000 原厂悬浮返回键——在播放器内自动隐藏，切到 Services / Settings / 外部应用自动恢复。
-- **主页画廊与 Home/Back 逻辑优化**：从其他界面按 Back 或 Home 返回主页画廊时停在上次浏览的专辑；在主页画廊按 Home 键时，有当前曲目（播放中或暂停中）滚回当前曲目专辑，无曲目时保持不变（不再随机跳转）。
+- **主页画廊、二级返回与弹窗修复**：从其他界面按 Back 或 Home 返回主页画廊时停在上次浏览的专辑；在主页画廊按 Home 键时，有当前曲目（播放中或暂停中）滚回当前曲目专辑，无曲目时保持不变（不再随机跳转）；修复 Folder 等二级界面按返回连退回主页的问题；修复删除歌曲等原生 `AlertDialog` 在 Android 6 白底白字问题。
 - **歌单偏好隔离**：将 3 项播放队列/弹窗偏好写入隔离至应用私有存储，不污染系统设置；播放核心 0 改动，最大限度保留 SP1000 原厂音频链路与音质。
 - **v2.16+ 免数据库迁移**：原厂 1730/1740 `external.db` 直接可用，媒体重扫不破坏曲库；保留侧边栏 SP1000 dock AMP 入口与电源开关。
 
@@ -20,9 +20,9 @@
 | 原 APK SHA-256 | `23ef7d39ea986982795afa20c8b866a2410c1ebcfeda3e2a72889ec5eda7a92d` |
 | 目标 | SP1000，Android 6.0.1，MMB29T，build 1730 / 1740，API 23 |
 | 包名 | `com.iriver.ak.music`（sharedUserId `android.uid.system`，platform 签名） |
-| 当前版本 | **v3.0**（基于 v2.25 底包，仅修改 `classes6.dex` 与 `classes7.dex`，播放核心 0 改动） |
-| v3.0 签名 APK SHA-256 | `3395e79461b37149c3e3c59567dcc8bf5ebb44b0d35ca50c7560b46822cef238` |
-| v3.0 未签名 APK SHA-256 | `a9033131301e46fd82ada60795a358e4dbb3d7893f0be6f0f63024d909e2bb79` |
+| 当前版本 | **v3.0.1**（基于 v2.25 底包，仅修改 `classes6.dex` 与 `classes7.dex`，播放核心 0 改动） |
+| v3.0.1 签名 APK SHA-256 | `7d4a9d2fbb0b98bfbd85bdef63a722716f21ee57ed976cbb10ec447300dd8798` |
+| v3.0.1 未签名 APK SHA-256 | `fc6f21a96716f32685edf13b2ef17f34573cd47c6be5ca13d286789091a0c4e8` |
 
 > 最终 APK 不放进仓库（版权与仓库体积考虑）。哈希用于校验你自己构建出的 APK 是否一致；
 > 构建方法见 [docs/BUILD.md](docs/BUILD.md)。

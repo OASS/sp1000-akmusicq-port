@@ -80,12 +80,18 @@ See [RECOVERY.md](RECOVERY.md).
 Push the built APK to `/data/local/tmp/`, then from a root/system-UID shell:
 
 ```sh
-mkdir -p /data/app/com.iriver.ak.music-1
+mkdir -p /data/app/com.iriver.ak.music-1/lib/arm64
 cp /data/local/tmp/AkMusicQ-SP1000-v2.14.apk /data/app/com.iriver.ak.music-1/base.apk
-chown 1000:1000 /data/app/com.iriver.ak.music-1 /data/app/com.iriver.ak.music-1/base.apk
-chmod 755 /data/app/com.iriver.ak.music-1
+cp /system/lib64/libnative-fileutils.so /data/app/com.iriver.ak.music-1/lib/arm64/libnative-fileutils.so
+chown -R 1000:1000 /data/app/com.iriver.ak.music-1
+chmod 755 /data/app/com.iriver.ak.music-1 /data/app/com.iriver.ak.music-1/lib /data/app/com.iriver.ak.music-1/lib/arm64 /data/app/com.iriver.ak.music-1/lib/arm64/libnative-fileutils.so
 chmod 644 /data/app/com.iriver.ak.music-1/base.apk
 ```
+
+Copying stock `/system/lib64/libnative-fileutils.so` into `lib/arm64/` ensures
+`PackageManager` keeps `primaryCpuAbi="arm64-v8a"` instead of downgrading the
+process to 32-bit `armeabi-v7a` (which otherwise breaks `BrowserJNIUtils` and
+leaves the Folder tab spinning indefinitely after a media rescan).
 
 Doing only this step produced `Application package com.iriver.ak.music already
 installed. Skipping duplicate.` in logcat after reboot on the test device. The

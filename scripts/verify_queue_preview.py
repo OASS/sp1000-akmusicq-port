@@ -1,13 +1,21 @@
 """Compare decoded classes6 trees and reject changes outside queue preferences."""
 from pathlib import Path
 import sys
-from queue_prefs import patch_home_gallery, patch_home_gallery_top, rewrite
+from queue_prefs import (
+    patch_dialog_tracker,
+    patch_home_gallery,
+    patch_home_gallery_top,
+    patch_main_back_order,
+    rewrite,
+)
 
 expected = {
     "com/iriver/ak/music/main/playsetting/PlaySettingFragmentImpl.smali": 6,
     "com/iriver/ak/music/utils/Utils.smali": 5,
     "com/iriver/ak/music/homegallery/HomeGalleryFragmentImpl.smali": "home_gallery",
     "com/iriver/ak/music/homegallery/HomeGalleryTopFragment.smali": "home_gallery_top",
+    "com/iriver/ak/music/MainActivity.smali": "main_back",
+    "com/iriver/ak/music/observer/DialogDisplayTracker.smali": "dialog_tracker",
 }
 
 
@@ -30,6 +38,10 @@ def verify(old, new):
             predicted = patch_home_gallery(src_text)
         elif spec == "home_gallery_top":
             predicted = patch_home_gallery_top(src_text)
+        elif spec == "main_back":
+            predicted = patch_main_back_order(src_text)
+        elif spec == "dialog_tracker":
+            predicted = patch_dialog_tracker(src_text)
         else:
             predicted = rewrite(src_text, spec)
         def instructions(text):

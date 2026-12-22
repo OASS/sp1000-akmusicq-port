@@ -1,8 +1,10 @@
 package com.iriver.ak.music;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.app.Application;
 import android.content.Context;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.Resources;
@@ -16,9 +18,11 @@ import android.util.StateSet;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.Window;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 import android.widget.Toast;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
@@ -279,5 +283,38 @@ public final class AkNavBar {
     private static Object invokeNoArg(Object target, String name) throws Exception {
         Method m = target.getClass().getMethod(name);
         return m.invoke(target);
+    }
+
+    public static void styleDialog(DialogInterface dialog) {
+        if (!(dialog instanceof AlertDialog)) return;
+        try {
+            AlertDialog alert = (AlertDialog) dialog;
+            Window window = alert.getWindow();
+            if (window == null) return;
+            Resources res = alert.getContext().getResources();
+            int darkBg = 0xFF1E1E1E;
+            String[] panels = {"parentPanel", "topPanel", "title_template", "contentPanel", "scrollView", "customPanel"};
+            for (String name : panels) {
+                int id = res.getIdentifier(name, "id", "android");
+                if (id != 0) {
+                    View v = window.findViewById(id);
+                    if (v != null) {
+                        v.setBackgroundColor(darkBg);
+                    }
+                }
+            }
+            int titleId = res.getIdentifier("alertTitle", "id", "android");
+            if (titleId != 0) {
+                View tv = window.findViewById(titleId);
+                if (tv instanceof TextView) {
+                    ((TextView) tv).setTextColor(Color.WHITE);
+                }
+            }
+            View msg = window.findViewById(android.R.id.message);
+            if (msg instanceof TextView) {
+                ((TextView) msg).setTextColor(0xFFE0E0E0);
+            }
+        } catch (RuntimeException ignored) {
+        }
     }
 }
