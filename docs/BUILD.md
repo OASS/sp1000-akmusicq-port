@@ -192,9 +192,14 @@ therefore run on the stock 65-column SP1000 database. No DB migration is needed.
 The v2.17 helper source is `scripts/navbar/com/iriver/ak/music/AkNavBar.java`.
 It uses only Android SDK APIs and hard-codes the existing original icon resource
 ids (0x7f0800b5..0x7f0800ba) and the original `drawer_layout` id (0x7f0900fa).
-It adds the bar to `android.R.id.content` and sets a 52dp bottom margin on the
-activity root. `MainActivity.onCreate` calls `AkNavBar.install(this)` after
-`initialize()` (this call is in the current smali patch).
+v2.17 added the bar to `android.R.id.content` and set a 52dp bottom margin on the
+activity root. **v2.18** instead adds it with `WindowManager.addView()` as a
+`TYPE_SYSTEM_ALERT` overlay (so it survives OpenService/Settings), and its Back
+button uses reflective `InputManager.injectInputEvent(KEYCODE_BACK)`. The root
+bottom margin is still there only for AkMusicQ's own content.
+`MainActivity.onCreate` calls `AkNavBar.install(this)` after `initialize()`
+(this call is in the current smali patch); `classes7.dex` must be rebuilt from
+the current source.
 
 Build it with the SDK's Android jar and d8, then add the output as a new dex:
 

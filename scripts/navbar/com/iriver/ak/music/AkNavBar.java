@@ -1,22 +1,31 @@
 package com.iriver.ak.music;
 
 import android.app.Activity;
+import android.content.Context;
 import android.content.Intent;
 import android.content.res.Resources;
 import android.graphics.Color;
-import android.graphics.drawable.Drawable;
+import android.graphics.PixelFormat;
 import android.graphics.drawable.StateListDrawable;
+import android.os.SystemClock;
+import android.util.Log;
 import android.util.StateSet;
 import android.view.Gravity;
+import android.view.InputEvent;
+import android.view.KeyEvent;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.FrameLayout;
+import android.view.WindowManager;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.Toast;
 
-/** Adds the three SP3000 bottom navigation keys to the ported activity. */
+/**
+ * v2.18: the SP3000 three-key bar is a system-alert overlay so it stays visible
+ * over OpenService, Settings and other activities, not only inside MainActivity.
+ */
 public final class AkNavBar {
+    private static final String TAG = "AkNavBar";
     private static final int DRAWABLE_SERVICE_N = 0x7f0800b9;
     private static final int DRAWABLE_SERVICE_P = 0x7f0800ba;
     private static final int DRAWABLE_HOME_N = 0x7f0800b7;
@@ -25,23 +34,20 @@ public final class AkNavBar {
     private static final int DRAWABLE_BACK_P = 0x7f0800b6;
     private static final int ID_DRAWER_LAYOUT = 0x7f0900fa;
     private static final int NAV_HEIGHT_DP = 52;
+    private static View sBar;
 
     private AkNavBar() {
     }
 
     public static void install(final Activity activity) {
-        View contentView = activity.findViewById(android.R.id.content);
-        View root = activity.findViewById(ID_DRAWER_LAYOUT);
-        if (!(contentView instanceof ViewGroup) || root == null) {
+        if (sBar != null) {
             return;
         }
-        ViewGroup content = (ViewGroup) contentView;
-        for (int i = 0; i < content.getChildCount(); i++) {
-            if ("AkMusicQNavBar".equals(content.getChildAt(i).getTag())) {
-                return;
-            }
+        View root = activity.findViewById(ID_DRAWER_LAYOUT);
+        if (root == null) {
+            Log.e(TAG, "drawer_layout not found");
+            return;
         }
-
         int height = Math.round(NAV_HEIGHT_DP * activity.getResources().getDisplayMetrics().density);
         ViewGroup.LayoutParams rootParams = root.getLayoutParams();
         if (rootParams instanceof ViewGroup.MarginLayoutParams) {
@@ -55,7 +61,6 @@ public final class AkNavBar {
         bar.setOrientation(LinearLayout.HORIZONTAL);
         bar.setGravity(Gravity.CENTER);
         bar.setBackgroundColor(Color.BLACK);
-        bar.setLayoutParams(new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, height, Gravity.BOTTOM));
 
         final Resources res = activity.getResources();
         bar.addView(makeButton(activity, res, DRAWABLE_SERVICE_N, DRAWABLE_SERVICE_P, "Services", new View.OnClickListener() {
@@ -81,11 +86,43 @@ public final class AkNavBar {
         bar.addView(makeButton(activity, res, DRAWABLE_BACK_N, DRAWABLE_BACK_P, "Back", new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                activity.onBackPressed();
+                injectBack(activity);
             }
         }));
 
-        content.addView(bar);
+        WindowManager.LayoutParams lp = new WindowManager.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, height,
+                WindowManager.LayoutParams.TYPE_SYSTEM_ALERT,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
+                        | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN
+                        | WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL,
+                PixelFormat.TRANSLUCENT);
+        lp.gravity = Gravity.BOTTOM | Gravity.LEFT;
+        lp.setTitle("AkMusicQNavBar");
+        WindowManager wm = (WindowManager) activity.getSystemService(Context.WINDOW_SERVICE);
+        try {
+            wm.addView(bar, lp);
+            sBar = bar;
+        } catch (Throwable t) {
+            Log.e(TAG, "addView failed", t);
+        }
+    }
+
+    private static void injectBack(Activity activity) {
+        try {
+            android.hardware.input.InputManager im = (android.hardware.input.InputManager) activity.getSystemService(Context.INPUT_SERVICE);
+            long now = SystemClock.uptimeMillis();
+            KeyEvent down = new KeyEvent(now, now, KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_BACK, 0);
+            KeyEvent up = new KeyEvent(now, now, KeyEvent.ACTION_UP, KeyEvent.KEYCODE_BACK, 0);
+            // InputManager.INJECT_INPUT_EVENT_MODE_ASYNC = 0 (constants are @hide in the SDK stub).
+            // inputManager.injectInputEvent is @hide; call it through reflection.
+            java.lang.reflect.Method inject = im.getClass().getMethod("injectInputEvent", InputEvent.class, int.class);
+            boolean d = ((Boolean) inject.invoke(im, down, 0)).booleanValue();
+            boolean u = ((Boolean) inject.invoke(im, up, 0)).booleanValue();
+            Log.i(TAG, "back inject down=" + d + " up=" + u);
+        } catch (Throwable t) {
+            Log.e(TAG, "back inject failed", t);
+        }
     }
 
     private static ImageView makeButton(Activity activity, Resources res, int normalId, int pressedId, String description, View.OnClickListener listener) {

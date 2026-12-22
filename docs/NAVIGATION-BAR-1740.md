@@ -1,7 +1,8 @@
-# SP3000 three-key navigation bar on SP1000 (v2.17, build 1740)
+# SP3000 three-key navigation bar on SP1000 (v2.18, build 1740)
 
 The SP3000 has a bottom, on-screen three-key navigation bar. SP1000 has only
-A&K's floating round Back overlay, not this bar. v2.17 adds the SP3000 bar.
+A&K's floating round Back overlay, not this bar. v2.17 added the SP3000 bar;
+v2.18 makes it system-wide instead of AkMusicQ-only.
 
 ## Icons and layout
 
@@ -16,26 +17,35 @@ They match the three icons in the SP3000 instruction book (pages 18/21). The
 bar is 52dp high on a black background, with three equal touch areas;
 normal and pressed PNGs are used through a programmatic `StateListDrawable`.
 
-## Implementation
+## Implementation (v2.18)
 
 - New class `com.iriver.ak.music.AkNavBar` (source under
   `scripts/navbar/com/iriver/ak/music/AkNavBar.java`, compiled to
   `classes7.dex`). It is installed from `MainActivity.onCreate()` after
   `initialize()`.
-- The bar is added to `android.R.id.content` with bottom gravity. The activity
-  root (`drawer_layout`) gets a bottom margin of the same 52dp so the mini
-  player and Now Playing controls are not covered. The bar stays visible over
-  drawers and the Now Playing page.
+- v2.17 added the bar to `MainActivity`'s `android.R.id.content`, so it vanished
+  as soon as another Activity (Services, Settings) was on top. **v2.18 adds it
+  with `WindowManager.addView()` as a `TYPE_SYSTEM_ALERT` window named
+  `AkMusicQNavBar`.** The system-UID/platform-signed app already has the granted
+  `SYSTEM_ALERT_WINDOW` permission, so the overlay survives Activity changes.
+  Its WindowManager layout is MATCH_PARENT x 52dp, gravity bottom, with
+  `FLAG_NOT_FOCUSABLE | FLAG_LAYOUT_IN_SCREEN | FLAG_NOT_TOUCH_MODAL`.
+- The MainActivity root still gets a 52dp bottom margin, so AkMusicQ's own
+  content is not covered. Other apps are not inset (their bottom 52dp can be
+  under the bar); the screens checked (Services, Settings) remain usable.
 - **Services** starts the launch intent for `com.iriver.openservice` (the
   SP3000 Open APP / service list; same destination as the side-menu
   `gotoOpenServiceManager()`).
 - **Home** starts MainActivity itself with `FLAG_ACTIVITY_SINGLE_TOP`.
   MainActivity is `singleTask`, so that runs its existing `onNewIntent` Home
   path: closes drawers, posts event 120, closes open views, and returns to the
-  configured home page.
-- **Back** calls the activity's `onBackPressed()`, so the v2.13/v2.14 back
-  changes (drawer, Now Playing, album detail, top-level library → gallery)
-  all apply.
+  configured home page. This works from Services and Settings too.
+- **Back** injects a global KEYCODE_BACK down+up with
+  `InputManager.injectInputEvent(..., 0)` called through reflection. It is not a
+  call into MainActivity anymore, so it navigates whichever Activity is on top.
+  On the device logcat: `AkNavBar: back inject down=true up=true`.
+- The overlay lives in the AkMusicQ process. Force-stopping/killing that process
+  removes it until AkMusicQ is opened again. It is not a SystemUI component.
 
 ## SP1000 floating Back overlay
 
@@ -60,15 +70,27 @@ to 0 again (or change it in the SP1000 settings if that toggle is present).
 
 ## Verified on build 1740
 
-- After installing v2.17 and rebooting: the bar renders. UI dump:
+v2.17 checks:
+
+- After installing and rebooting: the bar renders. UI dump:
   Services [0,1176][240,1280], Home [240,1176][480,1280],
   Back [480,1176][720,1280].
-- Services tap → top focus becomes
-  `com.iriver.openservice/.OpenServiceActivity`; system Back returns to AkMusicQ.
-- Home tab (with side drawer open) → drawer closes and the Home page updates;
-  Home tab from album detail → returns to the home gallery.
-- Back tab on album detail → gallery; Back tab on top-level Songs library → gallery.
+- Services tap → `com.iriver.openservice/.OpenServiceActivity`; system Back
+  returns to AkMusicQ. Home with side drawer open and from album detail returns
+  to the home gallery. Back from album detail and from the top-level Songs
+  library returns to the gallery.
 - `virtual_back_enabled` was set to 0; screenshot:
-  `docs/images/11-v217-navbar-home.png`. After reboot the setting remained 0
-  and the bar and next-track button remained visible/unobscured.
+  `docs/images/11-v217-navbar-home.png`.
+
+v2.18 global checks:
+
+- `dumpsys window windows` lists a separate `Window{... u0 AkMusicQNavBar}` and
+  `mCurrentFocus` stays the Activity below it.
+- Services screen → bar is visible; tap Back → focus returns to AkMusicQ.
+  `docs/images/13-v218-global-nav-services.png`.
+- Settings screen → bar is visible; tap Back → AkMusicQ; reopen Settings, tap
+  Home → AkMusicQ. `docs/images/14-v218-global-nav-settings.png`.
+- With AkMusicQ on top: album detail → tap Back → gallery (global injected Back
+  still drives MainActivity's onBackPressed).
+- After reboot the bar is present and `virtual_back_enabled` is still 0.
 - Not tested on build 1730 by the author this round.

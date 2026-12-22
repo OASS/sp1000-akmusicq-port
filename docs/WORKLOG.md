@@ -367,3 +367,24 @@ Songs / 播放列表等为空。拉回 `external.db` 确认：
   [0,1176][240,1280]、[240,1176][480,1280]、[480,1176][720,1280]。
 - 首次改 base.apk 后未重启立即启动会 ANR（dexopt/旧 task 未清理），
   重启后正常。
+
+## 16. v2.18：三键改成跨 app 的全局悬浮层
+
+用户反馈“其他界面就没了，比如 services 和 settings”。原因：v2.17 的 `AkNavBar.install`
+把栏加到 MainActivity 的 `android.R.id.content` 并给 `drawer_layout` 加 bottomMargin，
+一旦别的 Activity 覆盖就看不到。
+
+- 改成从 `MainActivity` 通过 `WindowManager.addView(bar, lp)` 添加
+  `TYPE_SYSTEM_ALERT`（2003）窗口，title `AkMusicQNavBar`，MATCH_PARENT x 52dp，
+  gravity bottom，flags NOT_FOCUSABLE|LAYOUT_IN_SCREEN|NOT_TOUCH_MODAL。
+  App 已有 SYSTEM_ALERT_WINDOW；`dumpsys window windows` 能看到独立窗口。
+- Back 不再调本地 `activity.onBackPressed()`（其他 Activity 在顶层时无效），
+  通过反射 `InputManager.injectInputEvent(KeyEvent DOWN/UP KEYCODE_BACK, 0)`，
+  logcat `AkNavBar: back inject down=true up=true`。Settings / OpenService /
+  AkMusic 的专辑详情都实测可返回。
+- Home 仍是 `startActivity(Intent(activity, activity.getClass()).addFlags(SINGLE_TOP))`，
+  从 Settings 测试也回到 AkMusicQ。
+- 保留 `drawer_layout` 的 52dp bottomMargin 只处理 AkMusicQ 自己的布局；其他 app 的
+  底部 52dp 会被悬浮栏盖住（可滚动），不是 SystemUI 级的系统性 inset。
+- 如 force-stop AkMusicQ，进程消失，悬浮栏消失；重新开 app 才会恢复。
+- v2.18 只在 1740 实测，1730 未重测。

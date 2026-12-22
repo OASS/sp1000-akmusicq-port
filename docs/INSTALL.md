@@ -198,3 +198,10 @@ run), only the extra columns/views were reverted. Reapplying
 Songs came back after reboot. Expect to repeat this after every manual media
 rescan: do not assume the migration survives it. Do not restore an older DB
 snapshot (that would throw away the newly scanned files).
+
+
+**v2.18 note:** the bottom bar is now a system-wide `TYPE_SYSTEM_ALERT` overlay
+owned by the AkMusicQ process, not an in-Activity view. It stays visible in
+Services, Settings and other Activities. If AkMusicQ is force-stopped or killed,
+the bar disappears until AkMusicQ is opened again. Other apps are not inset, so
+their lowest 52dp can be covered by the bar.

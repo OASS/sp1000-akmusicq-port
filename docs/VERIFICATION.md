@@ -152,3 +152,20 @@ FLAC 解码出的 PCM 对比均为 **逐位相同（左右声道全部帧，max 
 键，重启后设置保持。截图 `images/11-v217-navbar-home.png`、
 `images/12-v217-navbar-library.png`，实现细节见
 [NAVIGATION-BAR-1740.md](NAVIGATION-BAR-1740.md)。未在 1730 上重测。
+
+## v2.18 全局三键实测（build 1740）
+
+v2.17 的三键只加在 MainActivity 的 content 里，所以进 OpenService / Settings 就消失。
+v2.18 改为 `WindowManager` 的 `TYPE_SYSTEM_ALERT` 悬浮窗 `AkMusicQNavBar`；Back 改用
+`InputManager.injectInputEvent` 全局注入 KEYCODE_BACK（反射，logcat 显示
+`AkNavBar: back inject down=true up=true`）。
+
+- OpenServiceActivity 页面：底栏仍在；点 Back → 焦点回到 AkMusicQ（截图
+  `images/13-v218-global-nav-services.png`）。
+- Settings 页面：底栏仍在；点 Back → AkMusicQ；重开 Settings 点 Home → AkMusicQ
+  （截图 `images/14-v218-global-nav-settings.png`）。
+- AkMusicQ 自身：专辑详情 → Back → 画廊（注入的全局 Back 仍走
+  MainActivity.onBackPressed）。
+- 重启后 `virtual_back_enabled=0` 保持，底栏仍在。
+- 已知边界：悬浮窗属于 AkMusicQ 进程，force-stop/杀进程会消失，重开 app 恢复；
+  其他 app 没有为这 52dp 做 inset，底部内容可能被挡住，需要滚动。

@@ -1,5 +1,24 @@
 # Changelog
 
+## v2.18 — 2026-12-22 (nav bar is system-wide)
+
+- v2.17's bar was attached only inside MainActivity's `android.R.id.content`, so it
+  disappeared in Services, Settings and other activities. v2.18 adds the same bar
+  as a `TYPE_SYSTEM_ALERT` window (SYSTEM_ALERT_WINDOW is already granted to the
+  system-UID app) named `AkMusicQNavBar`.
+- The Back key now injects a global KEYCODE_BACK down/up pair via
+  `InputManager.injectInputEvent` (reflection; returns true on the device), so it
+  navigates the top activity, including Settings and OpenService. Home still calls
+  MainActivity's singleTask onNewIntent path; Services still opens
+  `com.iriver.openservice`.
+- Verified on build 1740: bar visible over OpenServiceActivity and Settings;
+  overlay Back from Settings→AkMusicQ, OpenService→AkMusicQ, and album detail→gallery;
+  Home from Settings→AkMusicQ; `AkNavBar: back inject down=true up=true` in logcat.
+- Limit: the overlay lives in the AkMusicQ process. Force-stopping/killing the app
+  removes it until AkMusicQ is opened again; it is not part of SystemUI.
+- Screenshots: `docs/images/13-v218-global-nav-services.png`,
+  `docs/images/14-v218-global-nav-settings.png`.
+
 ## v2.17 — 2026-12-22 (SP3000 bottom navigation keys)
 
 - Adds the SP3000 three-button bottom bar with the original bundled icons:
