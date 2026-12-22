@@ -3,18 +3,13 @@
 把 **SP3000 固件（update 1510）里的 AkMusicQ 播放器**搬到更老的 **Astell&Kern SP1000**
 （Android 6.0.1 / API 23 / build 1730、1740）上的个人研究项目。
 
-当前状态：**APK v2.25（2026-12-22）**。已能在 SP1000 上启动、浏览媒体库、播放、
-暂停、进入 Now Playing，并在重启后再次启动；新增了 SP1000 dock AMP 的侧边栏入口和
-电源开关。**v2.16 起不需要再修改 MediaProvider 数据库**：app 的查询把
-`gain_track` / `gain_album` / `sort_type` 作为 `0 AS ...` 常量别名处理，原厂 1730/1740
-的数据库结构可以直接用，媒体重扫也不会再导致曲库空白。**v2.17 加上了 SP3000 的
-底部三导航键（Services / Home / Back）**，v2.18 把它改成跨 Activity 的系统悬浮层，
-在 Services、Settings 等页面也保留；v2.19 按 SP3000 参考图把图标从 1.5× 放大改回
-原始 36×36 / 36×40 / 23×38（720×1280 下）；**v2.24 固定使用全局 overscan 52
-并关闭 AppCompat 的重复 inset**，AkMusicQ、Services、Settings 都不遮内容、没有空位，
-切换界面时导航键也不上下跳；v2.25 删掉残留的 lifecycle 回调后，回 AkMusicQ 不再
-阻塞等待 `wm overscan`。图标仍是原 APK 同款，见
-[docs/NAVIGATION-BAR-1740.md](docs/NAVIGATION-BAR-1740.md)。
+当前状态：**v3.0（2026-12-23，SP1000 build 1740 已实机验证稳定）**。
+- **零全局侵入导航栏**：彻底移除 v2.25 的全局 `wm overscan`、系统悬浮窗和输入注入，将 SP3000 底部三键（Services / Home / Back）收回到 `MainActivity` 应用内（52dp，像素级对齐）；同时随生命周期自动管理 SP1000 原厂悬浮返回键——在播放器内自动隐藏，切到 Services / Settings / 外部应用自动恢复。
+- **主页画廊与 Home/Back 逻辑优化**：从其他界面按 Back 或 Home 返回主页画廊时停在上次浏览的专辑；在主页画廊按 Home 键时，有当前曲目（播放中或暂停中）滚回当前曲目专辑，无曲目时保持不变（不再随机跳转）。
+- **歌单偏好隔离**：将 3 项播放队列/弹窗偏好写入隔离至应用私有存储，不污染系统设置；播放核心 0 改动，最大限度保留 SP1000 原厂音频链路与音质。
+- **v2.16+ 免数据库迁移**：原厂 1730/1740 `external.db` 直接可用，媒体重扫不破坏曲库；保留侧边栏 SP1000 dock AMP 入口与电源开关。
+
+历史细节见 [HANDOFF.md](HANDOFF.md)、[docs/V3-PREVIEW.md](docs/V3-PREVIEW.md) 与 [docs/NAVIGATION-BAR-1740.md](docs/NAVIGATION-BAR-1740.md)。
 
 > 本项目是非官方研究记录，与 Astell&Kern 无关。仓库**不含** AkMusicQ APK、固件镜像、
 > 签名私钥或任何受版权保护的原始文件。只包含文档、针对原始 APK 的补丁与参考脚本。
@@ -25,8 +20,9 @@
 | 原 APK SHA-256 | `23ef7d39ea986982795afa20c8b866a2410c1ebcfeda3e2a72889ec5eda7a92d` |
 | 目标 | SP1000，Android 6.0.1，MMB29T，build 1730 / 1740，API 23 |
 | 包名 | `com.iriver.ak.music`（sharedUserId `android.uid.system`，platform 签名） |
-| 最终版本 | v2.25 APK：versionCode 2 / versionName 1.0；minSdkVersion 23（v2.15 及以前的数据库迁移不再需要） |
-| 最终 APK SHA-256 | `11415d4b1ed42443f5e8f8405163dd73e4b1d55f1ccea538279902501ca1ded5` |
+| 当前版本 | **v3.0**（基于 v2.25 底包，仅修改 `classes6.dex` 与 `classes7.dex`，播放核心 0 改动） |
+| v3.0 签名 APK SHA-256 | `3395e79461b37149c3e3c59567dcc8bf5ebb44b0d35ca50c7560b46822cef238` |
+| v3.0 未签名 APK SHA-256 | `a9033131301e46fd82ada60795a358e4dbb3d7893f0be6f0f63024d909e2bb79` |
 
 > 最终 APK 不放进仓库（版权与仓库体积考虑）。哈希用于校验你自己构建出的 APK 是否一致；
 > 构建方法见 [docs/BUILD.md](docs/BUILD.md)。
