@@ -133,6 +133,7 @@ SDK android-35 和 build-tools 35.0.0。构建脚本锁定底包 SHA256，并检
   - 未签名：`F:\SP1000\releases\v3.0\AkMusicQ-v3.0-p7-unsigned.apk`（SHA-256：`a9033131301e46fd82ada60795a358e4dbb3d7893f0be6f0f63024d909e2bb79`）
   - 已签名：`F:\SP1000\releases\v3.0\AkMusicQ-v3.0-p7-signed.apk`（SHA-256：`3395e79461b37149c3e3c59567dcc8bf5ebb44b0d35ca50c7560b46822cef238`）
 - **实机开机验证通过（SP1000 1740）**：`MainActivity` 正常启动，`virtual_back_enabled=0`，`AndroidRuntime:E` 零崩溃。待用户实测暂停/播放态主页 Home 键跳转、歌单偏好隔离及 PCM/DSD 音质对照。
+- **文档补充**：在 `docs/INSTALL.md` 新增 SP1000 原厂固件自带 `/system/xbin/ard` 切换 UID（`1000,1000` / `10007,10007`）及大 APK 2MB 分块推送说明。
 - **待真机验证（需用户明确批准后再签名部署）**：
   1. 导航栏：首次启动、重建、抽屉返回、全屏播放页、搜索页软键盘弹出、进入 Services/Settings 隐藏与返回恢复、以及与原厂悬浮返回键的位置关系。
   2. P2 歌单偏好：三项设置初始继承、切换持久化、系统设置零写入、实际入队行为。

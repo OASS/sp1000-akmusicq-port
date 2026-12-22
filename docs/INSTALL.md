@@ -29,6 +29,35 @@ value back to 1. The setting persists across reboot (see
 
 ## 0. Back up first
 
+### Getting temporary system / app UID on SP1000 (`ard`)
+
+Stock SP1000 firmware (build 1730 / 1740) ships with a setuid-root helper binary
+at `/system/xbin/ard`:
+
+```text
+-rwsr-x--- root shell /system/xbin/ard
+```
+
+Because `adb shell` runs as `uid=2000(shell)`, it can invoke `ard` directly to
+switch UID/GID without modifying `/system` or using a generic root exploit:
+
+```sh
+adb shell 'ard 1000,1000 id'     # uid=1000(system) — for /data/app and /data/system/packages.xml
+adb shell 'ard 10007,10007 id'   # uid=10007(u0_a7) — for MediaProvider external.db (v2.15 and earlier only)
+```
+
+Typical usage:
+- Push files with normal `adb push` into `/data/local/tmp/` first (note: with
+  newer host `adb` / platform-tools 35, pushing a ~27 MB APK in one shot can
+  trigger `EOF` on SP1000's Android 6 `adbd`; splitting into 2 MB chunks,
+  concatenating on-device, and verifying `md5sum` avoids disconnects).
+- Use `ard 1000,1000 ...` to read/write `/data/system/packages.xml` and copy
+  `base.apk` into `/data/app/com.iriver.ak.music-1/`.
+- Plain `adb shell id` remains `uid=2000(shell)`; this only uses the device's
+  existing stock `ard` utility and leaves `/system` untouched.
+
+### Files to back up
+
 At minimum back up (as the system UID or root):
 
 ```text
