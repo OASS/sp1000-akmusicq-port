@@ -25,6 +25,10 @@
 - Reinstall succeeded: data-app loaded as versionCode 2 / UPDATED_SYSTEM_APP; Now
   Playing played from 0:02 to 0:40 with AudioFocus, screenshot
   `docs/images/09-1740-reinstall-nowplaying.png`.
+- Audio-stream A/B: captured the REMOTE_SUBMIX output of stock 1740 and the port
+  playing the same `Heart To Heart` (16-bit/44.1kHz FLAC); both aligned captures
+  matched the decoded source FLAC bit-for-bit on both stereo channels
+  (max abs diff 0). Details: `docs/AUDIO-STREAM-TEST-1740.md`.
 
 ## v2.14 — 2026-12-22
 

@@ -61,6 +61,10 @@
   `packages.xml` / `external.db` 重新迁移安装成功（原厂 AkMusic APK 与 1730 相同，
   DB schema 相同），Now Playing 播放进度 `0:02 → 0:40`、AudioFocus 正常
   （截图 `docs/images/09-1740-reinstall-nowplaying.png`）。
+- **音频流对照**：用 REMOTE_SUBMIX 抓取原厂 1740 与移植版播放同一首
+  `Heart To Heart` FLAC 时的 PCM；两条流均与源 FLAC 解码 PCM 逐位相同
+  （左右声道全部帧，max abs diff=0）。见
+  [docs/AUDIO-STREAM-TEST-1740.md](docs/AUDIO-STREAM-TEST-1740.md)。
 
 **限制：**SP1000 没有的 SP3000 专有功能已被关闭；并非所有界面和功能都逐项验证过。
 不要把它当作“完整可用的官方 SP3000 播放器固件”。详见 [docs/VERIFICATION.md](docs/VERIFICATION.md)

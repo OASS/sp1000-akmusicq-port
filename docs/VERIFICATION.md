@@ -123,3 +123,16 @@ android.database.sqlite.SQLiteException: no such column: gain_track (code 1)
 ```
 
 所有原始 logcat 只保存在制作人的本机（未提交到仓库）。
+
+## 音频流对比（build 1740）
+
+2026-12-22 用 REMOTE_SUBMIX 抓取了原厂播放器和移植版播放
+`Heart To Heart`（16bit / 44.1kHz / FLAC）时的 PCM 输出。两条流与同一份
+FLAC 解码出的 PCM 对比均为 **逐位相同（左右声道全部帧，max abs diff = 0）**：
+
+- 原厂 1740：偏移 0.348594 s，比较 7.532494 s；
+- 移植版 v2.14：偏移 30.505964 s，比较 9.769524 s。
+
+测试步骤、对照方法和限制见 [AUDIO-STREAM-TEST-1740.md](AUDIO-STREAM-TEST-1740.md)。
+这次只覆盖一首 16-bit/44.1kHz FLAC 的两个片段，不包含 DSD、24-bit、
+其他采样率、EQ/DAR/ReplayGain 或模拟输出。
