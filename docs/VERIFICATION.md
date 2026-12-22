@@ -178,3 +178,14 @@ v2.18 的 `FIT_CENTER` 把它放大了约 1.5 倍（实测 54×60、54×60、35�
 `ScaleType.CENTER` 后实测为 36×36、36×40、23×38。底栏仍 52dp，触控区仍是三个 240px
 宽的等分，全局悬浮、Services/Home/Back 动作不变。截图
 `images/15-v219-icon-proportions.png`。
+
+
+## v2.22 全局底部 inset（build 1740）
+
+v2.19 的全局三键把 Services / Settings 最下面 52dp 盖住。v2.22 在 app 启动时执行
+`wm overscan 0,0,0,52`，实测 Settings 的 `android:id/content` 底边 =1176，正好在
+底栏上沿；Services 页面也不盖。悬浮窗在 52 的 overscan 下设置 `lp.y=-52`，其
+mFrame 为 [0,1176][720,1280]。Home/Back 在改动后仍可用。AkMusicQ 自己的 AppCompat
+content 会再吃一层 inset（底边1124），所以主界面多约52px 空白，但不遮挡。
+截图 `images/16-v222-no-overlap-home.png`、`images/17-v222-no-overlap-settings.png`、
+`images/18-v222-no-overlap-services.png`。

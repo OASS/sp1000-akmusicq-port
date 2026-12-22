@@ -49,11 +49,18 @@ public final class AkNavBar {
             return;
         }
         int height = Math.round(NAV_HEIGHT_DP * activity.getResources().getDisplayMetrics().density);
-        ViewGroup.LayoutParams rootParams = root.getLayoutParams();
-        if (rootParams instanceof ViewGroup.MarginLayoutParams) {
-            ViewGroup.MarginLayoutParams margins = (ViewGroup.MarginLayoutParams) rootParams;
-            margins.bottomMargin = height;
-            root.setLayoutParams(margins);
+        // On SP1000 Android 6 the overscan value is applied in nested window insets
+        // (Settings gets 2x, AkMusicQ's AppCompat content gets 3x). 52 gives Settings
+        // exactly 104px of bottom inset, so its content ends at 1176 above the bar.
+        int overscan = height / 2;
+        try {
+            // Reserve a screen-wide bottom inset with WindowManager's overscan so other
+            // apps (Services, Settings, ...) also lay out above the nav bar.
+            String insets = "0,0,0," + overscan;
+            Runtime.getRuntime().exec(new String[]{"/system/bin/wm", "overscan", insets});
+            Log.i(TAG, "wm overscan " + insets);
+        } catch (Throwable t) {
+            Log.e(TAG, "wm overscan failed", t);
         }
 
         final LinearLayout bar = new LinearLayout(activity);
@@ -95,9 +102,13 @@ public final class AkNavBar {
                 WindowManager.LayoutParams.TYPE_SYSTEM_ALERT,
                 WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
                         | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN
-                        | WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL,
+                        | WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL
+                        | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
                 PixelFormat.TRANSLUCENT);
         lp.gravity = Gravity.BOTTOM | Gravity.LEFT;
+        // At overscan 52 the bar's un-offset bottom is 1280-52=1228. Gravity.BOTTOM
+        // with y=-52 pushes it down to [1176,1280], filling the reserved band.
+        lp.y = -overscan;
         lp.setTitle("AkMusicQNavBar");
         WindowManager wm = (WindowManager) activity.getSystemService(Context.WINDOW_SERVICE);
         try {

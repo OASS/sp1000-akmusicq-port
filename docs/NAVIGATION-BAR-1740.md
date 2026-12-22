@@ -1,4 +1,4 @@
-# SP3000 three-key navigation bar on SP1000 (v2.19, build 1740)
+# SP3000 three-key navigation bar on SP1000 (v2.22, build 1740)
 
 The SP3000 has a bottom, on-screen three-key navigation bar. SP1000 has only
 A&K's floating round Back overlay, not this bar. v2.17 added the SP3000 bar;
@@ -105,3 +105,28 @@ height: measured 54×60 / 54×60 / 35×58, about 1.5× too large. v2.19 sets
 size while the touch regions remain the full thirds (0..240, 240..480, 480..720).
 Measured on `docs/images/15-v219-icon-proportions.png`: 36×36, 36×40, 23×38.
 Bar height (52dp), centers and global behavior are unchanged from v2.18.
+
+## v2.22 global bottom inset (content no longer covered)
+
+v2.18-v2.19's `TYPE_SYSTEM_ALERT` bar was global, but other apps did not reserve
+space for it, so the bottom 52dp of Settings/Services were underneath the bar.
+From the app (system UID) v2.22 runs:
+
+```sh
+wm overscan 0,0,0,52
+```
+
+Android 6 then applies nested window insets; on Settings/OpenService this gives
+104px of bottom inset (`android:id/content` bottom becomes 1176) so content ends
+exactly at the bar's top. Overscan 104 gave 3x on AkMusicQ (content 968), so 52
+(= bar px / 2) is the calibrated value. The overlay's WindowManager layout gets
+`y = -52` (at overscan 52), giving its frame `[0,1176][720,1280]` instead of
+`[0,1245][720,1349]`.
+
+Verified on 1740: Settings content bottom 1176 and Services page sit above the
+bar; Settings/Services screenshot no longer cuts the lowest row. Home/Back still
+work after the inset. AkMusicQ's own AppCompat content gets a third inset layer:
+its content ends at 1124, i.e. ~52px extra gap above the bar (not covered).
+`wm overscan reset` removes the inset. The setting is re-applied at app startup
+after reboot; if the app is force-stopped the overscan remains until reset/reboot
+while the overlay window disappears.

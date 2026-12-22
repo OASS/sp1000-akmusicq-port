@@ -3,14 +3,15 @@
 把 **SP3000 固件（update 1510）里的 AkMusicQ 播放器**搬到更老的 **Astell&Kern SP1000**
 （Android 6.0.1 / API 23 / build 1730、1740）上的个人研究项目。
 
-当前状态：**APK v2.19（2026-12-22）**。已能在 SP1000 上启动、浏览媒体库、播放、
+当前状态：**APK v2.22（2026-12-22）**。已能在 SP1000 上启动、浏览媒体库、播放、
 暂停、进入 Now Playing，并在重启后再次启动；新增了 SP1000 dock AMP 的侧边栏入口和
 电源开关。**v2.16 起不需要再修改 MediaProvider 数据库**：app 的查询把
 `gain_track` / `gain_album` / `sort_type` 作为 `0 AS ...` 常量别名处理，原厂 1730/1740
 的数据库结构可以直接用，媒体重扫也不会再导致曲库空白。**v2.17 加上了 SP3000 的
 底部三导航键（Services / Home / Back）**，v2.18 把它改成跨 Activity 的系统悬浮层，
 在 Services、Settings 等页面也保留；v2.19 按 SP3000 参考图把图标从 1.5× 放大改回
-原始 36×36 / 36×40 / 23×38（720×1280 下），使用原 APK 自带的同款图标，见
+原始 36×36 / 36×40 / 23×38（720×1280 下）；**v2.22 用全局 overscan 给其他 app
+留出底部 104px，不再遮住 Services / Settings 的最下方内容**。图标仍是原 APK 同款，见
 [docs/NAVIGATION-BAR-1740.md](docs/NAVIGATION-BAR-1740.md)。
 
 > 本项目是非官方研究记录，与 Astell&Kern 无关。仓库**不含** AkMusicQ APK、固件镜像、
@@ -22,8 +23,8 @@
 | 原 APK SHA-256 | `23ef7d39ea986982795afa20c8b866a2410c1ebcfeda3e2a72889ec5eda7a92d` |
 | 目标 | SP1000，Android 6.0.1，MMB29T，build 1730 / 1740，API 23 |
 | 包名 | `com.iriver.ak.music`（sharedUserId `android.uid.system`，platform 签名） |
-| 最终版本 | v2.19 APK：versionCode 2 / versionName 1.0；minSdkVersion 23（v2.15 及以前的数据库迁移不再需要） |
-| 最终 APK SHA-256 | `a97c3e29e80fffc12632926c2c83ad7eaee1355e14f30417d5478629af45890e` |
+| 最终版本 | v2.22 APK：versionCode 2 / versionName 1.0；minSdkVersion 23（v2.15 及以前的数据库迁移不再需要） |
+| 最终 APK SHA-256 | `aa9a674b4e414a8fb8850fd5076a6a2a599e31cf65a45952491ae574877a2a30` |
 
 > 最终 APK 不放进仓库（版权与仓库体积考虑）。哈希用于校验你自己构建出的 APK 是否一致；
 > 构建方法见 [docs/BUILD.md](docs/BUILD.md)。

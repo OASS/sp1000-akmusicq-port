@@ -1,5 +1,20 @@
 # Changelog
 
+## v2.22 — 2026-12-22 (global bottom inset)
+
+- v2.18-v2.19's overlay bar covered the bottom 52dp of other apps (Services / Settings).
+  v2.22 sets a global `wm overscan 0,0,0,52` from AkMusicQ at startup. On SP1000
+  Android 6 this gives Settings/OpenService a 104px bottom inset (its content ends at
+  1176), exactly above the bar.
+- The same overscan is applied again by the app after reboot; `AkMusicQ` itself ends up
+  with an extra ~52px gap above the bar because its AppCompat content consumes another
+  inset layer. No app's bottom content is covered anymore.
+- The system-alert nav window gets `lp.y = -52` at overscan 52 so its frame is exactly
+  [0,1176][720,1280] (verified via `dumpsys window windows`).
+- Verified on 1740: Settings screenshot/content bounds end at 1176, Services too;
+  Home and Back still work from Settings/Services after the inset change.
+- To undo the inset: `adb shell wm overscan reset`.
+
 ## v2.19 — 2026-12-22 (nav icon proportions)
 
 - The reference SP3000 screenshot has icon content of 36×36 (Services), 36×40 (Home)

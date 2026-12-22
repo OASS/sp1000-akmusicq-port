@@ -400,3 +400,26 @@ Services 36×36、Home 36×40、Back 23×38；v2.18 实测是 54×60、54×60、
 装好重启，截图 `v219-home.png` 实测图标为 36×36/36×40/23×38。
 （这次全量 adb push 又掉线，改成 3MB 分片推送到 /data/local/tmp 后 cat 合并、md5
 校验成功，以后推大文件可用分片。）
+
+## 18. v2.22：用 overscan 为全局三键留出底部空间
+
+用户反馈“三大金刚会把最底下内容遮住”。v2.18/19 的悬浮窗是系统级，但其他 app
+没有为它让位，Settings/Services 的最后一行会被盖住。
+
+- 实验：`wm overscan 0,0,0,35` 时 Settings 的 `android:id/content` 底边从1280变1210，
+  AkMusicQ 的 `drawer_layout` 底边1175（AppCompat 多一层 inset）；
+  `navigationBarBackground` 为 [1245,1280]。说明 Android 6 的 overscan 会通过嵌套
+  window insets 生效，不同 app 层数不同：Settings 是2层，AkMusicQ 是3层。
+- 最终用 **overscan 52**：Settings 的 content 底边=1176（1280-2×52），正好在底栏
+  上沿；AkMusicQ 底边=1124（1280-3×52），多出约52px空白，但不遮挡。
+- 窗口位置要配合：overscan 52 时 `Gravity.BOTTOM` 的原始底部是1228；`lp.y=-52`
+  把它下移到 [1176,1280]（mFrame）。v2.20/v2.21 试过 y=+104/-104 等错误偏移，
+  曾出现窗口在 [0,968][720,1072] 或越界到1349，都已修正。v2.22 最终窗口为
+  [0,1176][720,1280]，高度104。
+- v2.22 在 MainActivity onCreate 里用
+  `Runtime.getRuntime().exec(new String[]{"/system/bin/wm","overscan","0,0,0,52"})`，
+  以 UID1000 实测成功。重启后 app 再设置；`adb shell wm overscan reset` 可清掉。
+- 1740 实测：Settings 内容的 UI dump 底边=1176，Services 页底部也不被遮；After
+  Home/Back from Settings 仍回到 AkMusicQ。截图 16/17/18。
+- 传输：全量 adb push 多次掉 USB，改用3MB分片 push 到 /data/local/tmp/*.part + cat
+  合并 + md5 核对成功。
