@@ -27,16 +27,6 @@
 > 最终 APK 不放进仓库（版权与仓库体积考虑）。哈希用于校验你自己构建出的 APK 是否一致；
 > 构建方法见 [docs/BUILD.md](docs/BUILD.md)。
 
-## 结果一览
-
-| 界面 | 截图 |
-|---|---|
-| 首页画廊 | ![Home Gallery](docs/images/01-home-gallery.png) |
-| Now Playing（播放在走） | ![Now Playing](docs/images/02-now-playing.png) |
-| 修复后的侧边菜单 | ![Side menu](docs/images/03-side-menu-fixed.png) |
-| v2.11：AMP 行与开关 | ![AMP sidebar](docs/images/05-amp-sidebar-v2.11.png) |
-| v2.12：三个带开关的行置顶 | ![Sidebar v2.12](docs/images/07-amp-sidebar-v2.12.png) |
-| v2.15：Playlist2 重新显示歌曲 | ![Playlist fixed](docs/images/08-playlist-fixed-v2.15.png) |
 
 已实际验证：
 
