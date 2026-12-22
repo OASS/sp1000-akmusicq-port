@@ -6,6 +6,7 @@ from queue_prefs import (
     patch_home_gallery,
     patch_home_gallery_top,
     patch_main_back_order,
+    patch_tag_editor,
     rewrite,
 )
 
@@ -16,6 +17,7 @@ expected = {
     "com/iriver/ak/music/homegallery/HomeGalleryTopFragment.smali": "home_gallery_top",
     "com/iriver/ak/music/MainActivity.smali": "main_back",
     "com/iriver/ak/music/observer/DialogDisplayTracker.smali": "dialog_tracker",
+    "com/iriver/ak/music/model/ConstVariables.smali": "tag_editor",
 }
 
 
@@ -42,6 +44,8 @@ def verify(old, new):
             predicted = patch_main_back_order(src_text)
         elif spec == "dialog_tracker":
             predicted = patch_dialog_tracker(src_text)
+        elif spec == "tag_editor":
+            predicted = patch_tag_editor(src_text)
         else:
             predicted = rewrite(src_text, spec)
         def instructions(text):

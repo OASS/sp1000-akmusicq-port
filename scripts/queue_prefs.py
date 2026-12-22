@@ -162,6 +162,22 @@ def patch_dialog_tracker(text):
     return text.replace(old, new, 1)
 
 
+def patch_tag_editor(text):
+    old = (
+        "    .line 31\n"
+        "    const/4 v0, 0x0\n\n\n\n"
+        "    sput-boolean v0, Lcom/iriver/ak/music/model/ConstVariables;->MODE_SINGLE_EDIT_MENU_ENABLE:Z\n"
+    )
+    new = (
+        "    .line 31\n"
+        "    const/4 v0, 0x1\n\n\n\n"
+        "    sput-boolean v0, Lcom/iriver/ak/music/model/ConstVariables;->MODE_SINGLE_EDIT_MENU_ENABLE:Z\n"
+    )
+    if text.count(old) != 1:
+        raise ValueError("Expected single MODE_SINGLE_EDIT_MENU_ENABLE init in ConstVariables.smali")
+    return text.replace(old, new, 1)
+
+
 def assemble(work, source, tool, original):
     jdk = Path(os.environ["JAVA_HOME"]) / "bin"
     helper = work / "builder"
@@ -189,6 +205,8 @@ def assemble(work, source, tool, original):
     main_act.write_text(patch_main_back_order(main_act.read_text(encoding="utf8")), encoding="utf8", newline="\n")
     dlg = tree / "com/iriver/ak/music/observer/DialogDisplayTracker.smali"
     dlg.write_text(patch_dialog_tracker(dlg.read_text(encoding="utf8")), encoding="utf8", newline="\n")
+    consts = tree / "com/iriver/ak/music/model/ConstVariables.smali"
+    consts.write_text(patch_tag_editor(consts.read_text(encoding="utf8")), encoding="utf8", newline="\n")
     result = bytearray(build(tree, "queue.dex"))
     result[:8] = original[:8]
     result[12:32] = hashlib.sha1(result[32:]).digest()
