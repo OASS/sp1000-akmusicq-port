@@ -267,3 +267,38 @@ FROM audio_playlists_map_info WHERE (playlist_id = 6895) ORDER BY play_order
   - 界面：Playlists → Playlist2 显示歌曲（After All 等，17 首），logcat 无 SQLiteException；
     截图 `docs/images/08-playlist-fixed-v2.15.png`。
 - 版本说明：本次只改 MediaProvider 数据库，APK 代码/哈希与 v2.14 相同，不重新打包 APK。
+
+## 12. build 1740（1.74）复验：OTA、恢复出厂、重新安装
+
+用户随后实际做了 1.73→1.74 的系统更新（没有先回滚）。更新后通过 ADB 读取：
+`ro.build.version.incremental=1740`，`ro.build.fingerprint=...:1740:user/dev-keys`；
+`pm path com.iriver.ak.music` 仍是 `/data/app/com.iriver.ak.music-1/base.apk`。
+说明这次 OTA 保留了 `/data` 的 data-app override 和 updated-system-app 状态，
+所以播放界面没有变回原厂——之前“可能被更新清掉”只是风险判断，不是必然。
+（之后 ADB 断开，其他数据库状态未能立即确认。）
+
+随后用户恢复出厂设置：`pm path` 回到 `/system/priv-app/AkMusic/AkMusic.apk`，系统界面
+复原；重新开启 ADB 后，开始以 1740 为新基线重新安装：
+
+- 重新拉取 1740 的 `packages.xml`（255839 B）到
+  `.tmp/sp3000/v1740-stock-backup/`；active package 仍是 system 路径、version=1、
+  sharedUserId=1000，无 updated-package 条目。原来的 `register_updated_system_app.py`
+  能直接接受这份新文件。
+- 原厂 1740 的 AkMusic APK（6829279 B，SHA-256
+  `ec0cd85f82f37fc9abd7fcaae873de36b37cbf8a7e1b937837d44b49398b8c4f`）与 1730 原厂
+  APK 哈希完全相同。
+- 新拉取的 `external.db`：`user_version=811`，56 个 schema object 的名称和 SQL 与
+  1730 原厂备份全部一致；`files` 65 列，没有 gain 三列。因此原迁移脚本可以原样复用；
+  `media_db_migrate.py` 成功生成 2760704 B 的迁移库（audio sample rows:2，integrity ok）。
+  （恢复出厂后 playlists 是空的，所以没有 1730 那时的 Playlist1/2 可用来做列表行验证。）
+- 将 v2.14 APK（27355455 B）写到 `/data/app/com.iriver.ak.music-1/base.apk`，按
+  原步骤写回修改后的 1740 `packages.xml` 与迁移后的 `external.db`、删除旧 WAL/SHM、
+  重启。重启后 `pm path` 为 data-app；`dumpsys package`：
+  `versionCode=2 targetSdk=29`，`flags=[ ... UPDATED_SYSTEM_APP ...]`。
+- 实机：启动进入 AkMusicQ（专辑画廊可见），迷你播放器播放 `Heart To Heart`，
+  Now Playing 显示 `16bit / 44.1kHz / FLAC`，进度 0:02→0:40，AudioFocus 正常。
+  播放时日志 `audio_hw_primary: pcm_open(card=0, device=0, OUTPUT_LOW_LATENCY,
+  PCM_FORMAT_S16_LE, 44100, 2ch)`。之后拉回 external.db：user_version 811，
+  gain 三列存在，audio_playlists_map_info 末尾包含 title_key/artist_key/album_key/
+  gain_track/gain_album/sort_type，integrity=ok，files 2850 行。
+- 截图：`docs/images/09-1740-reinstall-nowplaying.png`。

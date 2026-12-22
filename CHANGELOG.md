@@ -15,6 +15,17 @@
   ran `updateDatabase` from version 0 and reverted the views), and verified Playlist2
   shows 17 songs and Playlist1 8 songs. APK hash is unchanged from v2.14.
 
+### build 1740 (1.74) revalidation — 2026-12-22 (no code change)
+
+- 1.73→1.74 OTA with the port installed kept `/data`: `pm path` still returned the
+  data-app. A factory reset cleared it and restored stock AkMusic.
+- After factory reset, fresh 1740 `packages.xml` and `external.db` were read back:
+  the stock AkMusic APK and the MediaProvider schema matched 1730, so the existing
+  scripts were rerun against the fresh 1740 files (not old snapshots).
+- Reinstall succeeded: data-app loaded as versionCode 2 / UPDATED_SYSTEM_APP; Now
+  Playing played from 0:02 to 0:40 with AudioFocus, screenshot
+  `docs/images/09-1740-reinstall-nowplaying.png`.
+
 ## v2.14 — 2026-12-22
 
 - **修复曲库页面按 BACK 无反应。** 点击右上角列表按钮进入的 Songs / Album / Artist /

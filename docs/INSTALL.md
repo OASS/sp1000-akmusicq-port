@@ -1,4 +1,4 @@
-# Installing on SP1000 (build 1730)
+# Installing on SP1000 (build 1730 / 1740)
 
 > **High risk / research procedure.** This changes `/data/system/packages.xml` and
 > the system MediaProvider database. A malformed `packages.xml` can prevent boot.
@@ -6,7 +6,7 @@
 > The repository does not provide a root exploit. You need a way to read/write files
 > as system/root on your own device. Do not try this on a device you cannot recover.
 
-Target: SP1000, Android 6.0.1, build 1730 (`MMB29T`), `com.iriver.ak.music`.
+Target: SP1000, Android 6.0.1, build 1730 or 1740 (`MMB29T`), `com.iriver.ak.music`.
 
 ## 0. Back up first
 
@@ -142,3 +142,21 @@ See [RECOVERY.md](RECOVERY.md). The basic undo is: restore the original
 `/data/app/com.iriver.ak.music-1`, and reboot. The original system APK was never
 modified, so it is available to the system as soon as the data-app override is
 removed.
+
+## build 1740 (1.74) reinstall record — 2026-12-22
+
+- While the 1730 port was installed, the official 1.73→1.74 OTA kept `/data`: after
+  reboot the build was 1740 and `pm path` still returned
+  `/data/app/com.iriver.ak.music-1/base.apk`.
+- A factory reset did clear the `/data` state (package override, MediaProvider
+  migration, app data) and restored the stock AkMusic UI.
+- After factory reset on 1740: the stock `/system/priv-app/AkMusic/AkMusic.apk`
+  SHA-256 is identical to the 1730 stock APK, and the fresh `external.db` has the same
+  56 schema objects and `user_version=811` as 1730.
+- The normal steps 1–3 were then rerun from the **fresh 1740 files** (not from the
+  1730 backup): the scripts accepted the fresh `packages.xml` and `external.db`,
+  the port booted with `versionCode 2 / UPDATED_SYSTEM_APP`, and Now Playing advanced
+  from 0:02 to 0:40. Screenshot: `docs/images/09-1740-reinstall-nowplaying.png`.
+- Always pull the current build's files for the edit; a factory reset will have erased
+  the previous state. Do not apply a 1730 `packages.xml` or `external.db` snapshot
+  blindly to 1740.

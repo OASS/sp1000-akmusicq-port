@@ -1,6 +1,7 @@
 # 验证记录
 
-测试设备：SP1000，Android 6.0.1，build 1730 / MMB29T，API 23。
+测试设备：SP1000，Android 6.0.1，MMB29T，API 23。最初在 build 1730 上验证；
+2026-12-22 又在恢复出厂后的 build 1740（1.74）上按新基线重新安装并复验。
 测试对象：SP3000 AkMusicQ 移植版 v2.14 APK + v2.15 MediaProvider 视图修复。
 
 > “能播放”的证据来自界面状态、AudioFocus 与进度时间变化；未进行听感或音频测量。
@@ -29,6 +30,7 @@
 | 返回键：Now Playing | 点底部迷你播放器展开 Now Playing → BACK → 收起并回原页面 |
 | 返回键：曲库（v2.14） | 右上角列表按钮进入 Songs 曲库 / 或切到 Album 等 tab 的顶层 → BACK → 回到封面画廊 |
 | 播放列表（v2.15） | Playlists tab 显示 Playlist2 17 首、Playlist1 8 首；打开 Playlist2 可看到实际歌曲列表，logcat 无 `no such column: gain_track`（截图 08） |
+| build 1740 重新安装（从 1740 原厂文件重新取基线） | `pm path` → `/data/app/com.iriver.ak.music-1/base.apk`；Now Playing 显示 `Heart To Heart / 16bit / 44.1kHz / FLAC`；播放进度从 `0:02` 走到 `0:40`，AudioFocus 正常（截图 09） |
 
 截图：
 
@@ -42,6 +44,7 @@
 - `images/06-amp-settings-v2.10.png` — 点击 AMP 后的 SP1000 AMP 设置页
 - `images/07-amp-sidebar-v2.12.png` — v2.12：三个带开关的行置顶后的侧边栏
 - `images/08-playlist-fixed-v2.15.png` — v2.15：修复后 Playlist2 显示 17 首歌曲
+- `images/09-1740-reinstall-nowplaying.png` — build 1740 恢复出厂后重新安装：Now Playing 0:40 / 4:06
 
 典型的 AudioFocus 行（最终重启后播放时）：
 
@@ -55,14 +58,17 @@ Audio Focus stack entries (last is top of stack):
 
 ## 未验证 / 已知失败
 
-- **不要**安装系统固件更新（开机曾弹出 1.73→1.74 的 “Firmware update information”，
-  已按 CANCEL）。升级很可能覆盖 system/数据库或去掉 updated-system-app 状态。
+- 2026-12-22 的实际记录：在装有移植版的情况下做 1.73→1.74 OTA，重启后
+  `ro.build.version.incremental=1740`，`pm path` 仍是 data-app（`/data` 的
+  updated-system-app 状态没有丢）。之后恢复出厂清掉了 `/data` 状态，才换回原厂
+  AkMusic。恢复出厂后的 1740 也重新安装成功（使用新拉取的 1740 `packages.xml` 和
+  `external.db`；原厂 AkMusic APK 与 1730 相同，DB schema 的 56 个对象与 1730 相同）。
 - SP3000 专有的 DeviceEnvironment 功能都已设为 false，未验证其功能：
   Firebase、LevelMeter、XmosWithUsb、AkReplyGain、AudioDAR、HwDAR、AkTagEditor、
   AkBTSink、HighDrivingMode。
 - 未逐项验证：EQ、DAC Filter、搜索、Cue Sheet、文件夹浏览、播放列表、
   AK Connect / DLNA、Roon Ready、蓝牙、定时器、音频硬件格式、歌词、MQA 等。
-- 仅一台 SP1000 build 1730 上验证；其他 build（1.52 等）未测试。
+- 仅在一台 SP1000 的 build 1730 和 1740 上验证；其他 build（1.52 等）未测试。
 - v2.11 的 AMP 开关逻辑与 SP1000 设置页相同（`getExternalDockState` /
   `setExternalDockPower`），但测试时没有实体 AMP/底座，所以只验证了“未连接时
   state=0 → 开关禁用”和 AMP 设置页能打开，没有验证接上 AMP 后的通电行为和音质。

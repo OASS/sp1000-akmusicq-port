@@ -1,7 +1,7 @@
 # SP3000 → SP1000: AkMusicQ Android 6 compatibility port
 
 把 **SP3000 固件（update 1510）里的 AkMusicQ 播放器**搬到更老的 **Astell&Kern SP1000**
-（Android 6.0.1 / API 23 / 1730）上的个人研究项目。
+（Android 6.0.1 / API 23 / build 1730、1740）上的个人研究项目。
 
 当前状态：**APK v2.14 + 数据库补丁 v2.15（2026-12-22）**。已能在 SP1000 上启动、浏览媒体库、播放、
 暂停、进入 Now Playing，并在重启后再次启动；新增了 SP1000 dock AMP 的侧边栏入口和
@@ -14,7 +14,7 @@
 |---|---|
 | 来源 | SP3000 update 1510，`/system/priv-app/AkMusicQ/AkMusicQ.apk` |
 | 原 APK SHA-256 | `23ef7d39ea986982795afa20c8b866a2410c1ebcfeda3e2a72889ec5eda7a92d` |
-| 目标 | SP1000，Android 6.0.1，MMB29T，build 1730，API 23 |
+| 目标 | SP1000，Android 6.0.1，MMB29T，build 1730 / 1740，API 23 |
 | 包名 | `com.iriver.ak.music`（sharedUserId `android.uid.system`，platform 签名） |
 | 最终版本 | v2.14 APK：versionCode 2 / versionName 1.0；minSdkVersion 23（v2.15 只改 MediaProvider 视图，APK 未变） |
 | 最终 APK SHA-256 | `8d9bfee59b761599e3ffe0e6cccd994baab2e5bdd4b0c4f7c44bca0469815c66` |
@@ -56,6 +56,11 @@
 - v2.15（数据库）：修复打开用户播放列表为空。原 SP1000 的
   `audio_playlists_map_info` 视图没有 `gain_track`/`gain_album`，播放列表成员查询报
   `no such column: gain_track`；重建该视图后 Playlist2 显示 17 首、Playlist1 8 首。
+- **build 1740（1.74）复验**：从 1730 直接 OTA 到 1740 时 `/data` 状态没有被清，
+  `pm path` 仍是 data-app；恢复出厂后状态才被清除。随后以恢复出厂后的 1740 原厂
+  `packages.xml` / `external.db` 重新迁移安装成功（原厂 AkMusic APK 与 1730 相同，
+  DB schema 相同），Now Playing 播放进度 `0:02 → 0:40`、AudioFocus 正常
+  （截图 `docs/images/09-1740-reinstall-nowplaying.png`）。
 
 **限制：**SP1000 没有的 SP3000 专有功能已被关闭；并非所有界面和功能都逐项验证过。
 不要把它当作“完整可用的官方 SP3000 播放器固件”。详见 [docs/VERIFICATION.md](docs/VERIFICATION.md)
@@ -140,10 +145,10 @@ SP3000 的 AkMusicQ 编译为 Android 10（minSdk 29），并且有三个额外�
   但当前没有实体 AMP 可接，未验证实际开关/增益效果。
 - **未完整测试**：EQ、DAC Filter、搜索、文件夹、播放列表、AK Connect/DLNA、Roon、蓝牙、
   DAR、ReplayGain、标签编辑、服务等。
-- 安装方式会修改系统的 PackageManager 状态和 MediaProvider 数据库。升级系统、
-  恢复出厂或接受固件更新会破坏这些改动。开机时若出现 “Firmware update information”，
-  **请按 CANCEL，不要按 UPDATE**。
-- 只在 SP1000 build 1730（Android 6.0.1）上验证过，其他固件版本不保证。
+- 安装方式会修改系统的 PackageManager 状态和 MediaProvider 数据库。恢复出厂一定
+  会清掉这些改动；2026-12-22 的 1.73→1.74 OTA 实测没有清 `/data`，但这不是保证，
+  仍需按新 build 重新确认并备份。
+- 已在 SP1000 build 1730 和 1740（Android 6.0.1）上验证；其他固件版本不保证。
 
 ## 免责声明与许可
 
