@@ -160,3 +160,22 @@ removed.
 - Always pull the current build's files for the edit; a factory reset will have erased
   the previous state. Do not apply a 1730 `packages.xml` or `external.db` snapshot
   blindly to 1740.
+
+## Media rescan can revert the MediaProvider migration
+
+2026-12-22: after the 1740 port had been working, a manual media rescan left
+`/data/data/com.android.providers.media/databases/external.db` with the stock
+schema again: `files` go back to 65 columns (no `gain_track` / `gain_album` /
+`sort_type`) and the four rebuilt views (`audio_meta`, `audio`, `audio_playlists`,
+`audio_playlists_map_info`) are the original SP1000 definitions. Logcat then
+shows `SQLiteException: no such column: gain_track`, so Songs / Playlists / other
+panes that use the `audio` view are empty while Album / Artist / Genre queries
+still show data.
+
+The DB did not lose its media rows (`files` grew from 2850 to 2904 in this
+run), only the extra columns/views were reverted. Reapplying
+`scripts/media_db_migrate.py` to a fresh pull of the *current* (post-rescan)
+`external.db` restored the schema while keeping the newly scanned rows, and
+Songs came back after reboot. Expect to repeat this after every manual media
+rescan: do not assume the migration survives it. Do not restore an older DB
+snapshot (that would throw away the newly scanned files).

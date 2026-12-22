@@ -302,3 +302,24 @@ FROM audio_playlists_map_info WHERE (playlist_id = 6895) ORDER BY play_order
   gain 三列存在，audio_playlists_map_info 末尾包含 title_key/artist_key/album_key/
   gain_track/gain_album/sort_type，integrity=ok，files 2850 行。
 - 截图：`docs/images/09-1740-reinstall-nowplaying.png`。
+
+## 13. 媒体重新扫描后 schema 再次被重置
+
+用户在 1740 上手动“重新扫描媒体”后，曲库只剩 Album / Artist / Genre 有内容，
+Songs / 播放列表等为空。拉回 `external.db` 确认：
+
+- `user_version` 仍是 811，文件仍存在且行数由 2850 增到 2904（扫描确实在写入）；
+- 但 `files` 回到 65 列，`gain_track` / `gain_album` / `sort_type` 三列消失；
+  `audio_meta` / `audio` / `audio_playlists` / `audio_playlists_map_info`
+  也全部是原厂定义（4 个视图的 SQL 与 1730 原厂一致）。
+- logcat 03:37:24 起反复 `android.database.sqlite.SQLiteException: no such column:
+  gain_track`。Album / Artist / Genre 查询不用 `audio` 视图的 gain 列，所以还能显示；
+  Songs / 播放列表查询因此为空。
+
+处理：force-stop 播放器和 MediaProvider → 从**当前**数据库（含新扫描的 2904 条）
+重新拉 `external.db`/WAL/SHM → `media_db_migrate.py`（检测到无 gain 列，自动走完整
+迁移）→ 写回、chmod 660、删旧 WAL/SHM → 重启。重新打开曲库，Songs 等恢复。
+没有用旧的迁移库快照覆盖，所以新扫描的条目保留。
+
+结论：手动媒体重扫看起来会让 MediaProvider 把 schema 重建回原厂定义。以后每次
+重扫后都要对当前 DB 再跑一次迁移并重启；不要以为迁移是一次性的。

@@ -61,6 +61,10 @@
   `packages.xml` / `external.db` 重新迁移安装成功（原厂 AkMusic APK 与 1730 相同，
   DB schema 相同），Now Playing 播放进度 `0:02 → 0:40`、AudioFocus 正常
   （截图 `docs/images/09-1740-reinstall-nowplaying.png`）。
+- **注意：手动“重新扫描媒体”会把 MediaProvider 的表/视图重建回原厂结构**
+  （`files` 的 gain 三列消失，logcat 重新报 `no such column: gain_track`），
+  Songs 等列表又会空白。需要从当前数据库重新运行 `scripts/media_db_migrate.py`
+  再重启；不要用旧数据库快照覆盖。详见 [docs/INSTALL.md](docs/INSTALL.md)。
 - **音频流对照**：用 REMOTE_SUBMIX 抓取原厂 1740 与移植版播放同一首
   `Heart To Heart` FLAC 时的 PCM；两条流均与源 FLAC 解码 PCM 逐位相同
   （左右声道全部帧，max abs diff=0）。见
