@@ -141,3 +141,14 @@ FLAC 解码出的 PCM 对比均为 **逐位相同（左右声道全部帧，max 
 测试步骤、对照方法和限制见 [AUDIO-STREAM-TEST-1740.md](AUDIO-STREAM-TEST-1740.md)。
 这次只覆盖一首 16-bit/44.1kHz FLAC 的两个片段，不包含 DSD、24-bit、
 其他采样率、EQ/DAR/ReplayGain 或模拟输出。
+
+## v2.17 三键导航实测（build 1740）
+
+真机装 v2.17，重启后：底部 Services / Home / Back 三个触控区可见，使用原版
+四圆点 / 房子 / 左箭头 PNG。点 Services 进入
+`com.iriver.openservice/.OpenServiceActivity`；点 Home 关闭侧栏并回到主页
+（打开侧栏、专辑详情时都试过）；点 Back 从专辑详情和顶层 Songs 列表回到
+专辑画廊。`settings put system virtual_back_enabled 0` 隐藏 SP1000 旧圆形悬浮返回
+键，重启后设置保持。截图 `images/11-v217-navbar-home.png`、
+`images/12-v217-navbar-library.png`，实现细节见
+[NAVIGATION-BAR-1740.md](NAVIGATION-BAR-1740.md)。未在 1730 上重测。

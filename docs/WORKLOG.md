@@ -343,3 +343,27 @@ Songs / 播放列表等为空。拉回 `external.db` 确认：
 - 验证：把 1740 重新扫描后的**原厂结构数据库**（user_version 811，files 65 列，无 gain 列，
   2909 行）放回设备，装 v2.16 APK，重启；Songs 正常显示并可点歌，logcat 无 no such column。
   截图 `docs/images/10-v216-stock-schema-songs.png`。未跑数据库迁移。
+
+## 15. v2.17：补上 SP3000 底部三键导航
+
+用户要求添加 SP3000 有而 SP1000 没有的导航键，图标和功能都要一样。
+
+- SP3000 手册截图确认底栏三个图标：四圆点 Services、房子 Home、左箭头 Back。
+  APK 资源里仍有原版 PNG：`btn_common_navi_{service,home,back}_{n,p}`（xhdpi/xxhdpi），
+  以前没有任何 smali 引用；v2.17 直接使用它们，按下用 `_p` 图片。
+- 新增 `scripts/navbar/com/iriver/ak/music/AkNavBar.java`，用 Android 35 jar javac、
+  d8 到新的 `classes7.dex`（4 个 class，5348 bytes）；`MainActivity.onCreate` 在
+  `initialize()` 后 call `AkNavBar.install(this)`。因为 apktool 无法重建原资源，
+  不改 XML：在 `android.R.id.content` 里动态加 52dp 的 LinearLayout；把
+  `drawer_layout` 的 bottomMargin 设为同高。
+- 功能：Services 用 `getLaunchIntentForPackage("com.iriver.openservice")`；
+  Home 用 `startActivity(new Intent(activity, activity.getClass()).addFlags(SINGLE_TOP))`
+  触发 MainActivity 的 singleTask onNewIntent；Back 调 activity.onBackPressed()。
+- SP1000 原有 SystemUI 圆形返回悬浮窗（TYPE_SYSTEM_ALERT，frame [560,1005][720,1165]）
+  在内容上移后遮住 mini player 的 next 键。设 `settings put system virtual_back_enabled 0`
+  后悬浮窗消失；重启后仍为 0。恢复到 1 可启用旧悬浮键。
+- 实机 1740：重启后导航栏仍在；Services → OpenServiceActivity；Home 从侧栏/专辑详情
+  回主页；Back 从专辑详情或顶层 Songs 页回专辑画廊。UI 树三键 bounds：
+  [0,1176][240,1280]、[240,1176][480,1280]、[480,1176][720,1280]。
+- 首次改 base.apk 后未重启立即启动会 ANR（dexopt/旧 task 未清理），
+  重启后正常。

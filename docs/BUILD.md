@@ -178,3 +178,37 @@ Use `scripts/media_db_migrate.py` on the pulled `external.db` copy (auto-detects
 already-migrated DB and applies `patches/mediaprovider-playlist-members.sql`), write the
 result back, remove WAL/SHM and **reboot** (see [INSTALL.md](INSTALL.md)). No change to
 the APK or its hash is needed for v2.15.
+
+## v2.16: no MediaProvider schema changes
+
+The current `patches/akmusicq-smali.patch` also contains v2.16:
+`MusicDBQuery` and `PlayerDatabaseHelper` projections use `0 AS gain_track`,
+`0 AS gain_album` and (for playlist buckets) `0 AS sort_type`; the local
+`DBQueryManager.isGainTypeOfFilePath()` helper is stubbed false. The app can
+therefore run on the stock 65-column SP1000 database. No DB migration is needed.
+
+## v2.17: SP3000 three-key bottom bar (classes7.dex)
+
+The v2.17 helper source is `scripts/navbar/com/iriver/ak/music/AkNavBar.java`.
+It uses only Android SDK APIs and hard-codes the existing original icon resource
+ids (0x7f0800b5..0x7f0800ba) and the original `drawer_layout` id (0x7f0900fa).
+It adds the bar to `android.R.id.content` and sets a 52dp bottom margin on the
+activity root. `MainActivity.onCreate` calls `AkNavBar.install(this)` after
+`initialize()` (this call is in the current smali patch).
+
+Build it with the SDK's Android jar and d8, then add the output as a new dex:
+
+```powershell
+$androidJar = "D:\Android\Sdk\platforms\android-35\android.jar"
+$env:JAVA_HOME = "C:\Users\OASH\.jdks\jbr-21.0.11"
+& "$env:JAVA_HOME\bin\javac.exe" --release 8 -Xlint:-options -cp $androidJar `
+  -d navbar-build\classes scripts\navbar\com\iriver\ak\music\AkNavBar.java
+& "D:\Android\Sdk\build-tools\35.0.0\d8.bat" --min-api 23 --lib $androidJar `
+  --output navbar-build\dex navbar-build\classes\com\iriver\ak\music\*.class
+# add navbar-build\dex\classes.dex inside the final unsigned APK as classes7.dex,
+# then zipalign + apksigner with the same platform key.
+```
+
+At runtime the SP1000 SystemUI floating Back button must be turned off
+(`adb shell settings put system virtual_back_enabled 0`); otherwise its separate
+window overlaps the mini-player next-track area once the bar is added.

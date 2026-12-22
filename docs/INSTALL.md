@@ -16,6 +16,17 @@ stock 1730/1740 `external.db` works as-is. This also means a manual media rescan
 (which resets the DB schema) no longer breaks Songs/Playlists. The v2.15 database
 fix below is only history for older builds.
 
+**v2.17 note:** after installing the v2.17 APK, turn off the SP1000 SystemUI
+floating Back overlay so it does not overlap the mini-player's next button:
+
+```sh
+adb shell settings put system virtual_back_enabled 0
+```
+
+The new bottom bar has its own Back key. To restore the floating button, set the
+value back to 1. The setting persists across reboot (see
+[NAVIGATION-BAR-1740.md](NAVIGATION-BAR-1740.md)).
+
 ## 0. Back up first
 
 At minimum back up (as the system UID or root):

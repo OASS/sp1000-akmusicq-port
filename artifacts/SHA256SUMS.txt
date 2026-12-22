@@ -1,6 +1,7 @@
 # Reference hashes for the v2.14 APK build (artifacts are not committed).
 # v2.15 is a MediaProvider database-only fix; the APK hashes below are unchanged.
 # v2.16 APK (app-side schema independence): 6fa4ca2ab4bf18caecc9bf9eebb9c5463aa73a3b9c2e1c819aecf821519450a4
+# v2.17 APK (adds SP3000 three-key nav bar): 97ac02762c3686dab58cd566ae195d6ab3d65c6e8711decc5811f7cf59edef49
 # Verify your own original APK / built APK against these values.
 
 23ef7d39ea986982795afa20c8b866a2410c1ebcfeda3e2a72889ec5eda7a92d  AkMusicQ.apk                        SP3000 original, 27351351 bytes

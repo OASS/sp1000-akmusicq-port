@@ -1,5 +1,21 @@
 # Changelog
 
+## v2.17 — 2026-12-22 (SP3000 bottom navigation keys)
+
+- Adds the SP3000 three-button bottom bar with the original bundled icons:
+  Services (four circles), Home (house) and Back (left chevron), including pressed states.
+- `Services` launches `com.iriver.openservice`; `Home` delivers the singleTask
+  `onNewIntent` Home path; `Back` calls `MainActivity.onBackPressed()`.
+- The 52dp bar is added to `android.R.id.content` and the activity root gets a matching
+  bottom margin, so the mini player and Now Playing controls are not covered.
+- Tested on build 1740: bar renders after cold boot; Services opens OpenServiceActivity;
+  Home closes the drawer and returns from album detail to gallery; Back works from album
+  detail and from the top-level Songs page.
+- Set `system.virtual_back_enabled=0` to remove SP1000's separate SystemUI floating Back
+  overlay; once content moved up it otherwise overlapped the next-track button. This is
+  a system setting and persists across reboot; set it back to 1 to restore the old
+  floating button. See `docs/NAVIGATION-BAR-1740.md`.
+
 ## v2.16 — 2026-12-22 (app-side schema independence)
 
 - The ported AkMusicQ no longer needs the `files.gain_track` / `files.gain_album` /
