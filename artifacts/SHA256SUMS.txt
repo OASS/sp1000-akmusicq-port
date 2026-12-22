@@ -3,6 +3,7 @@
 # v2.16 APK (app-side schema independence): 6fa4ca2ab4bf18caecc9bf9eebb9c5463aa73a3b9c2e1c819aecf821519450a4
 # v2.17 APK (adds SP3000 three-key nav bar): 97ac02762c3686dab58cd566ae195d6ab3d65c6e8711decc5811f7cf59edef49
 # v2.18 APK (nav bar as system-wide overlay): 9b53b2fecbf17853c29a3fb3f3762d2da8c485343874b21ec074e1d92fb1bf4d
+# v2.19 APK (reference-proportioned nav icons): a97c3e29e80fffc12632926c2c83ad7eaee1355e14f30417d5478629af45890e
 # Verify your own original APK / built APK against these values.
 
 23ef7d39ea986982795afa20c8b866a2410c1ebcfeda3e2a72889ec5eda7a92d  AkMusicQ.apk                        SP3000 original, 27351351 bytes

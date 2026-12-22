@@ -1,5 +1,18 @@
 # Changelog
 
+## v2.19 — 2026-12-22 (nav icon proportions)
+
+- The reference SP3000 screenshot has icon content of 36×36 (Services), 36×40 (Home)
+  and 23×38 (Back) at 720×1280. v2.18 was using `FIT_CENTER`, which upscaled the
+  original 68×68 xhdpi drawable to the 104px bar height and showed approximately
+  54×60 / 54×60 / 35×58 — about 1.5× too large.
+- Changed the ImageView scale type to `CENTER`: the original drawable now draws at
+  its intrinsic 68px canvas size (content 36×36 / 36×40 / 23×38) with the same
+  three-center touch areas (0..240, 240..480, 480..720).
+- Measured on the device screenshot `docs/images/15-v219-icon-proportions.png`.
+  Global overlay, Services/Home/Back actions and 52dp bar height are unchanged
+  from v2.18.
+
 ## v2.18 — 2026-12-22 (nav bar is system-wide)
 
 - v2.17's bar was attached only inside MainActivity's `android.R.id.content`, so it

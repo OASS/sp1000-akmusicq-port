@@ -169,3 +169,12 @@ v2.18 改为 `WindowManager` 的 `TYPE_SYSTEM_ALERT` 悬浮窗 `AkMusicQNavBar`�
 - 重启后 `virtual_back_enabled=0` 保持，底栏仍在。
 - 已知边界：悬浮窗属于 AkMusicQ 进程，force-stop/杀进程会消失，重开 app 恢复；
   其他 app 没有为这 52dp 做 inset，底部内容可能被挡住，需要滚动。
+
+
+## v2.19 图标比例（build 1740）
+
+参考图按 720×1280 换算的图标内容像素应为 Services 36×36、Home 36×40、Back 23×38。
+v2.18 的 `FIT_CENTER` 把它放大了约 1.5 倍（实测 54×60、54×60、35×58）；v2.19 改
+`ScaleType.CENTER` 后实测为 36×36、36×40、23×38。底栏仍 52dp，触控区仍是三个 240px
+宽的等分，全局悬浮、Services/Home/Back 动作不变。截图
+`images/15-v219-icon-proportions.png`。

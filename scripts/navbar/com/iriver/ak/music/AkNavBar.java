@@ -128,7 +128,9 @@ public final class AkNavBar {
     private static ImageView makeButton(Activity activity, Resources res, int normalId, int pressedId, String description, View.OnClickListener listener) {
         ImageView button = new ImageView(activity);
         button.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1.0f));
-        button.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        // Draw the xhdpi icon at its intrinsic 68px size; FIT_CENTER would upscale it
+        // to the 104px bar height and make it 1.5x larger than the SP3000 reference.
+        button.setScaleType(ImageView.ScaleType.CENTER);
         StateListDrawable states = new StateListDrawable();
         states.addState(new int[]{android.R.attr.state_pressed}, res.getDrawable(pressedId));
         states.addState(StateSet.WILD_CARD, res.getDrawable(normalId));

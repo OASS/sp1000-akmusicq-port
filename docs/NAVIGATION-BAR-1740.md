@@ -1,4 +1,4 @@
-# SP3000 three-key navigation bar on SP1000 (v2.18, build 1740)
+# SP3000 three-key navigation bar on SP1000 (v2.19, build 1740)
 
 The SP3000 has a bottom, on-screen three-key navigation bar. SP1000 has only
 A&K's floating round Back overlay, not this bar. v2.17 added the SP3000 bar;
@@ -94,3 +94,14 @@ v2.18 global checks:
   still drives MainActivity's onBackPressed).
 - After reboot the bar is present and `virtual_back_enabled` is still 0.
 - Not tested on build 1730 by the author this round.
+
+## v2.19 icon proportion fix
+
+Reference (the supplied 1200×900 product image) downscaled to 720×1280 gives icon
+content sizes of **36×36 Services, 36×40 Home, 23×38 Back**. v2.18 used
+`FIT_CENTER`, which upscaled the original 68×68 xhdpi drawable to the 104px bar
+height: measured 54×60 / 54×60 / 35×58, about 1.5× too large. v2.19 sets
+`ImageView.ScaleType.CENTER`, so the drawable renders at its intrinsic 68px canvas
+size while the touch regions remain the full thirds (0..240, 240..480, 480..720).
+Measured on `docs/images/15-v219-icon-proportions.png`: 36×36, 36×40, 23×38.
+Bar height (52dp), centers and global behavior are unchanged from v2.18.
