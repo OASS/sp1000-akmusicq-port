@@ -1,12 +1,20 @@
 # Installing on SP1000 (build 1730 / 1740)
 
-> **High risk / research procedure.** This changes `/data/system/packages.xml` and
-> the system MediaProvider database. A malformed `packages.xml` can prevent boot.
+> **High risk / research procedure.** This changes `/data/system/packages.xml`.
+> v2.16 no longer needs to change the MediaProvider database (v2.14/v2.15 did).
+> A malformed `packages.xml` can prevent boot.
 > Back up the files below first. This is not an official installation method.
 > The repository does not provide a root exploit. You need a way to read/write files
 > as system/root on your own device. Do not try this on a device you cannot recover.
 
 Target: SP1000, Android 6.0.1, build 1730 or 1740 (`MMB29T`), `com.iriver.ak.music`.
+
+**v2.16 note:** use the v2.16 APK and **skip section 3 (MediaProvider database
+migration entirely)**. The v2.16 app selects `0 AS gain_track` / `0 AS gain_album` /
+`0 AS sort_type` instead of the columns that stock SP1000 does not have, so the
+stock 1730/1740 `external.db` works as-is. This also means a manual media rescan
+(which resets the DB schema) no longer breaks Songs/Playlists. The v2.15 database
+fix below is only history for older builds.
 
 ## 0. Back up first
 

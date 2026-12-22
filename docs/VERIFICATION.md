@@ -2,9 +2,14 @@
 
 测试设备：SP1000，Android 6.0.1，MMB29T，API 23。最初在 build 1730 上验证；
 2026-12-22 又在恢复出厂后的 build 1740（1.74）上按新基线重新安装并复验。
-测试对象：SP3000 AkMusicQ 移植版 v2.14 APK + v2.15 MediaProvider 视图修复。
+测试对象：SP3000 AkMusicQ 移植版 v2.16 APK（v2.14/v2.15 的早期结果保留在后面）。
 
 > “能播放”的证据来自界面状态、AudioFocus 与进度时间变化；未进行听感或音频测量。
+
+**v2.16 (2026-12-22, later):** 使用重新扫描后、未做任何迁移的原厂 1740
+MediaProvider 数据库（`user_version=811`，`files` 65 列，无 gain 列，views 也是
+原厂定义）测试 v2.16 APK。Songs 列表可显示并点歌播放，logcat 无
+`no such column`。截图 `images/10-v216-stock-schema-songs.png`。
 
 ## 通过的项目
 

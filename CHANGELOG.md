@@ -1,5 +1,22 @@
 # Changelog
 
+## v2.16 — 2026-12-22 (app-side schema independence)
+
+- The ported AkMusicQ no longer needs the `files.gain_track` / `files.gain_album` /
+  `files.sort_type` columns or the rebuilt MediaProvider views. All projection
+  arrays and the current-song projection now select `0 AS gain_track` /
+  `0 AS gain_album`; the playlist-bucket `sort_type` projection is `0 AS sort_type`.
+  This preserves the original SP1000 build 1730/1740 MediaProvider schema.
+- Stubbed `DBQueryManager.isGainTypeOfFilePath()` to return false. The only consumers
+  of the zero-valued fields are ReplayGain/format-icon paths that are already disabled
+  on SP1000.
+- This makes the v2.15 MediaProvider migration obsolete. It also fixes the empty
+  Songs / Playlists after a manual media rescan: a rescan that resets the DB schema
+  back to stock no longer breaks the app.
+- Tested on 1740 with a post-rescan stock-schema DB (files 65 cols, no gain fields,
+  user_version 811, 2909 rows): Songs list populated and a track played without
+  errors; no DB migration was applied.
+
 ## v2.15 — 2026-12-22 (database migration only; APK remains v2.14)
 
 - **修复“打开播放列表里面没有歌曲”。** Logcat:

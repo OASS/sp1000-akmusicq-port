@@ -323,3 +323,23 @@ Songs / 播放列表等为空。拉回 `external.db` 确认：
 
 结论：手动媒体重扫看起来会让 MediaProvider 把 schema 重建回原厂定义。以后每次
 重扫后都要对当前 DB 再跑一次迁移并重启；不要以为迁移是一次性的。
+
+
+## 14. v2.16：去掉对 MediaProvider 额外列的依赖
+
+用户反馈每次手动“重新扫描媒体”都会把 schema 重建回原厂，随后 Songs 空。与其每次重跑数据库迁移，
+不如让 APK 不再需要那些列。
+
+- 在 `MusicDBQuery` 的 5 组投影数组里，把 `gain_track` / `gain_album` 字面量改为
+  `0 AS gain_track` / `0 AS gain_album`；`PLAYLISTS_BUCKET_COLUMN` 的 `sort_type`
+  改为 `0 AS sort_type`（保持列数和游标索引不变）。
+- `PlayerDatabaseHelper.CURRENTSONG_PROJECTION` 同样使用 0 别名。
+- `DBQueryManager.isGainTypeOfFilePath()` 直接返回 false（它的唯一用途是 ReplayGain 图标判断，
+  而 SP1000 上 ReplayGain 分支本来就是关闭的）。
+- 没改任何文件表结构；播放列表排序 mode 仍受 `MODE_SUPPORT_PLAYLIST_SORT_TYPE` 控制
+  （USER_MODE 下为 false，默认按 play_order）。
+- 生成候选 `classes6-v2.16.dex` → `AkMusicQ.v2.16-unsigned.apk` → zipalign → 用 platform key
+  签名为 27355455 B；SHA-256 6fa4ca2ab4bf18caecc9bf9eebb9c5463aa73a3b9c2e1c819aecf821519450a4。
+- 验证：把 1740 重新扫描后的**原厂结构数据库**（user_version 811，files 65 列，无 gain 列，
+  2909 行）放回设备，装 v2.16 APK，重启；Songs 正常显示并可点歌，logcat 无 no such column。
+  截图 `docs/images/10-v216-stock-schema-songs.png`。未跑数据库迁移。
