@@ -1,4 +1,4 @@
-# SP3000 three-key navigation bar on SP1000 (v2.24, build 1740)
+# SP3000 three-key navigation bar on SP1000 (v2.25, build 1740)
 
 The SP3000 has a bottom, on-screen three-key navigation bar. SP1000 has only
 A&K's floating round Back overlay, not this bar. v2.17 added the SP3000 bar;
@@ -168,3 +168,18 @@ Verified 1740: home drawer bottom 1176, Settings content bottom 1176, entering
 and leaving Settings keeps overscan (0,0,0,52) and the same frame; Back returns
 to no-gap home. Screenshots: `images/21-v224-fixed-inset-home.png`,
 `images/22-v224-fixed-inset-settings.png`.
+
+
+## v2.25 navigation-key latency fix
+
+v2.24 still registered ActivityLifecycleCallbacks and called `applyHostState(true)`
+on every resume, which spawned `/system/bin/wm overscan 0,0,0,52` and waited for
+it with `Process.waitFor()` on the main thread even though the value was already
+52. Logcat proved the stall: injected Back 06:29:50.550, wm-overscan log
+06:29:51.410 (~860ms).
+
+v2.25 deletes the lifecycle callbacks and applyHostState; `wm overscan` runs once
+per process in install(). After Back from Settings, logcat has only
+`AkNavBar: back inject down=true up=true` and focus polling after the input command
+returned improved from ~765ms to ~93ms. No geometry changed: after return,
+`drawer_layout` bottom=1176, overscan stays (0,0,0,52).

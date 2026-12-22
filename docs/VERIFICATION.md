@@ -211,3 +211,12 @@ v2.23 的上下跳来自切换 overscan 时窗口 lp.y 尚未同步；v2.24 不�
 Settings content bottom 1176；进/退 Settings 时 overscan 始终 (0,0,0,52)，导航
 窗口 frame 保持 [0,1176][720,1280]，不再上下动。截图
 `images/21-v224-fixed-inset-home.png`、`images/22-v224-fixed-inset-settings.png`。
+
+
+## v2.25 导航键卡顿修复（build 1740）
+
+v2.24 的 lifecycle 回调每次 onResume 都会在主线程 `Process.waitFor()` 等
+`wm overscan`（尽管值已是52）。logcat：Back 注入 06:29:50.550 → overscan 日志
+06:29:51.410（约860ms）；v2.25 删除回调，只在 install 执行一次。重新测试：
+Back 注入后不再出现 wm overscan 日志，输入命令返回到焦点回 MainActivity 约93ms
+（之前约765ms）。返回后 drawer_layout 底仍1176，overscan仍52，无空位。

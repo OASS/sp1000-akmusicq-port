@@ -457,3 +457,16 @@ AkMusicQ 多出的52px空位，对 `activity.findViewById(0x7f090033)`（action_
 - Settings: content=1176, dashboard=1176；overscan 全程(0,0,0,52)不变；
 - 用底栏 Back 回 MainActivity 后 drawer 底1176，overscan仍52，没有跳变。
 v2.24 sha256 c4902fb106f2d2287b875da2f8c063f4ee4edac8027de239efe19533a74296aa。
+
+
+## 21. v2.25：三键卡顿——去掉每次 resume 的同步 wm overscan
+
+用户说“现在是摁三大金刚键很卡”。测 Back（Settings→AkMusicQ）：
+- back inject 日志 06:29:50.550，`AkNavBar: wm overscan 0,0,0,52 rc=0` 06:29:51.410，
+  中间 860ms 是 v2.24 残留的 ActivityLifecycleCallbacks→applyHostState(true)
+  在 onResume 主线程 synchronously spawn `wm` 并 waitFor 导致。
+- v2.25 删除 Tracker/applyHostState/sLastForeground；`wm overscan 0,0,0,52`
+  只在 install() 一次。恢复后无 overscan 日志，input 返回→焦点 Main 约93ms
+  （之前约765ms）。固定 inset/action_bar_root fit=false/geometry不变。
+- v2.25 md5 8df79af61becaece0dee892aebca5b96；sha256
+  11415d4b1ed42443f5e8f8405163dd73e4b1d55f1ccea538279902501ca1ded5。

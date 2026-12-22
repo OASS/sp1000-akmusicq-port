@@ -1,5 +1,20 @@
 # Changelog
 
+## v2.25 — 2026-12-22 (remove the navigation-key latency)
+
+- v2.24 still registered `ActivityLifecycleCallbacks` and called
+  `applyHostState(true)` on every return to AkMusicQ. Although overscan was
+  already 52, that path still spawned `/system/bin/wm overscan 0,0,0,52` and
+  blocked on `Process.waitFor()` on the main thread. Measured: injected Back at
+  06:29:50.550, `wm overscan` log at 06:29:51.410 → ~860 ms stall.
+- v2.25 removes the lifecycle callbacks and applyHostState entirely.
+  `wm overscan 0,0,0,52` is run once per process in install(); returning from
+  Settings to AkMusicQ now logs only `back inject down=true up=true` (no
+  `wm overscan` on the resume path). Focus poll after the input command returned
+  dropped from ~765 ms to ~93 ms.
+- Fixed inset, `action_bar_root.setFitsSystemWindows(false)`, geometry (1176),
+  icon sizes and key functions are unchanged from v2.24.
+
 ## v2.24 — 2026-12-22 (fixed inset, no vertical jumping)
 
 - v2.23 toggled overscan on Activity pause/resume. After the `wm overscan` command
