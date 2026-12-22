@@ -61,6 +61,14 @@ public final class AkNavBar {
             Log.e(TAG, "drawer_layout not found");
             return;
         }
+        // EXPERIMENT v2.24: stop AppCompat from consuming another inset layer.
+        try {
+            View actionRoot = activity.findViewById(0x7f090033);
+            if (actionRoot != null) {
+                actionRoot.setFitsSystemWindows(false);
+                Log.i(TAG, "action_bar_root fit=false");
+            }
+        } catch (Throwable t) { Log.e(TAG, "fit=false failed", t); }
         sHeight = Math.round(NAV_HEIGHT_DP * activity.getResources().getDisplayMetrics().density);
         // On SP1000 Android 6 a 52px overscan gives Settings 2x52=104px of bottom
         // inset (content bottom 1176) and AkMusicQ's AppCompat 3x52=156px.
@@ -139,6 +147,8 @@ public final class AkNavBar {
         if (sLastForeground != null && sLastForeground.booleanValue() == foreground) {
             return;
         }
+        // EXPERIMENT v2.24: always use global overscan 52 with no root margin.
+        foreground = false;
         sLastForeground = Boolean.valueOf(foreground);
 
         // AkMusicQ's own root gets a 104px bottom margin. It does not use overscan:

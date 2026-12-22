@@ -200,3 +200,14 @@ bottomMargin104、窗口 lp.y=0：content 底1176，无空位；一进 Settings�
 [0,1176][720,1280]。点底栏 Back 回 AkMusicQ 后 onResume 又 reset，界面恢复无空位。
 Services 同样正常。截图 `images/19-v223-no-gap-home.png`、
 `images/20-v223-no-overlap-settings.png`。
+
+
+## v2.24 固定 overscan + 关闭 AppCompat 重复 inset（build 1740）
+
+v2.23 的上下跳来自切换 overscan 时窗口 lp.y 尚未同步；v2.24 不再切换，固定
+`wm overscan 0,0,0,52`，并对 `action_bar_root` (0x7f090033) 调
+`setFitsSystemWindows(false)`，消除 AppCompat 多消耗的52px。实测 AkMusicQ
+`action_bar_root`、`android:id/content`、`drawer_layout` 底边都是1176；
+Settings content bottom 1176；进/退 Settings 时 overscan 始终 (0,0,0,52)，导航
+窗口 frame 保持 [0,1176][720,1280]，不再上下动。截图
+`images/21-v224-fixed-inset-home.png`、`images/22-v224-fixed-inset-settings.png`。

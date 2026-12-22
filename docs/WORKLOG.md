@@ -441,3 +441,19 @@ overscan52 在 AkMusicQ 的 AppCompat 里变成3层（content 底1124），而 S
   重入onCreate时 sLastForeground=null 重新应用。wm 命令 `Process.waitFor()`。
 - v2.23 的 md5 1c4fb02f15915d31e7ee4fbd3669ac6a，sha256
   74f5e49cafc5506b932d9005743ef05377cdb6710f3ca329853bfda1324bf892。
+
+
+## 20. v2.24：导航键上下跳的原因与固定 inset 修复
+
+用户反馈“为什么三大金刚会上下动”。v2.23 的 onPause/onResume 动态切换 overscan：
+执行 `wm overscan` 是异步命令，旧代码先调它再改 `lp.y`，中间几帧窗口底边仍在旧
+坐标，之后 y 才补 -52，造成 52px 的上下跳；回前台顺序相反也跳。
+
+改用固定 inset 消除切换：始终 `wm overscan 0,0,0,52`，窗口始终 y=-52。为解决
+AkMusicQ 多出的52px空位，对 `activity.findViewById(0x7f090033)`（action_bar_root）
+调 `setFitsSystemWindows(false)`，AppCompat不再额外吃一层 inset。实测：
+- home: action_bar_root=1176, android:id/content=1176, drawer=1176,
+  player_function_title_mini=[128,1070][404,1108]（与原来的无空位布局一致）；
+- Settings: content=1176, dashboard=1176；overscan 全程(0,0,0,52)不变；
+- 用底栏 Back 回 MainActivity 后 drawer 底1176，overscan仍52，没有跳变。
+v2.24 sha256 c4902fb106f2d2287b875da2f8c063f4ee4edac8027de239efe19533a74296aa。

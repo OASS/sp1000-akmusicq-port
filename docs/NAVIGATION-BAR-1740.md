@@ -1,4 +1,4 @@
-# SP3000 three-key navigation bar on SP1000 (v2.23, build 1740)
+# SP3000 three-key navigation bar on SP1000 (v2.24, build 1740)
 
 The SP3000 has a bottom, on-screen three-key navigation bar. SP1000 has only
 A&K's floating round Back overlay, not this bar. v2.17 added the SP3000 bar;
@@ -149,3 +149,22 @@ gap; opening Settings gave overscan(0,0,0,52) and Settings content bottom 1176;
 tapping overlay Back returned to MainActivity, overscan was reset and the home
 screen was no-gap again; Services page also ended above the bar. Screenshots:
 `images/19-v223-no-gap-home.png`, `images/20-v223-no-overlap-settings.png`.
+
+## v2.24 fixed inset: no vertical jumping
+
+v2.23's onPause/onResume switched the display overscan. While the `wm overscan`
+command was in flight and before `lp.y` changed, the nav window moved briefly by
+52px; that caused the up/down jump the user saw on transitions.
+
+v2.24 keeps `wm overscan 0,0,0,52` permanently and calls
+`action_bar_root.setFitsSystemWindows(false)` (view id 0x7f090033). That stops
+AppCompat from consuming a second, extra inset layer, so AkMusicQ now ends at
+1176 too: `action_bar_root` [0,0][720,1176], `android:id/content` [0,0][720,1176],
+`drawer_layout` [0,0][720,1176], player title at y=1070 (same as the original
+no-gap layout). With the overscan fixed, the window y stays -52 and the bar frame
+stays [0,1176][720,1280]: no movement when opening Settings/Services or returning.
+
+Verified 1740: home drawer bottom 1176, Settings content bottom 1176, entering
+and leaving Settings keeps overscan (0,0,0,52) and the same frame; Back returns
+to no-gap home. Screenshots: `images/21-v224-fixed-inset-home.png`,
+`images/22-v224-fixed-inset-settings.png`.

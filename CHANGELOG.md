@@ -1,5 +1,19 @@
 # Changelog
 
+## v2.24 — 2026-12-22 (fixed inset, no vertical jumping)
+
+- v2.23 toggled overscan on Activity pause/resume. After the `wm overscan` command
+  changed the display size but before `lp.y` was updated the nav window briefly
+  moved by 52px (up/down jump during transitions).
+- v2.24 stops toggling overscan entirely: `wm overscan 0,0,0,52` stays active.
+  To remove the extra 52px AppCompat used to create the AkMusicQ gap, it calls
+  `action_bar_root.setFitsSystemWindows(false)`. Now AkMusicQ, Settings and
+  Services all have content bottom 1176, exactly above the nav frame
+  [0,1176][720,1280].
+- Verified 1740: drawer_layout [0,0][720,1176] with no gap and no overscan change
+  when entering Settings; Settings content bottom 1176; Back to AkMusicQ content
+  still 1176; `wm overscan stays (0,0,0,52)` throughout. The bar no longer moves.
+
 ## v2.23 — 2026-12-22 (per-Activity inset switching)
 
 - v2.22's global overscan left an extra 52px gap above the bar inside AkMusicQ
