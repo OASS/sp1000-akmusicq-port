@@ -12,6 +12,7 @@ import android.graphics.Color;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.StateListDrawable;
 import android.os.Bundle;
+import android.os.PowerManager;
 import android.os.SystemClock;
 import android.provider.Settings;
 import android.util.StateSet;
@@ -166,13 +167,16 @@ public final class AkNavBar {
 
             @Override
             public void onActivityPaused(Activity a) {
-                if (isMainActivity(a)) {
+                if (isMainActivity(a) && isScreenInteractive(a)) {
                     restoreVirtualBackIfHidden(a);
                 }
             }
 
             @Override
             public void onActivityStopped(Activity a) {
+                if (isMainActivity(a) && isScreenInteractive(a)) {
+                    restoreVirtualBackIfHidden(a);
+                }
             }
 
             @Override
@@ -192,7 +196,17 @@ public final class AkNavBar {
         return activity != null && MAIN_ACTIVITY_CLASS.equals(activity.getClass().getName());
     }
 
+    private static boolean isScreenInteractive(Activity activity) {
+        try {
+            PowerManager pm = (PowerManager) activity.getSystemService(Context.POWER_SERVICE);
+            return pm == null || pm.isInteractive();
+        } catch (RuntimeException ignored) {
+            return true;
+        }
+    }
+
     private static void hideVirtualBackIfEnabled(Activity activity) {
+        if (sHiddenByNavBar) return;
         Context ctx = activity.getApplicationContext();
         if (ctx == null) ctx = activity;
         try {
