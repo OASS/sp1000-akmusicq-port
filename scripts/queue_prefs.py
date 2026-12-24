@@ -34,30 +34,6 @@ def rewrite(text, count):
 
 
 def patch_home_gallery(text):
-    old = (
-        "    if-lez v2, :cond_0\n\n"
-        "    iget v2, p0, Lcom/iriver/ak/music/homegallery/HomeGalleryFragmentImpl;->mPlayState:I\n\n"
-        "    if-ne v2, v3, :cond_0\n\n"
-        "    .line 515\n"
-        "    invoke-direct {p0, v0, v1}, Lcom/iriver/ak/music/homegallery/HomeGalleryFragmentImpl;->rxFindAlbumTrack(J)Z\n\n"
-        "    goto :goto_0\n\n"
-        "    .line 518\n"
-        "    :cond_0\n"
-    )
-    new = (
-        "    if-lez v2, :cond_2\n\n"
-        "    iget v2, p0, Lcom/iriver/ak/music/homegallery/HomeGalleryFragmentImpl;->mPlayState:I\n\n"
-        "    nop\n\n"
-        "    .line 515\n"
-        "    invoke-direct {p0, v0, v1}, Lcom/iriver/ak/music/homegallery/HomeGalleryFragmentImpl;->rxFindAlbumTrack(J)Z\n\n"
-        "    goto :goto_0\n\n"
-        "    .line 518\n"
-        "    :cond_0\n"
-    )
-    if text.count(old) != 1:
-        raise ValueError("Expected single resumeTrackAlbumPosition branch in HomeGalleryFragmentImpl.smali")
-    text = text.replace(old, new, 1)
-
     old_resume = (
         "    iget-boolean v4, p0, Lcom/iriver/ak/music/homegallery/HomeGalleryFragmentImpl;->isResumeAlbum:Z\n\n"
         "    if-nez v4, :cond_1\n\n"

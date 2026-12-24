@@ -1,16 +1,16 @@
 # SP1000 / AkMusicQ v3.0 交接说明
 
-## 当前状态摘要（2026-12-23）
+## 当前状态摘要（2026-12-24）
 
-- **版本**：`v3.1`（已合并至 `main` 并打标签 `v3.1`）。
-- **核心约束（已全部满足）**：仅修改移植播放器 APK（`classes6.dex` + `classes7.dex`），播放核心 0 改动；不改 `/system` 分区、音频驱动、Framework 或 `external.db`；不使用全局 `wm overscan`；保留原厂 1740 回退能力。
+- **版本**：`v3.1.1`（已合并至 `main` 并打标签 `v3.1.1`）。
+- **核心约束（已全部满足）**：仅修改移植播放器 APK（`classes6.dex` + `classes7.dex` + 内置原厂 `lib/arm64-v8a/libnative-fileutils.so`），播放核心 0 改动；不改 `/system` 分区、音频驱动、Framework 或 `external.db`；不使用全局 `wm overscan`；保留原厂 1740 回退能力。
 - **工作区**：主工作区 `F:\SP1000`，仅 `F:\SP1000\repo` 为 Git 仓库（`https://github.com/OASS/sp1000-akmusicq-port`）。私有素材、密钥、固件、备份位于仓库外，严禁提交。
-- **当前真机状态**：设备 `020f2c347174`（SP1000 build 1740）已部署 `v3.1` 签名版并确认稳定，保持 64 位 `arm64-v8a` 运行；部署前实时备份位于 `F:\SP1000\backups\pre-v3p3-20261223\`。
+- **当前真机状态**：设备 `020f2c347174`（SP1000 build 1740）已部署 `v3.1.1` 签名版并确认稳定，内置原厂 64 位库后系统自动永久锁定 `arm64-v8a`；部署前实时备份位于 `F:\SP1000\backups\pre-v3p3-20261223\`。
 - **正式产物**（位于 `F:\SP1000\releases\v3.1\`）：
-  - 未签名：`AkMusicQ-v3.1-unsigned.apk`（SHA-256：`8398b1d7d5d4f4677ff02f7081e37444cca2a092b87c6e7e725e772420616aad`）
-  - 已签名：`AkMusicQ-v3.1-signed.apk`（SHA-256：`7d7b3a25c239433c6aac409e322933d42d1aaa6cb39ed1caeebced706d906abb`）
+  - 未签名：`AkMusicQ-v3.1.1-unsigned.apk`（SHA-256：`0901c8dd7c6a9b332d52b007f0b9211594b6157de1a1e3ff0d8ad322cd1e1df4`）
+  - 已签名：`AkMusicQ-v3.1.1-signed.apk`（SHA-256：`5a84660bd9c1963eadb4ebd45e26d4fd1525391411b96fb1fabff9815714d9f1`）
 
-## v3.0 ~ v3.1 相对 v2.25 的全部改动
+## v3.0 ~ v3.1.1 相对 v2.25 的全部改动
 
 1. **应用内三键导航栏（`scripts/navbar/com/iriver/ak/music/AkNavBar.java` → `classes7.dex`）**：
    - 移除 `wm overscan`、全局 `TYPE_SYSTEM_ALERT` 悬浮窗及 `InputManager` 反射输入注入，底栏挂载在 `MainActivity` 的 `android.R.id.content` 底部（`52dp` = `104px`，`ScaleType.CENTER`），`drawer_layout` 自动上移 `52dp` 无遮挡。
@@ -19,9 +19,10 @@
 2. **歌单偏好隔离（`scripts/QueuePreferences.java` + `scripts/queue_prefs.py` → `classes6.dex` & `classes7.dex`）**：
    - 将 `play_playlist_song_location`、`play_selecting_song_list_option`、`play_popup_adding_song`（6 读 5 写，覆盖全源码无遗漏）写入隔离至应用私有 `akq_queue_v3` `SharedPreferences`；无本地值时继承系统设置，不污染系统键。
 3. **主页画廊、二级返回与弹窗修复（`scripts/queue_prefs.py` + `AkNavBar.java`）**：
-   - 在主页画廊按 Home 键：只要存在当前曲目（播放中或暂停中，`mCurrentSongId > -1`），直接滚回当前曲目所在专辑（不触发 `onPause/onResume` 闪烁）；无当前曲目时保持当前专辑不变，不再随机跳专辑。
+   - 在主页画廊按 Home 键（v3.1.1）：**正在播放**时直接滚回当前播放专辑（不触发 `onPause/onResume` 闪烁）；**不在播放（暂停/停止）**时随机选一张专辑。
    - 从曲库、专辑详情、全屏播放页、搜索页、抽屉等其他界面按 Back 或 Home 回到主页画廊时，始终回到**上次浏览的专辑**。
    - **v3.0.1 修复**：修正 `MainActivity.onBackPressed()` 中 v2.14 遗留时序问题（先判断是否存在二级子页面再发 `postEventBackKey()`），解决 Folder → Internal Storage 等二级界面按返回直接连退回主页的问题；通过 `DialogDisplayTracker.registerDialog()` 调用 `AkNavBar.styleDialog()`，统一修复原生 `AlertDialog`（如删除歌曲确认弹窗）在 Android 6 白底白字问题。
+   - **v3.1.1 治本修复**：`scripts/build_nav_preview.py` 新增 `--arm64-lib` 参数（`Build-V3.ps1` 自动传入），将 SP1000 原厂 30KB `/system/lib64/libnative-fileutils.so` 直接打包进 APK 的 `lib/arm64-v8a/`，彻底根除更新 APK 后系统将进程降级为 32 位 `armeabi-v7a` 导致 Folder 转圈的问题。
 4. **SP3000 内置标签编辑器恢复（v3.1，`scripts/queue_prefs.py`）**：
    - 将 `ConstVariables.MODE_SINGLE_EDIT_MENU_ENABLE` 由 `false` 改为 `true`，恢复 Folder 列表的单曲元数据编辑功能（`SingleEditTagDialogFragment` + 纯 Java `org.jaudiotagger`，支持改写 Title / Artist / Album / Genre 并调用 `MediaScannerConnection.scanFile` 刷新曲库，零音质/链路影响，已实机验证通过）。
    - 同时确认**歌词显示**在 SP1000 上依赖原厂 `android.media.LyricExtractor` 开箱即用；**VU 电平表**不在播放器 APK 内（且 `Visualizer` 存在音频链路风险）、**ReplayGain / DAR / BT Sink / 专属硬件**均依赖 SP3000 私有 Framework 或硬件，不建议强开。
