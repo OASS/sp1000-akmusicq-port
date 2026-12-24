@@ -84,6 +84,7 @@ public final class AkNavBar {
                 try {
                     Intent intent = activity.getPackageManager().getLaunchIntentForPackage("com.iriver.openservice");
                     if (intent != null) {
+                        restoreVirtualBackIfHidden(activity);
                         activity.startActivity(intent);
                     } else {
                         Toast.makeText(activity, "Open APP service is not installed", Toast.LENGTH_SHORT).show();
@@ -98,8 +99,9 @@ public final class AkNavBar {
             public void onClick(View v) {
                 if (activity.isFinishing() || activity.isDestroyed()) return;
                 if (handleHomeOnGallery(activity)) return;
+                if (dispatchOnNewIntentInPlace(activity)) return;
                 try {
-                    // MainActivity is singleTask; this runs its existing onNewIntent Home path.
+                    // Fallback: MainActivity is singleTask; this runs its existing onNewIntent Home path.
                     Intent intent = new Intent(activity, activity.getClass());
                     intent.addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP);
                     activity.startActivity(intent);
@@ -167,9 +169,6 @@ public final class AkNavBar {
 
             @Override
             public void onActivityPaused(Activity a) {
-                if (isMainActivity(a) && isScreenInteractive(a)) {
-                    restoreVirtualBackIfHidden(a);
-                }
             }
 
             @Override
@@ -235,6 +234,18 @@ public final class AkNavBar {
                 Settings.System.putInt(ctx.getContentResolver(), KEY_VIRTUAL_BACK, 1);
             }
         } catch (RuntimeException ignored) {
+        }
+    }
+
+    private static boolean dispatchOnNewIntentInPlace(Activity activity) {
+        if (!isMainActivity(activity)) return false;
+        try {
+            Method m = activity.getClass().getDeclaredMethod("onNewIntent", Intent.class);
+            m.setAccessible(true);
+            m.invoke(activity, new Intent(activity, activity.getClass()));
+            return true;
+        } catch (Exception ignored) {
+            return false;
         }
     }
 
